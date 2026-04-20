@@ -77,11 +77,9 @@ const DescriptionTitleWithHelp: FC<{
         }
       >
         {showHelpIconNextToTitle ? (
-          <Button variant={ButtonVariant.plain} className="pf-v5-u-p-0" onClick={onClick}>
-            <Icon size="sm">
+          <Button icon={<Icon size="sm">
               <HelpIcon />
-            </Icon>
-          </Button>
+            </Icon>} variant={ButtonVariant.plain} className="pf-v5-u-p-0" onClick={onClick} />
         ) : (
           <DescriptionListTermHelpTextButton> {title} </DescriptionListTermHelpTextButton>
         )}

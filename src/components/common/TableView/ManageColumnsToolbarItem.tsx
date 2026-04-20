@@ -38,18 +38,16 @@ export const ManageColumnsToolbarItem = ({
   return (
     <ToolbarItem>
       <Tooltip content={tooltip ?? manageColumnsText}>
-        <Button
-          variant={ButtonVariant.plain}
-          onClick={showDialog}
-          aria-label={ariaLabel ?? manageColumnsText}
-        >
-          <Split hasGutter>
+        <Button icon={<Split hasGutter>
             <SplitItem>
               <ColumnsIcon />
             </SplitItem>
             <SplitItem>{manageColumnsText}</SplitItem>
-          </Split>
-        </Button>
+          </Split>}
+          variant={ButtonVariant.plain}
+          onClick={showDialog}
+          aria-label={ariaLabel ?? manageColumnsText}
+         />
       </Tooltip>
       {children}
     </ToolbarItem>

@@ -21,7 +21,7 @@ const LearningTopicsCards: FC<LearningTopicsCardsProps> = ({ onSelect, topics })
           <Card
             id={learningExperienceTopic.id}
             isClickable
-            isRounded
+            
             onClick={() => {
               trackEvent(TELEMETRY_EVENTS.TIPS_AND_TRICKS_VISITED, {
                 componentType: TipsTopicSourceComponent.TipsTopicCard,
@@ -31,11 +31,7 @@ const LearningTopicsCards: FC<LearningTopicsCardsProps> = ({ onSelect, topics })
             }}
           >
             <CardHeader
-              selectableActions={{
-                name: learningExperienceTopic.id,
-                selectableActionAriaLabelledby: learningExperienceTopic.id,
-                selectableActionId: learningExperienceTopic.id,
-              }}
+              selectableActions={{selectableActionAriaLabelledby: learningExperienceTopic.id}}
             >
               <CardTitle>
                 <Flex>

@@ -3,7 +3,9 @@ import { useState } from 'react';
 import ModalForm from '@components/ModalForm/ModalForm';
 import type { K8sIoApiCoreV1Affinity, K8sResourceCommon } from '@kubev2v/types';
 import type { ModalComponent } from '@openshift-console/dynamic-plugin-sdk/lib/app/modal-support/ModalProvider';
-import { ModalVariant } from '@patternfly/react-core';
+import {
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { isEmpty } from '@utils/helpers';
 import { useForkliftTranslation } from '@utils/i18n';
 

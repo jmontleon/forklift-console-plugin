@@ -11,11 +11,8 @@ import {
 
 import {
   ExpandableSection,
-  Text,
-  TextContent,
-  TextList,
-  TextListItem,
-} from '@patternfly/react-core';
+  Content,
+  } from '@patternfly/react-core';
 import { css } from '@patternfly/react-styles';
 import { isEmpty } from '@utils/helpers';
 
@@ -31,8 +28,8 @@ const HelpTopicSection: FC<HelpTopicSectionProps> = ({ index, listStyleType, top
 
   const renderTopicTitle = () => {
     const title = (
-      <TextContent>
-        <Text component="p">
+      <Content>
+        <Content component="p">
           {listStyleType === ListStyleType.DECIMAL ? (
             <>
               {prefix} {topic.title}
@@ -40,8 +37,8 @@ const HelpTopicSection: FC<HelpTopicSectionProps> = ({ index, listStyleType, top
           ) : (
             topic.title
           )}
-        </Text>
-      </TextContent>
+        </Content>
+      </Content>
     );
 
     if (isEmpty(listStyleType) || listStyleType === ListStyleType.DECIMAL) {
@@ -50,9 +47,9 @@ const HelpTopicSection: FC<HelpTopicSectionProps> = ({ index, listStyleType, top
 
     return (
       <div className={getClassForListStyle(listStyleType)}>
-        <TextList component={listStyleType === ListStyleType.LOWER_ALPHA ? 'ol' : 'ul'}>
-          <TextListItem>{title}</TextListItem>
-        </TextList>
+        <Content component={listStyleType === ListStyleType.LOWER_ALPHA ? 'ol' : 'ul'}>
+          <Content component="li">{title}</Content>
+        </Content>
       </div>
     );
   };
@@ -83,11 +80,11 @@ const HelpTopicSection: FC<HelpTopicSectionProps> = ({ index, listStyleType, top
                 <HelpSubTopic key={subTopic.id} topic={subTopic} noListItem />
               ))
             ) : (
-              <TextList component={getTextListComponentForListStyle(topic.subListStyleType)}>
+              <Content component={getTextListComponentForListStyle(topic.subListStyleType)}>
                 {topic.subTopics.map((subTopic) => (
                   <HelpSubTopic key={subTopic.id} topic={subTopic} />
                 ))}
-              </TextList>
+              </Content>
             )}
           </div>
         </div>

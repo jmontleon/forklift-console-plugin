@@ -12,11 +12,9 @@ import {
   EmptyStateActions,
   EmptyStateBody,
   EmptyStateFooter,
-  EmptyStateHeader,
-  EmptyStateIcon,
   Level,
   LevelItem,
-  TextContent,
+  Content,
 } from '@patternfly/react-core';
 import { PlusCircleIcon } from '@patternfly/react-icons';
 import { ALL_PROJECTS_KEY } from '@utils/constants';
@@ -45,9 +43,7 @@ const PlansEmptyState: FC<PlansEmptyStateProps> = ({ namespace }) => {
   });
 
   return (
-    <EmptyState>
-      <EmptyStateHeader
-        titleText={
+    <EmptyState  headingLevel="h4" icon={PlusCircleIcon}  titleText={
           namespace ? (
             <ForkliftTrans>
               No plans found in project <strong>{namespace}</strong>.
@@ -55,10 +51,7 @@ const PlansEmptyState: FC<PlansEmptyStateProps> = ({ namespace }) => {
           ) : (
             t('No plans found')
           )
-        }
-        headingLevel="h4"
-        icon={<EmptyStateIcon icon={PlusCircleIcon} />}
-      />
+        }>
       <EmptyStateBody>
         {hasSufficientProviders ? (
           t(
@@ -68,7 +61,7 @@ const PlansEmptyState: FC<PlansEmptyStateProps> = ({ namespace }) => {
           <Level hasGutter>
             <LevelItem>
               <Bullseye>
-                <TextContent>
+                <Content>
                   <ForkliftTrans>
                     Migration plans are used to document the moving of virtualization workloads from
                     source providers to target providers. At least one source and one target
@@ -78,7 +71,7 @@ const PlansEmptyState: FC<PlansEmptyStateProps> = ({ namespace }) => {
                     </ExternalLink>
                     .
                   </ForkliftTrans>
-                </TextContent>
+                </Content>
               </Bullseye>
             </LevelItem>
           </Level>
@@ -90,11 +83,11 @@ const PlansEmptyState: FC<PlansEmptyStateProps> = ({ namespace }) => {
           {hasSufficientProviders ? (
             <PlansAddButton namespace={namespace} canCreate={canCreate} />
           ) : (
-            <TextContent>
+            <Content>
               <ExternalLink href={providersListURL} isInline>
                 {t('Go to the providers list page')}
               </ExternalLink>
-            </TextContent>
+            </Content>
           )}
         </EmptyStateActions>
       </EmptyStateFooter>

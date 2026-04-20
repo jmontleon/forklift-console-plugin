@@ -1,25 +1,26 @@
 import { createRef, type FormEvent, useState } from 'react';
 
 import {
-  Button,
-  ButtonVariant,
-  DataList,
-  DataListCell,
-  DataListCheck,
-  DataListControl,
-  DataListDragButton,
-  DataListItem,
-  DataListItemCells,
-  DataListItemRow,
-  DragDrop,
-  Draggable,
-  type DraggableItemPosition,
-  Droppable,
-  Modal,
-  Text,
-  TextContent,
-  TextVariants,
+	Button,
+	ButtonVariant,
+	DataList,
+	DataListCell,
+	DataListCheck,
+	DataListControl,
+	DataListDragButton,
+	DataListItem,
+	DataListItemCells,
+	DataListItemRow,
+	Content,
+	ContentVariants
 } from '@patternfly/react-core';
+import {
+	Modal,
+	DragDrop,
+	Draggable,
+	type DraggableItemPosition,
+	Droppable
+} from '@patternfly/react-core/deprecated';
 
 import type { ResourceField } from '../utils/types';
 
@@ -160,9 +161,9 @@ export const ManageColumnsModal = ({
       isOpen={showModal}
       variant="small"
       description={
-        <TextContent>
-          <Text component={TextVariants.p}>{description}</Text>
-        </TextContent>
+        <Content>
+          <Content component={ContentVariants.p}>{description}</Content>
+        </Content>
       }
       onClose={onClose}
       actions={[

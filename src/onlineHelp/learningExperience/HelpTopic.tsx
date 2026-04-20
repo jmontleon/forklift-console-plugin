@@ -10,7 +10,7 @@ import {
   getTextListComponentForListStyle,
 } from 'src/onlineHelp/learningExperience/utils';
 
-import { Text, TextContent, TextList } from '@patternfly/react-core';
+import { Content,  } from '@patternfly/react-core';
 import { css } from '@patternfly/react-styles';
 
 type HelpTopicProps = {
@@ -19,12 +19,12 @@ type HelpTopicProps = {
 
 const HelpTopic: FC<HelpTopicProps> = ({ topic }) => (
   <>
-    <TextContent>
-      <Text component="h3">
+    <Content>
+      <Content component="h3">
         <span className="pf-v5-u-mr-sm">{topic.icon}</span>
         {topic.title}
-      </Text>
-    </TextContent>
+      </Content>
+    </Content>
     <div className="pf-v5-u-mt-lg">
       {topic.subTopics.map((subTopic, index) => {
         if (topic.subListStyleType === ListStyleType.DESCRIPTIONS) {
@@ -44,13 +44,13 @@ const HelpTopic: FC<HelpTopicProps> = ({ topic }) => (
                     ))
                   ) : (
                     <div className={getClassForListStyle(subTopic.subListStyleType)}>
-                      <TextList
+                      <Content
                         component={getTextListComponentForListStyle(subTopic.subListStyleType)}
                       >
                         {subTopic.subTopics.map((nextSubTopic) => (
                           <HelpSubTopic key={nextSubTopic.id} topic={nextSubTopic} />
                         ))}
-                      </TextList>
+                      </Content>
                     </div>
                   )}
                 </div>

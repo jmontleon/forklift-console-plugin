@@ -2,12 +2,12 @@ import {
   chart_color_blue_100 as blue100,
   chart_color_blue_300 as blue300,
   chart_color_gold_400 as gold400,
-  global_BackgroundColor_dark_400 as bgDark400,
-  global_Color_400 as color400,
-  global_icon_Color_light_dark as lightDark,
-  global_palette_black_400 as black400,
-  global_palette_black_500 as black500,
-  global_palette_red_100 as red100,
+  t_temp_dev_tbd as bgDark400 /* CODEMODS: you should update this color token, original v5 token was global_BackgroundColor_dark_400 */,
+  t_temp_dev_tbd as color400 /* CODEMODS: you should update this color token, original v5 token was global_Color_400 */,
+  t_temp_dev_tbd as lightDark /* CODEMODS: you should update this color token, original v5 token was global_icon_Color_light_dark */,
+  t_temp_dev_tbd as black400 /* CODEMODS: you should update this color token, original v5 token was global_palette_black_400 */,
+  t_temp_dev_tbd as black500 /* CODEMODS: you should update this color token, original v5 token was global_palette_black_500 */,
+  t_temp_dev_tbd as red100 /* CODEMODS: you should update this color token, original v5 token was global_palette_red_100 */,
 } from '@patternfly/react-tokens';
 
 export const ChartColors = {

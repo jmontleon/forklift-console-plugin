@@ -6,12 +6,12 @@ import { TimeRangeOptions } from 'src/overview/tabs/Overview/utils/timeRangeOpti
 
 import { PlanModelRef } from '@kubev2v/types';
 import {
-  Chart,
-  ChartArea,
-  ChartAxis,
-  ChartStack,
-  ChartVoronoiContainer,
-} from '@patternfly/react-charts';
+	Chart,
+	ChartArea,
+	ChartAxis,
+	ChartStack,
+	ChartVoronoiContainer
+} from '@patternfly/react-charts/victory';
 import type { ChartAreaProps } from '@patternfly/react-charts/src/components/ChartArea/ChartArea';
 import { Button, ButtonVariant } from '@patternfly/react-core';
 import { TELEMETRY_EVENTS } from '@utils/analytics/constants';

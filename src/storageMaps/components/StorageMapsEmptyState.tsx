@@ -12,11 +12,9 @@ import {
   EmptyStateActions,
   EmptyStateBody,
   EmptyStateFooter,
-  EmptyStateHeader,
-  EmptyStateIcon,
   Level,
   LevelItem,
-  TextContent,
+  Content,
 } from '@patternfly/react-core';
 import { PlusCircleIcon } from '@patternfly/react-icons';
 import { FORKLIFT_DOCS_URL } from '@utils/links';
@@ -36,9 +34,7 @@ const StorageMapsEmptyState: FC<StorageMapsEmptyStateProps> = ({ namespace }) =>
   });
 
   return (
-    <EmptyState>
-      <EmptyStateHeader
-        titleText={
+    <EmptyState  headingLevel="h4" icon={PlusCircleIcon}  titleText={
           namespace ? (
             <ForkliftTrans>
               No storage maps found in project <strong>{namespace}</strong>.
@@ -46,10 +42,7 @@ const StorageMapsEmptyState: FC<StorageMapsEmptyStateProps> = ({ namespace }) =>
           ) : (
             t('No storage maps found')
           )
-        }
-        headingLevel="h4"
-        icon={<EmptyStateIcon icon={PlusCircleIcon} />}
-      />
+        }>
       <EmptyStateBody>
         {hasSufficientProviders ? (
           t('Migration storage maps are used to map storages between source and target providers.')
@@ -57,7 +50,7 @@ const StorageMapsEmptyState: FC<StorageMapsEmptyStateProps> = ({ namespace }) =>
           <Level hasGutter>
             <LevelItem>
               <Bullseye>
-                <TextContent>
+                <Content>
                   <ForkliftTrans>
                     Migration storage maps are used to map source storages to OpenShift
                     Virtualization storage classes. At least one source and one target provider must
@@ -67,7 +60,7 @@ const StorageMapsEmptyState: FC<StorageMapsEmptyStateProps> = ({ namespace }) =>
                     </ExternalLink>
                     .
                   </ForkliftTrans>
-                </TextContent>
+                </Content>
               </Bullseye>
             </LevelItem>
           </Level>
@@ -78,11 +71,11 @@ const StorageMapsEmptyState: FC<StorageMapsEmptyStateProps> = ({ namespace }) =>
           {hasSufficientProviders ? (
             <StorageMapsAddButton namespace={namespace} />
           ) : (
-            <TextContent>
+            <Content>
               <ExternalLink href={providersListURL} isInline>
                 {t('Go to the providers list page')}
               </ExternalLink>
-            </TextContent>
+            </Content>
           )}
         </EmptyStateActions>
       </EmptyStateFooter>

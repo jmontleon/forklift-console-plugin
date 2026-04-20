@@ -49,11 +49,11 @@ export const FreetextFilter = ({
   return (
     <ToolbarFilter
       key={filterId}
-      chips={selectedFilters ?? []}
-      deleteChip={(category, option) =>
+      labels={selectedFilters ?? []}
+      deleteLabel={(category, option) =>
         onFilterUpdate(selectedFilters?.filter((value) => value !== option) ?? [])
       }
-      deleteChipGroup={() => onFilterUpdate([])}
+      deleteLabelGroup={() => onFilterUpdate([])}
       categoryName={title}
       showToolbarItem={showFilter}
     >

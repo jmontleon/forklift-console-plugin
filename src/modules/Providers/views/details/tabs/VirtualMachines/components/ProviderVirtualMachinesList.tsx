@@ -57,12 +57,11 @@ export const ProviderVirtualMachinesList: FC<ProviderVirtualMachinesListProps> =
   // Render the spinner while data is loading
   if (vmDataLoading) {
     return (
-      <EmptyState variant={EmptyStateVariant.sm}>
-        <Spinner size="xl" />
-        <Title headingLevel="h4" size="lg">
+      <EmptyState titleText={<Title headingLevel="h4" size="lg">
           {t('Loading virtual machines...')}
-        </Title>
-      </EmptyState>
+        </Title>} variant={EmptyStateVariant.sm}>
+        <Spinner size="xl" />
+        </EmptyState>
     );
   }
 

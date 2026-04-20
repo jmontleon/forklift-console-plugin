@@ -9,9 +9,8 @@ import {
   Button,
   ButtonVariant,
   Popover,
-  Text,
-  TextContent,
-  TextVariants,
+  Content,
+  ContentVariants,
 } from '@patternfly/react-core';
 
 import type { CellProps } from './CellProps';
@@ -36,17 +35,17 @@ export const ErrorStatusCell: FC<CellProps & { children: ReactNode; phaseLabel: 
 
   // Set the footer content
   const footerContent = (
-    <TextContent>
-      <Text component={TextVariants.p}>
+    <Content>
+      <Content component={ContentVariants.p}>
         {t(
           `To troubleshoot, view the storage map details page
           and check the Forklift controller pod logs.`,
         )}
-      </Text>
-      <Text component={TextVariants.p}>
+      </Content>
+      <Content component={ContentVariants.p}>
         <Link to={StorageMapURL}>{t('View storage map details')}</Link>
-      </Text>
-    </TextContent>
+      </Content>
+    </Content>
   );
 
   return (

@@ -17,7 +17,7 @@ const PlanResourcesTable: FC<PlanResourcesTableProps> = ({
 }) => {
   const { t } = useForkliftTranslation();
   return (
-    <PageSection variant="light">
+    <PageSection hasBodyWrapper={false} >
       <SectionHeading text={t('Resources')} />
       <Table variant="compact" isStriped>
         <Thead>

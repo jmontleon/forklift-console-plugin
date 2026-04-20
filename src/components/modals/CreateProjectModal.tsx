@@ -6,20 +6,21 @@ import { k8sCreate, type K8sResourceCommon } from '@openshift-console/dynamic-pl
 import type { ModalComponent } from '@openshift-console/dynamic-plugin-sdk/lib/app/modal-support/ModalProvider';
 import { ProjectModel } from '@openshift-console/dynamic-plugin-sdk/lib/models';
 import {
-  Alert,
-  AlertVariant,
-  Button,
-  ButtonVariant,
-  Form,
-  FormGroup,
-  Modal,
-  ModalVariant,
-  Text,
-  TextArea,
-  TextContent,
-  TextInput,
-  TextVariants,
+	Alert,
+	AlertVariant,
+	Button,
+	ButtonVariant,
+	Form,
+	FormGroup,
+	Content,
+	TextArea,
+	TextInput,
+	ContentVariants
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { isUpstream } from '@utils/env';
 import { useForkliftTranslation } from '@utils/i18n';
 
@@ -110,21 +111,21 @@ const CreateProjectModal: ModalComponent<CreateProjectModalProps> = ({ closeModa
       ]}
     >
       <Form onSubmit={submit} name="form">
-        <TextContent>
-          <Text component={TextVariants.p}>
+        <Content>
+          <Content component={ContentVariants.p}>
             {t(
               'A project, also known as a namespace, separates resources within clusters. It is an alternative representation of a Kubernetes namespace.',
             )}{' '}
             <ExternalLink href={projectsURL} isInline hideIcon>
               {t('Learn more about projects.')}
             </ExternalLink>
-          </Text>
-        </TextContent>
+          </Content>
+        </Content>
         <FormGroup
           fieldId="input-name"
           label={t('Name')}
           isRequired
-          labelIcon={<ProjectNameHelp />}
+          labelHelp={<ProjectNameHelp />}
         >
           <TextInput
             id="input-name"

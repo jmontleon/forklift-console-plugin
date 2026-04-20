@@ -69,10 +69,9 @@ const NetworkMapSelect = (
   }, [allNetworkMaps, includeOwnerReferenced]);
 
   const emptyState = (
-    <EmptyState variant={EmptyStateVariant.xs}>
-      <Title headingLevel="h4" size="md">
+    <EmptyState titleText={<Title headingLevel="h4" size="md">
         {t('You do not have any network maps without owner references.')}
-      </Title>
+      </Title>} variant={EmptyStateVariant.xs}>
       <EmptyStateBody>
         <ExternalLink href={`${networkMapsListUrl}/~new`} isInline>
           {t('Create a network map without an owner')}

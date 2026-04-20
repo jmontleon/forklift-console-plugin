@@ -11,18 +11,19 @@ import { getImages } from '@components/images/logos';
 import { ProviderModelRef } from '@kubev2v/types';
 import { useActiveNamespace, useFlag } from '@openshift-console/dynamic-plugin-sdk';
 import {
-  Card,
-  CardBody,
-  ExpandableSection,
-  Flex,
-  FlexItem,
-  Split,
-  SplitItem,
-  Text,
-  TextContent,
-  TextVariants,
-  Tile,
+	Card,
+	CardBody,
+	ExpandableSection,
+	Flex,
+	FlexItem,
+	Split,
+	SplitItem,
+	Content,
+	ContentVariants
 } from '@patternfly/react-core';
+import {
+	Tile
+} from '@patternfly/react-core/deprecated';
 import { type ProviderType, TELEMETRY_EVENTS } from '@utils/analytics/constants';
 import { useForkliftAnalytics } from '@utils/analytics/hooks/useForkliftAnalytics';
 import { Namespace } from '@utils/constants';
@@ -64,9 +65,9 @@ const WelcomeCard: FC = () => {
       <CardBody>
         <ExpandableSection
           toggleContent={
-            <TextContent>
-              <Text component={TextVariants.h3}>{t('Welcome')}</Text>
-            </TextContent>
+            <Content>
+              <Content component={ContentVariants.h3}>{t('Welcome')}</Content>
+            </Content>
           }
           isExpanded={!hideWelcomeCardByContext}
           onToggle={(_ev, isExpanded) => {
@@ -80,7 +81,7 @@ const WelcomeCard: FC = () => {
             <SplitItem className="forklift-overview__welcome-right">
               <Flex direction={{ default: 'column' }} spacer={{ default: 'spacerMd' }}>
                 <FlexItem>
-                  <Text className="forklift-overview__welcome-text">
+                  <Content component="p" className="forklift-overview__welcome-text">
                     <ForkliftTrans>
                       Migration Toolkit for Virtualization (MTV) migrates virtual machines at scale
                       to{' '}
@@ -90,12 +91,12 @@ const WelcomeCard: FC = () => {
                       . This allows organizations to more easily access workloads running on virtual
                       machines while developing new cloud-native applications.
                     </ForkliftTrans>
-                  </Text>
+                  </Content>
                 </FlexItem>
                 <FlexItem>
-                  <Text className="forklift-overview__welcome-text">
+                  <Content component="p" className="forklift-overview__welcome-text">
                     <ForkliftTrans>You can migrate virtual machines from:</ForkliftTrans>
-                  </Text>
+                  </Content>
                 </FlexItem>
                 <FlexItem>
                   <div className="forklift-overview__welcome-tiles">

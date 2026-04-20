@@ -8,7 +8,7 @@ import {
   Select,
   SelectList,
   SelectOption,
-  type ToolbarChip,
+  type ToolbarLabel,
   ToolbarFilter,
 } from '@patternfly/react-core';
 import { isEmpty } from '@utils/helpers';
@@ -50,7 +50,7 @@ export const EnumFilter = ({
     supportedEnumValues,
   });
 
-  const deleteFilter = (label: string | ToolbarChip): void => {
+  const deleteFilter = (label: string | ToolbarLabel): void => {
     onUniqueFilterUpdate(selectedUniqueEnumLabels.filter((filterLabel) => filterLabel !== label));
   };
 
@@ -102,11 +102,11 @@ export const EnumFilter = ({
   return (
     <ToolbarFilter
       key={filterId}
-      chips={selectedUniqueEnumLabels}
-      deleteChip={(category, option) => {
+      labels={selectedUniqueEnumLabels}
+      deleteLabel={(category, option) => {
         deleteFilter(option);
       }}
-      deleteChipGroup={() => {
+      deleteLabelGroup={() => {
         onUniqueFilterUpdate([]);
       }}
       categoryName={title}

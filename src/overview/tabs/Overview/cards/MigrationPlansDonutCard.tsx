@@ -5,7 +5,9 @@ import { PlanStatuses } from 'src/plans/details/components/PlanStatus/utils/type
 import { useForkliftTranslation } from 'src/utils/i18n';
 
 import { PlanModelRef, type V1beta1ForkliftController } from '@kubev2v/types';
-import { ChartDonut } from '@patternfly/react-charts';
+import {
+	ChartDonut
+} from '@patternfly/react-charts/victory';
 import { Card, CardBody, CardTitle } from '@patternfly/react-core';
 
 import usePlanStatusCounts from '../hooks/usePlanStatusCounts';

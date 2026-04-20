@@ -5,7 +5,7 @@ import {
   DatePicker,
   InputGroup,
   isValidDate as isValidJSDate,
-  type ToolbarChip,
+  type ToolbarLabel,
   ToolbarFilter,
   Tooltip,
 } from '@patternfly/react-core';
@@ -57,9 +57,9 @@ export const DateRangeFilter = ({
       ),
     };
   };
-  const optionToRange = (option: ToolbarChip): string => option?.key;
+  const optionToRange = (option: ToolbarLabel): string => option?.key;
 
-  const clearSingleRange = (option: ToolbarChip) => {
+  const clearSingleRange = (option: ToolbarLabel) => {
     const target = optionToRange(option);
     onFilterUpdate([...validFilters.filter((range) => range !== target)]);
   };
@@ -94,11 +94,11 @@ export const DateRangeFilter = ({
   return (
     <ToolbarFilter
       key={filterId}
-      chips={validFilters.map(rangeToOption)}
-      deleteChip={(category, option) => {
-        clearSingleRange(option as ToolbarChip);
+      labels={validFilters.map(rangeToOption)}
+      deleteLabel={(category, option) => {
+        clearSingleRange(option as ToolbarLabel);
       }}
-      deleteChipGroup={() => onFilterUpdate([])}
+      deleteLabelGroup={() => onFilterUpdate([])}
       categoryName={title as unknown as string}
       showToolbarItem={showFilter}
     >

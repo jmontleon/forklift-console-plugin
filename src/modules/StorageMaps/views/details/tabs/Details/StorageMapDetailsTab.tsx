@@ -30,24 +30,24 @@ export const StorageMapDetailsTab: FC<StorageMapDetailsTabProps> = ({ name, name
 
   return (
     <LoadingSuspend obj={obj} loaded={loaded} loadError={loadError}>
-      <PageSection variant="light" className="forklift-page-section--details">
+      <PageSection hasBodyWrapper={false}  className="forklift-page-section--details">
         <SectionHeading text={t('Storage map details')} />
         <DetailsSection obj={obj} />
       </PageSection>
 
-      <PageSection variant="light" className="forklift-page-section">
+      <PageSection hasBodyWrapper={false}  className="forklift-page-section">
         <SectionHeading text={t('Providers')} />
         <ProvidersSection obj={obj} />
       </PageSection>
 
-      <PageSection variant="light" className="forklift-page-section">
+      <PageSection hasBodyWrapper={false}  className="forklift-page-section">
         <Flex direction={{ default: 'column' }} spaceItems={{ default: 'spaceItemsLg' }}>
           <SectionHeading text={t('Map')} />
           <MapsSection storageMap={obj} />
         </Flex>
       </PageSection>
 
-      <PageSection variant="light" className="forklift-page-section">
+      <PageSection hasBodyWrapper={false}  className="forklift-page-section">
         <SectionHeading text={t('Conditions')} />
         <ConditionsSection conditions={obj?.status?.conditions ?? []} />
       </PageSection>

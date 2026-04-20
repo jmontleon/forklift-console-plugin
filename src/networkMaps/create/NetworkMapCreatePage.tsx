@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-import { PageSection, PageSectionTypes, PageSectionVariants, Title } from '@patternfly/react-core';
+import { PageSection, PageSectionTypes, Title } from '@patternfly/react-core';
 import { useForkliftTranslation } from '@utils/i18n';
 
 import CreateNetworkMapForm from './CreateNetworkMapForm';
@@ -10,13 +10,13 @@ const NetworkMapCreatePage: FC = () => {
 
   return (
     <>
-      <PageSection variant={PageSectionVariants.light}>
+      <PageSection hasBodyWrapper={false} >
         <Title headingLevel="h2">{t('Create network map')}</Title>
       </PageSection>
 
-      <PageSection
+      <PageSection hasBodyWrapper={false}
         hasOverflowScroll
-        variant={PageSectionVariants.light}
+        
         type={PageSectionTypes.default}
       >
         <CreateNetworkMapForm />

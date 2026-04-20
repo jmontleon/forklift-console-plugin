@@ -7,8 +7,7 @@ import {
   HelperTextItem,
   Label,
   PageSection,
-  PageSectionVariants,
-} from '@patternfly/react-core';
+  } from '@patternfly/react-core';
 import { Table, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
 import { EMPTY_MSG } from '@utils/constants';
 import { isEmpty } from '@utils/helpers';
@@ -32,7 +31,7 @@ export const ConcernsTable: FC<{ vmData: VmData }> = ({ vmData }) => {
 
   if (isEmpty(concerns)) {
     return (
-      <PageSection variant={PageSectionVariants.light}>
+      <PageSection hasBodyWrapper={false} >
         <HelperText>
           <HelperTextItem variant="indeterminate">
             {t('No concerns found for this virtual machine.')}
@@ -45,7 +44,7 @@ export const ConcernsTable: FC<{ vmData: VmData }> = ({ vmData }) => {
   const groupedConcerns = groupConcernsByCategory(concerns);
 
   return (
-    <PageSection variant={PageSectionVariants.light} className="concerns-table">
+    <PageSection hasBodyWrapper={false}  className="concerns-table">
       <Table aria-label="Expandable table" variant="compact">
         <Thead>
           <Tr>

@@ -16,7 +16,7 @@ import {
   SelectList,
   SelectOption,
   type SelectOptionProps,
-  Text,
+  Content,
 } from '@patternfly/react-core';
 import { isEmpty } from '@utils/helpers';
 
@@ -193,8 +193,8 @@ export const FilterableSelect: FunctionComponent<FilterableSelectProps> = ({
               ref={null}
             >
               <>
-                <Text>{createNewOptionLabel}</Text>
-                <Text>{`"${filterValue}"`}</Text>
+                <Content component="p">{createNewOptionLabel}</Content>
+                <Content component="p">{`"${filterValue}"`}</Content>
               </>
             </SelectOption>
           </>

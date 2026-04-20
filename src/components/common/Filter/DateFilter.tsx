@@ -53,11 +53,11 @@ export const DateFilter = ({
   return (
     <ToolbarFilter
       key={filterId}
-      chips={validFilters}
-      deleteChip={(_category, option) => {
+      labels={validFilters}
+      deleteLabel={(_category, option) => {
         clearSingleDate(option as string);
       }}
-      deleteChipGroup={() => onFilterUpdate([])}
+      deleteLabelGroup={() => onFilterUpdate([])}
       categoryName={title ?? ''}
       showToolbarItem={showFilter}
     >

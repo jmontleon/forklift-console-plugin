@@ -7,8 +7,6 @@ import {
   EmptyStateActions,
   EmptyStateBody,
   EmptyStateFooter,
-  EmptyStateHeader,
-  EmptyStateIcon,
   Spinner,
   Title,
 } from '@patternfly/react-core';
@@ -30,13 +28,8 @@ const BaseState = ({
   color?: string;
 }) => {
   return (
-    <EmptyState>
-      <EmptyStateHeader
-        titleText={title}
-        headingLevel="h4"
-        icon={icon && <EmptyStateIcon icon={icon} color={color} />}
-      />
-    </EmptyState>
+    <EmptyState  headingLevel="h4"   titleText={title}>
+      </EmptyState>
   );
 };
 
@@ -68,11 +61,9 @@ export const NoResultsMatchFilter = ({
   clearAllLabel?: string;
 }) => {
   return (
-    <EmptyState>
-      <EmptyStateIcon icon={SearchIcon} />
-      <Title size="lg" headingLevel="h4">
+    <EmptyState titleText={<Title size="lg" headingLevel="h4">
         {title}
-      </Title>
+      </Title>} icon={SearchIcon}>
       <EmptyStateBody>{description}</EmptyStateBody>
       <EmptyStateFooter>
         <EmptyStateActions>

@@ -64,7 +64,7 @@ export const FormGroupWithHelpText: FC<FormGroupWithHelpTextProps> = ({
       label={label}
       isRequired={isRequired}
       fieldId={fieldId}
-      labelIcon={labelIcon}
+      labelHelp={labelIcon}
       role={role}
     >
       {children}

@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 
 import SectionHeading from '@components/headers/SectionHeading';
-import { PageSection, PageSectionVariants } from '@patternfly/react-core';
+import { PageSection,  } from '@patternfly/react-core';
 import { isEmpty } from '@utils/helpers';
 import { useForkliftTranslation } from '@utils/i18n';
 
@@ -22,7 +22,7 @@ const InventorySection: FC<InventorySectionProps> = ({ data }) => {
   if (!InventorySectionByType) return null;
 
   return (
-    <PageSection variant={PageSectionVariants.light} className="forklift-page-section--details">
+    <PageSection hasBodyWrapper={false}  className="forklift-page-section--details">
       <SectionHeading text={t('Provider inventory')} />
       <InventorySectionByType data={data} />
     </PageSection>

@@ -3,14 +3,16 @@ import { type ReactNode, useCallback, useState } from 'react';
 import type { K8sResourceCommon } from '@openshift-console/dynamic-plugin-sdk';
 import type { ModalComponent } from '@openshift-console/dynamic-plugin-sdk/lib/app/modal-support/ModalProvider';
 import {
-  Alert,
-  AlertVariant,
-  Button,
-  type ButtonProps,
-  ButtonVariant,
-  Modal,
-  ModalVariant,
+	Alert,
+	AlertVariant,
+	Button,
+	type ButtonProps,
+	ButtonVariant
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { useForkliftTranslation } from '@utils/i18n';
 
 type ModalFormProps = {

@@ -11,8 +11,8 @@ import {
   FormGroup,
   Stack,
   StackItem,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
 } from '@patternfly/react-core';
 import { ForkliftTrans, useForkliftTranslation } from '@utils/i18n';
 
@@ -41,11 +41,11 @@ const GuestConversionEditModal: ModalComponent<EditPlanProps> = ({ resource, ...
     >
       <Stack hasGutter>
         <StackItem>
-          <Text component={TextVariants.p} className="pf-v5-u-color-200">
+          <Content component={ContentVariants.p} className="pf-v5-u-color-200">
             {t(
               'Guest conversion uses the virt-v2v tool to modify all of the internal configurations of the VMs in the plan to make them compatible with Red Hat OpenShift Virtualization.',
             )}
-          </Text>
+          </Content>
         </StackItem>
 
         <StackItem>

@@ -1,17 +1,16 @@
 import { type FC, type FormEvent, type Ref, type RefObject, useMemo, useState } from 'react';
 
 import {
-  Button,
-  ButtonVariant,
-  Chip,
-  ChipGroup,
-  MenuToggle,
-  type MenuToggleElement,
-  type MenuToggleProps,
-  TextInputGroup,
-  TextInputGroupMain,
-  TextInputGroupUtilities,
+	Label, LabelGroup, Button,
+	ButtonVariant,
+	MenuToggle,
+	type MenuToggleElement,
+	type MenuToggleProps,
+	TextInputGroup,
+	TextInputGroupMain,
+	TextInputGroupUtilities
 } from '@patternfly/react-core';
+
 import { TimesIcon } from '@patternfly/react-icons';
 import { isEmpty } from '@utils/helpers';
 
@@ -140,19 +139,19 @@ const MultiTypeaheadMenuToggle: FC<MultiTypeaheadMenuToggleProps> = ({
             setIsFocused(false);
           }}
         >
-          <ChipGroup aria-label="Current selections">
+          <LabelGroup aria-label="Current selections">
             {selectedOptions.map((opt) => (
-              <Chip
+              <Label variant="outline"
                 key={String(opt.value)}
-                onClick={(ev) => {
+                onClose={(ev) => {
                   ev.stopPropagation();
                   onChipRemove(opt.value);
                 }}
               >
                 {opt.content}
-              </Chip>
+              </Label>
             ))}
-          </ChipGroup>
+          </LabelGroup>
         </TextInputGroupMain>
 
         <TextInputGroupUtilities

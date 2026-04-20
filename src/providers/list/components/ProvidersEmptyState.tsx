@@ -8,15 +8,10 @@ import {
   EmptyStateActions,
   EmptyStateBody,
   EmptyStateFooter,
-  EmptyStateHeader,
-  EmptyStateIcon,
   Level,
   LevelItem,
-  Text,
-  TextContent,
-  TextList,
-  TextListItem,
-} from '@patternfly/react-core';
+  Content,
+  } from '@patternfly/react-core';
 import { PlusCircleIcon } from '@patternfly/react-icons';
 
 import { ExternalLink } from '../../../components/common/ExternalLink/ExternalLink';
@@ -32,9 +27,7 @@ const ProvidersEmptyState: FC<ProvidersEmptyStateProps> = ({ canCreate, namespac
   const { t } = useForkliftTranslation();
 
   return (
-    <EmptyState>
-      <EmptyStateHeader
-        titleText={
+    <EmptyState  headingLevel="h4" icon={PlusCircleIcon}  titleText={
           namespace ? (
             <ForkliftTrans>
               No providers found in project <strong>{namespace}</strong>
@@ -42,16 +35,13 @@ const ProvidersEmptyState: FC<ProvidersEmptyStateProps> = ({ canCreate, namespac
           ) : (
             t('No providers found')
           )
-        }
-        headingLevel="h4"
-        icon={<EmptyStateIcon icon={PlusCircleIcon} />}
-      />
+        }>
       <EmptyStateBody>
         <Level hasGutter>
           <LevelItem>
             <Bullseye>
-              <TextContent>
-                <Text>
+              <Content>
+                <Content component="p">
                   <ForkliftTrans>
                     Migrating virtualization workloads is a multi-step process.{' '}
                     <ExternalLink href={DOC_MAIN_HELP_LINK} isInline>
@@ -59,24 +49,24 @@ const ProvidersEmptyState: FC<ProvidersEmptyStateProps> = ({ canCreate, namespac
                     </ExternalLink>
                     .
                   </ForkliftTrans>
-                </Text>
-                <TextList isPlain>
-                  <TextListItem>
+                </Content>
+                <Content component="ul" isPlainList>
+                  <Content component="li">
                     {t('1. Add source and target providers for the migration.')}
-                  </TextListItem>
-                  <TextListItem>
+                  </Content>
+                  <Content component="li">
                     {t(
                       '2. Map source datastores, storage domains, volume types, storage classes and networks to their respective target storage classes and networks.',
                     )}
-                  </TextListItem>
-                  <TextListItem>
+                  </Content>
+                  <Content component="li">
                     {t(
                       '3. Create a migration plan and select VMs from the source provider for migration.',
                     )}
-                  </TextListItem>
-                  <TextListItem>{t('4. Run the migration plan.')}</TextListItem>
-                </TextList>
-              </TextContent>
+                  </Content>
+                  <Content component="li">{t('4. Run the migration plan.')}</Content>
+                </Content>
+              </Content>
             </Bullseye>
           </LevelItem>
         </Level>

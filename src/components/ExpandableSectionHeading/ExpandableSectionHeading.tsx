@@ -25,13 +25,7 @@ const ExpandableSectionHeading: FC<ExpandableSectionHeadingProps> = ({
     <>
       <Flex alignItems={{ default: 'alignItemsCenter' }} gap={{ default: 'gapSm' }}>
         <FlexItem>
-          <Button
-            className="expandable-section-heading"
-            isInline
-            variant={ButtonVariant.plain}
-            onClick={setShowSection}
-          >
-            <SectionHeading
+          <Button icon={<SectionHeading
               text={
                 <Flex
                   className="expandable-section-heading__title"
@@ -42,8 +36,12 @@ const ExpandableSectionHeading: FC<ExpandableSectionHeadingProps> = ({
                   <FlexItem>{sectionTitle}</FlexItem>
                 </Flex>
               }
-            />
-          </Button>
+            />}
+            className="expandable-section-heading"
+            isInline
+            variant={ButtonVariant.plain}
+            onClick={setShowSection}
+           />
         </FlexItem>
         {sectionHelpTip ? (
           <FlexItem>
