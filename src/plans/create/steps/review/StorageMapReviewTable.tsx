@@ -1,4 +1,4 @@
-import { type FC, Fragment, useState } from 'react';
+import { type FC, useState } from 'react';
 import { useWatch } from 'react-hook-form';
 import { storageMapFieldLabels } from 'src/storageMaps/constants';
 
@@ -53,8 +53,7 @@ const StorageMapReviewTable: FC = () => {
         </Tr>
       </Thead>
 
-      <Tbody>
-        {storageMap.map((mapping, index) => {
+      {storageMap.map((mapping, index) => {
           // Only render rows that have both source and target storage names
           if (
             mapping[CreatePlanStorageMapFieldId.SourceStorage].name &&
@@ -68,7 +67,7 @@ const StorageMapReviewTable: FC = () => {
               mapping[CreatePlanStorageMapFieldId.StorageProduct];
 
             return (
-              <Fragment key={rowKey}>
+              <Tbody key={rowKey} isExpanded={isExpanded}>
                 <Tr>
                   {hasOffloadStorage && (
                     <Td
@@ -94,7 +93,7 @@ const StorageMapReviewTable: FC = () => {
                   <Tr isExpanded>
                     <Td />
                     <Td colSpan={3}>
-                      <Stack hasGutter className="pf-v5-u-pt-md pf-v5-u-pb-md">
+                      <Stack hasGutter className="pf-v6-u-pt-md pf-v6-u-pb-md">
                         <StackItem>
                           <DescriptionList isHorizontal isCompact>
                             <DescriptionListGroup>
@@ -127,13 +126,12 @@ const StorageMapReviewTable: FC = () => {
                     </Td>
                   </Tr>
                 )}
-              </Fragment>
+              </Tbody>
             );
           }
 
           return null;
         })}
-      </Tbody>
     </Table>
   );
 };

@@ -43,9 +43,7 @@ export const TableView = <T,>({
   return (
     <Table aria-label={ariaLabel} variant="compact" isStickyHeader>
       <Thead>
-        <Tr>
-          <Header {...{ activeSort, dataOnScreen: entities, setActiveSort, visibleColumns }} />
-        </Tr>
+        <Header {...{ activeSort, dataOnScreen: entities, setActiveSort, visibleColumns }} />
       </Thead>
       <Tbody>
         {hasChildren && (

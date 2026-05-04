@@ -1,13 +1,13 @@
 import {
   chart_color_blue_100 as blue100,
   chart_color_blue_300 as blue300,
-  chart_color_gold_400 as gold400,
-  global_BackgroundColor_dark_400 as bgDark400,
-  global_Color_400 as color400,
-  global_icon_Color_light_dark as lightDark,
-  global_palette_black_400 as black400,
-  global_palette_black_500 as black500,
-  global_palette_red_100 as red100,
+  chart_color_teal_400 as gold400,
+  t_global_background_color_600 as bgDark400,
+  t_global_text_color_400 as color400,
+  t_global_icon_color_subtle as lightDark,
+  t_color_gray_30 as black400,
+  t_color_gray_40 as black500,
+  t_color_red_orange_60 as red100,
 } from '@patternfly/react-tokens';
 
 export const ChartColors = {

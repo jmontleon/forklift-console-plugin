@@ -14,14 +14,6 @@ type FindProviderFunction = (args: {
 const findProvider: FindProviderFunction = ({ name, providers }) =>
   providers.find((provider) => provider.metadata?.name === name);
 
-const ProviderOption = (provider: V1beta1Provider, index: number) => (
-  <FormSelectOption
-    key={provider?.metadata?.name ?? index}
-    value={provider?.metadata?.name}
-    label={provider?.metadata?.name ?? ''}
-  />
-);
-
 export const ProvidersEdit: FC<ProvidersEditProps> = ({
   helpContent,
   invalidLabel,
@@ -65,7 +57,13 @@ export const ProvidersEdit: FC<ProvidersEditProps> = ({
                 isPlaceholder
                 isDisabled
               />,
-              ...providers.map(ProviderOption),
+              ...providers.map((provider, index) => (
+                <FormSelectOption
+                  key={provider?.metadata?.name ?? index}
+                  value={provider?.metadata?.name}
+                  label={provider?.metadata?.name ?? ''}
+                />
+              )),
             ]}
           </FormSelect>
         </FormGroupWithHelpText>

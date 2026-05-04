@@ -4,7 +4,7 @@ import { FormGroupWithHelpText } from 'src/components/common/FormGroupWithHelpTe
 import { OpenstackSecretFieldsId } from 'src/providers/utils/constants';
 import { useForkliftTranslation } from 'src/utils/i18n';
 
-import { Button, ButtonVariant, InputGroup, TextInput } from '@patternfly/react-core';
+import { Button, ButtonVariant, InputGroup, InputGroupItem, TextInput } from '@patternfly/react-core';
 import { EyeIcon, EyeSlashIcon } from '@patternfly/react-icons';
 import type { ValidationMsg } from '@utils/validation/Validation';
 
@@ -91,22 +91,26 @@ const PasswordSecretFieldsEditSection: FC<CredentialsEditModeByTypeProps> = ({
         validated={passwordValidation.type}
       >
         <InputGroup>
-          <TextInput
-            spellCheck="false"
-            isRequired
-            type={passwordHidden ? 'password' : 'text'}
-            aria-label="Password input"
-            value={password}
-            onChange={onChangeFactory(OpenstackSecretFieldsId.Password)}
-            validated={passwordValidation.type}
-          />
-          <Button
-            variant={ButtonVariant.control}
-            onClick={onClickTogglePassword}
-            aria-label={passwordHidden ? 'Show password' : 'Hide password'}
-          >
-            {passwordHidden ? <EyeIcon /> : <EyeSlashIcon />}
-          </Button>
+          <InputGroupItem isFill>
+            <TextInput
+              spellCheck="false"
+              isRequired
+              type={passwordHidden ? 'password' : 'text'}
+              aria-label="Password input"
+              value={password}
+              onChange={onChangeFactory(OpenstackSecretFieldsId.Password)}
+              validated={passwordValidation.type}
+            />
+          </InputGroupItem>
+          <InputGroupItem>
+            <Button
+              variant={ButtonVariant.control}
+              onClick={onClickTogglePassword}
+              aria-label={passwordHidden ? 'Show password' : 'Hide password'}
+            >
+              {passwordHidden ? <EyeIcon /> : <EyeSlashIcon />}
+            </Button>
+          </InputGroupItem>
         </InputGroup>
       </FormGroupWithHelpText>
 

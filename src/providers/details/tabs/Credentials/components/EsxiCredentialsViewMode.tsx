@@ -6,7 +6,7 @@ import { FieldWithClipboardCopy } from 'src/modules/Providers/views/details/comp
 import { MaskedField } from 'src/modules/Providers/views/details/components/CredentialsSection/MaskedField';
 import { ForkliftTrans, useForkliftTranslation } from 'src/utils/i18n';
 
-import { DescriptionList, Text } from '@patternfly/react-core';
+import { Content, DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 
 import { CacertHelperTextPopover, InsecureSkipVerifyHelperTextPopover } from './utils/constants';
 import { getDecodedValue } from './utils/getDecodedValue';
@@ -56,9 +56,11 @@ const EsxiCredentialsViewMode: FC<CredentialsViewModeByTypeProps> = ({ reveal, s
     <>
       <div className="forklift-page-secret-title-div">
         <DescriptionList className="forklift-page-secret-title">
-          <DisplayTitle title={fields.user.label} />
+          <DescriptionListGroup>
+            <DisplayTitle title={fields.user.label} />
+          </DescriptionListGroup>
         </DescriptionList>
-        <Text>{fields.user.description}</Text>
+        <Content>{fields.user.description}</Content>
       </div>
       <div className="forklift-page-secret-content-div">
         {reveal ? (
@@ -70,9 +72,11 @@ const EsxiCredentialsViewMode: FC<CredentialsViewModeByTypeProps> = ({ reveal, s
 
       <div className="forklift-page-secret-title-div">
         <DescriptionList className="forklift-page-secret-title">
-          <DisplayTitle title={fields.password.label} />
+          <DescriptionListGroup>
+            <DisplayTitle title={fields.password.label} />
+          </DescriptionListGroup>
         </DescriptionList>
-        <Text>{fields.password.description}</Text>
+        <Content>{fields.password.description}</Content>
       </div>
       <div className="forklift-page-secret-content-div">
         {reveal ? (
@@ -84,13 +88,15 @@ const EsxiCredentialsViewMode: FC<CredentialsViewModeByTypeProps> = ({ reveal, s
 
       <div className="forklift-page-secret-title-div">
         <DescriptionList className="forklift-page-secret-title">
-          <DisplayTitle
-            title={fields.insecureSkipVerify.label}
-            showHelpIconNextToTitle={true}
-            helpContent={<Text>{fields.insecureSkipVerify.helperTextPopover}</Text>}
-          />
+          <DescriptionListGroup>
+            <DisplayTitle
+              title={fields.insecureSkipVerify.label}
+              showHelpIconNextToTitle={true}
+              helpContent={<Content>{fields.insecureSkipVerify.helperTextPopover}</Content>}
+            />
+          </DescriptionListGroup>
         </DescriptionList>
-        <Text>{fields.insecureSkipVerify.description}</Text>
+        <Content>{fields.insecureSkipVerify.description}</Content>
       </div>
       <div className="forklift-page-secret-content-div">
         {reveal ? (
@@ -105,13 +111,15 @@ const EsxiCredentialsViewMode: FC<CredentialsViewModeByTypeProps> = ({ reveal, s
 
       <div className="forklift-page-secret-title-div">
         <DescriptionList>
-          <DisplayTitle
-            title={fields.cacert.label}
-            showHelpIconNextToTitle={true}
-            helpContent={<Text>{fields.cacert.helperTextPopover}</Text>}
-          />
+          <DescriptionListGroup>
+            <DisplayTitle
+              title={fields.cacert.label}
+              showHelpIconNextToTitle={true}
+              helpContent={<Content>{fields.cacert.helperTextPopover}</Content>}
+            />
+          </DescriptionListGroup>
         </DescriptionList>
-        <Text>{fields.cacert.description}</Text>
+        <Content>{fields.cacert.description}</Content>
       </div>
       <div className="forklift-page-secret-content-div">
         {reveal ? (

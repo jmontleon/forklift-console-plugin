@@ -17,13 +17,15 @@ const PlanResourcesTable: FC<PlanResourcesTableProps> = ({
 }) => {
   const { t } = useForkliftTranslation();
   return (
-    <PageSection variant="light">
+    <PageSection variant="secondary">
       <SectionHeading text={t('Resources')} />
       <Table variant="compact" isStriped>
         <Thead>
-          <Th></Th>
-          <Th>{t('Total virtual machines')}</Th>
-          <Th>{t('Running virtual machines')}</Th>
+          <Tr>
+            <Th></Th>
+            <Th>{t('Total virtual machines')}</Th>
+            <Th>{t('Running virtual machines')}</Th>
+          </Tr>
         </Thead>
         <Tbody>
           <Tr>

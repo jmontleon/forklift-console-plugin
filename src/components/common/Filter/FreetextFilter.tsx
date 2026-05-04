@@ -1,6 +1,6 @@
 import { type FormEvent, type SyntheticEvent, useState } from 'react';
 
-import { InputGroup, SearchInput, ToolbarFilter } from '@patternfly/react-core';
+import { InputGroup, InputGroupItem, SearchInput, ToolbarFilter } from '@patternfly/react-core';
 
 import type { FilterTypeProps } from './types';
 
@@ -49,22 +49,24 @@ export const FreetextFilter = ({
   return (
     <ToolbarFilter
       key={filterId}
-      chips={selectedFilters ?? []}
-      deleteChip={(category, option) =>
+      labels={selectedFilters ?? []}
+      deleteLabel={(category, option) =>
         onFilterUpdate(selectedFilters?.filter((value) => value !== option) ?? [])
       }
-      deleteChipGroup={() => onFilterUpdate([])}
+      deleteLabelGroup={() => onFilterUpdate([])}
       categoryName={title}
       showToolbarItem={showFilter}
     >
       <InputGroup>
-        <SearchInput
-          placeholder={placeholderLabel}
-          value={inputValue}
-          onChange={onChange}
-          onSearch={onTextInput}
-          onClear={onClear}
-        />
+        <InputGroupItem>
+          <SearchInput
+            placeholder={placeholderLabel}
+            value={inputValue}
+            onChange={onChange}
+            onSearch={onTextInput}
+            onClear={onClear}
+          />
+        </InputGroupItem>
       </InputGroup>
     </ToolbarFilter>
   );

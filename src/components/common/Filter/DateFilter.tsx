@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from 'react';
 
-import { DatePicker, InputGroup, ToolbarFilter } from '@patternfly/react-core';
+import { DatePicker, InputGroup, InputGroupItem, ToolbarFilter } from '@patternfly/react-core';
 
 import { changeFormatToISODate, isValidDate, parseISOtoJSDate, toISODate } from '../utils/dates';
 
@@ -53,26 +53,28 @@ export const DateFilter = ({
   return (
     <ToolbarFilter
       key={filterId}
-      chips={validFilters}
-      deleteChip={(_category, option) => {
+      labels={validFilters}
+      deleteLabel={(_category, option) => {
         clearSingleDate(option as string);
       }}
-      deleteChipGroup={() => onFilterUpdate([])}
+      deleteLabelGroup={() => onFilterUpdate([])}
       categoryName={title ?? ''}
       showToolbarItem={showFilter}
     >
       <InputGroup>
-        <DatePicker
-          value={date}
-          dateFormat={toISODate}
-          dateParse={parseISOtoJSDate}
-          onChange={onDateChange}
-          aria-label={title}
-          placeholder={placeholderLabel}
-          invalidFormatText={placeholderLabel}
-          // default value ("parent") creates collision with sticky table header
-          appendTo={document.body}
-        />
+        <InputGroupItem>
+          <DatePicker
+            value={date}
+            dateFormat={toISODate}
+            dateParse={parseISOtoJSDate}
+            onChange={onDateChange}
+            aria-label={title}
+            placeholder={placeholderLabel}
+            invalidFormatText={placeholderLabel}
+            // default value ("parent") creates collision with sticky table header
+            appendTo={document.body}
+          />
+        </InputGroupItem>
       </InputGroup>
     </ToolbarFilter>
   );

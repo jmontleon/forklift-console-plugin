@@ -15,7 +15,6 @@ import {
   EmptyStateVariant,
   SelectList,
   SelectOption,
-  Title,
 } from '@patternfly/react-core';
 import { getName } from '@utils/crds/common/selectors';
 import { isEmpty } from '@utils/helpers';
@@ -68,10 +67,7 @@ const StorageMapSelect = (
   }, [allStorageMaps, includeOwnerReferenced]);
 
   const emptyState = (
-    <EmptyState variant={EmptyStateVariant.xs}>
-      <Title headingLevel="h4" size="md">
-        {t('You do not have any storage maps without owner references.')}
-      </Title>
+    <EmptyState variant={EmptyStateVariant.xs} headingLevel="h4" titleText={t('You do not have any storage maps without owner references.')}>
       <EmptyStateBody>
         <ExternalLink href={`${storageMapsListUrl}/~new`} isInline>
           {t('Create a storage map without an owner')}

@@ -7,10 +7,7 @@ import {
   EmptyStateActions,
   EmptyStateBody,
   EmptyStateFooter,
-  EmptyStateHeader,
-  EmptyStateIcon,
   Spinner,
-  Title,
 } from '@patternfly/react-core';
 import { ExclamationCircleIcon, SearchIcon } from '@patternfly/react-icons';
 
@@ -22,21 +19,22 @@ import { ExclamationCircleIcon, SearchIcon } from '@patternfly/react-icons';
  */
 const BaseState = ({
   color,
-  icon,
+  icon: IconComponent,
   title,
 }: {
   title?: string;
   icon?: ComponentType<unknown>;
   color?: string;
 }) => {
+  const iconElement = IconComponent
+    ? () => <IconComponent style={color ? { color } : undefined} />
+    : undefined;
   return (
-    <EmptyState>
-      <EmptyStateHeader
-        titleText={title}
-        headingLevel="h4"
-        icon={icon && <EmptyStateIcon icon={icon} color={color} />}
-      />
-    </EmptyState>
+    <EmptyState
+      titleText={title}
+      headingLevel="h4"
+      icon={iconElement}
+    />
   );
 };
 
@@ -68,11 +66,7 @@ export const NoResultsMatchFilter = ({
   clearAllLabel?: string;
 }) => {
   return (
-    <EmptyState>
-      <EmptyStateIcon icon={SearchIcon} />
-      <Title size="lg" headingLevel="h4">
-        {title}
-      </Title>
+    <EmptyState icon={SearchIcon} titleText={title} headingLevel="h4">
       <EmptyStateBody>{description}</EmptyStateBody>
       <EmptyStateFooter>
         <EmptyStateActions>

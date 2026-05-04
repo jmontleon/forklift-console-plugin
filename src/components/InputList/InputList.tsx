@@ -7,7 +7,6 @@ import {
   DataListAction,
   DataListCell,
   DataListItem,
-  DataListItemCells,
   DataListItemRow,
   Tooltip,
 } from '@patternfly/react-core';
@@ -125,18 +124,14 @@ export const InputList = <T,>({
         {localItems.map(({ content, id }) => (
           <DataListItem key={id} id={id}>
             <DataListItemRow>
-              <DataListItemCells
-                dataListCells={[
-                  <DataListCell key="primary content">
-                    <InputRow
-                      value={content}
-                      onChange={(newValue) => {
-                        handleItemChange(id, newValue);
-                      }}
-                    />
-                  </DataListCell>,
-                ]}
-              />
+              <DataListCell key="primary content">
+                <InputRow
+                  value={content}
+                  onChange={(newValue) => {
+                    handleItemChange(id, newValue);
+                  }}
+                />
+              </DataListCell>
               <DataListAction
                 id={`mapping_list_item_${id}`}
                 aria-label={'Actions'}

@@ -5,7 +5,7 @@ const TabTitle = ({ helpContent, title }: { helpContent: string; title: string }
   <>
     {title}{' '}
     <Tooltip content={helpContent}>
-      <Button variant={ButtonVariant.plain} className="pf-v5-u-px-xs">
+      <Button variant={ButtonVariant.plain} className="pf-v6-u-px-xs">
         <Icon size="md">
           <HelpIcon />
         </Icon>

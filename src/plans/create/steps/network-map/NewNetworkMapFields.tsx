@@ -62,7 +62,7 @@ const NewNetworkMapFields: FC = () => {
   });
 
   return (
-    <Stack hasGutter className="pf-v5-u-ml-lg">
+    <Stack hasGutter className="pf-v6-u-ml-lg">
       {error?.root && <Alert variant={AlertVariant.danger} isInline title={error.root.message} />}
 
       {isEmpty(usedSourceNetworks) && !sourceNetworksLoading && (

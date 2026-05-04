@@ -23,7 +23,6 @@ import {
   type OnSetPage,
   PageSection,
   Pagination,
-  Split,
   Title,
   Toolbar,
   ToolbarContent,
@@ -345,7 +344,7 @@ const StandardPageInner = <T,>({
   return (
     <span className={className} data-testid={testId}>
       {title && (
-        <PageSection variant="light" className="forklift-page__main-title">
+        <PageSection variant="secondary" className="forklift-page__main-title">
           <Level>
             <LevelItem>
               <Flex
@@ -370,18 +369,19 @@ const StandardPageInner = <T,>({
           </Level>
         </PageSection>
       )}
-      {alerts && <PageSection variant="light">{alerts}</PageSection>}
-      <PageSection variant="light" padding={{ default: noPadding ? 'noPadding' : 'padding' }}>
+      {alerts && <PageSection variant="secondary">{alerts}</PageSection>}
+      <PageSection variant="secondary" padding={{ default: noPadding ? 'noPadding' : 'padding' }}>
         <Toolbar clearAllFilters={clearAllFilters} clearFiltersButtonText={t('Clear all filters')}>
           <ToolbarContent>
-            <Split hasGutter>
               {selectedIds && onSelect && (
-                <TableBulkSelect
-                  selectedIds={selectedIds}
-                  dataIds={dataIds}
-                  pageDataIds={pageDataIds}
-                  onSelect={onSelect}
-                />
+                <ToolbarItem>
+                  <TableBulkSelect
+                    selectedIds={selectedIds}
+                    dataIds={dataIds}
+                    pageDataIds={pageDataIds}
+                    onSelect={onSelect}
+                  />
+                </ToolbarItem>
               )}
 
               <ToolbarToggleGroup toggleIcon={<FilterIcon />} breakpoint="xl">
@@ -416,7 +416,6 @@ const StandardPageInner = <T,>({
                 )}
                 {!isEmpty(GlobalActionToolbarItems) && renderedGlobalActions}
               </ToolbarToggleGroup>
-            </Split>
 
             {showPagination && (
               <ToolbarItem variant="pagination">

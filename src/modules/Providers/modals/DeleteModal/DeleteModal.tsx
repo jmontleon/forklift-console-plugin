@@ -9,7 +9,7 @@ import {
   type K8sResourceCommon,
 } from '@openshift-console/dynamic-plugin-sdk';
 import type { ModalComponent } from '@openshift-console/dynamic-plugin-sdk/lib/app/modal-support/ModalProvider';
-import { Button, ButtonVariant, Modal, ModalVariant } from '@patternfly/react-core';
+import { Button, ButtonVariant, Modal, ModalBody, ModalFooter, ModalHeader, ModalVariant } from '@patternfly/react-core';
 
 import useToggle from '../../hooks/useToggle';
 import { getResourceUrl } from '../../utils/helpers/getResourceUrl';
@@ -97,27 +97,30 @@ export const DeleteModal: ModalComponent<DeleteModalProps> = ({
 
   return (
     <Modal
-      title={title ?? t('Delete {{model.label}}', { model })}
-      titleIconVariant="warning"
       position="top"
-      showClose={false}
       variant={ModalVariant.small}
       isOpen={true}
       onClose={closeModal}
-      actions={actions}
     >
-      {namespace ? (
-        <ForkliftTrans>
-          Are you sure you want to delete <strong className="co-break-word">{name}</strong> in
-          project <strong>{namespace}</strong>?
-        </ForkliftTrans>
-      ) : (
-        <ForkliftTrans>
-          Are you sure you want to delete <strong className="co-break-word">{name}</strong>?
-        </ForkliftTrans>
-      )}
-      {typeof owner === 'object' && <ItemIsOwnedAlert owner={owner} namespace={namespace} />}
-      {alertMessage}
+      <ModalHeader
+        title={title ?? t('Delete {{model.label}}', { model })}
+        titleIconVariant="warning"
+      />
+      <ModalBody>
+        {namespace ? (
+          <ForkliftTrans>
+            Are you sure you want to delete <strong className="co-break-word">{name}</strong> in
+            project <strong>{namespace}</strong>?
+          </ForkliftTrans>
+        ) : (
+          <ForkliftTrans>
+            Are you sure you want to delete <strong className="co-break-word">{name}</strong>?
+          </ForkliftTrans>
+        )}
+        {typeof owner === 'object' && <ItemIsOwnedAlert owner={owner} namespace={namespace} />}
+        {alertMessage}
+      </ModalBody>
+      <ModalFooter>{actions}</ModalFooter>
     </Modal>
   );
 };

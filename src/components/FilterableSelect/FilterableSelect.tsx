@@ -16,7 +16,7 @@ import {
   SelectList,
   SelectOption,
   type SelectOptionProps,
-  Text,
+  Content,
 } from '@patternfly/react-core';
 import { isEmpty } from '@utils/helpers';
 
@@ -122,7 +122,7 @@ export const FilterableSelect: FunctionComponent<FilterableSelectProps> = ({
    * @param {MouseEvent<Element, MouseEvent> | undefined} _event The click event.
    * @param {string | number | undefined} itemId The id of the selected item.
    */
-  const onItemSelect = (_event: MouseEvent | undefined, itemId: string | number | undefined) => {
+  const onItemSelect = (_event: MouseEvent | undefined, itemId: SelectOptionProps['value'] | undefined) => {
     if (itemId !== undefined) {
       setInputValue(itemId as string);
       setFilterValue(itemId as string);
@@ -193,8 +193,8 @@ export const FilterableSelect: FunctionComponent<FilterableSelectProps> = ({
               ref={null}
             >
               <>
-                <Text>{createNewOptionLabel}</Text>
-                <Text>{`"${filterValue}"`}</Text>
+                <Content>{createNewOptionLabel}</Content>
+                <Content>{`"${filterValue}"`}</Content>
               </>
             </SelectOption>
           </>

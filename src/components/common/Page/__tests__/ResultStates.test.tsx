@@ -11,7 +11,7 @@ test('NoResultsMatchFilter', () => {
 
   expect(firstRender).toMatchSnapshot();
 
-  fireEvent.click(getByRole('button'));
+  fireEvent.click(getByRole('button', { name: /clear all filters/i }));
 
   expect(clear).toBeCalledTimes(1);
 });

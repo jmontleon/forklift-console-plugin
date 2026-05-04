@@ -10,6 +10,9 @@ import {
   ButtonVariant,
   Form,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
   Stack,
   TextInput,
@@ -184,40 +187,41 @@ export const EditModal: ModalComponent<EditModalProps> = ({
 
   return (
     <Modal
-      title={title}
       position="top"
-      showClose={false}
       variant={variant ?? ModalVariant.small}
       isOpen={true}
       onClose={closeModal}
-      actions={actions}
     >
-      <Stack hasGutter>
-        <div>{body}</div>
+      <ModalHeader title={title} />
+      <ModalBody>
+        <Stack hasGutter>
+          <div>{body}</div>
 
-        {isVisible && (
-          <Form id="modal-with-form-form">
-            <FormGroupWithHelpText
-              label={label}
-              labelIcon={
-                bodyContent || headerContent ? (
-                  <HelpIconPopover header={headerContent} onClick={onClick}>
-                    {bodyContent}
-                  </HelpIconPopover>
-                ) : undefined
-              }
-              fieldId="modal-with-form-form-field"
-              helperText={validation.msg ?? helperText}
-              helperTextInvalid={validation.msg ?? helperText}
-              validated={validation.type}
-            >
-              {Component}
-            </FormGroupWithHelpText>
-          </Form>
-        )}
-      </Stack>
-      {typeof owner === 'object' && <ItemIsOwnedAlert owner={owner} namespace={namespace} />}
-      {alertMessage}
+          {isVisible && (
+            <Form id="modal-with-form-form">
+              <FormGroupWithHelpText
+                label={label}
+                labelIcon={
+                  bodyContent || headerContent ? (
+                    <HelpIconPopover header={headerContent} onClick={onClick}>
+                      {bodyContent}
+                    </HelpIconPopover>
+                  ) : undefined
+                }
+                fieldId="modal-with-form-form-field"
+                helperText={validation.msg ?? helperText}
+                helperTextInvalid={validation.msg ?? helperText}
+                validated={validation.type}
+              >
+                {Component}
+              </FormGroupWithHelpText>
+            </Form>
+          )}
+        </Stack>
+        {typeof owner === 'object' && <ItemIsOwnedAlert owner={owner} namespace={namespace} />}
+        {alertMessage}
+      </ModalBody>
+      <ModalFooter>{actions}</ModalFooter>
     </Modal>
   );
 };

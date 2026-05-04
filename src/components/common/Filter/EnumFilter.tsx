@@ -8,7 +8,8 @@ import {
   Select,
   SelectList,
   SelectOption,
-  type ToolbarChip,
+  type SelectOptionProps,
+  type ToolbarLabel,
   ToolbarFilter,
 } from '@patternfly/react-core';
 import { isEmpty } from '@utils/helpers';
@@ -50,7 +51,7 @@ export const EnumFilter = ({
     supportedEnumValues,
   });
 
-  const deleteFilter = (label: string | ToolbarChip): void => {
+  const deleteFilter = (label: string | ToolbarLabel): void => {
     onUniqueFilterUpdate(selectedUniqueEnumLabels.filter((filterLabel) => filterLabel !== label));
   };
 
@@ -67,7 +68,7 @@ export const EnumFilter = ({
     setIsOpen((prev) => !prev);
   };
 
-  const onSelect = (_event: ReactMouseEvent | undefined, value: string | number | undefined) => {
+  const onSelect = (_event: ReactMouseEvent | undefined, value: SelectOptionProps['value']) => {
     if (hasFilter(value as string)) {
       deleteFilter(value as string);
       return;
@@ -79,7 +80,7 @@ export const EnumFilter = ({
     <MenuToggle ref={toggleRef} onClick={onToggleClick} isExpanded={isOpen} isFullWidth>
       <>{placeholderLabel}</>
       {!isEmpty(selectedUniqueEnumLabels) && (
-        <Badge isRead className="pf-v5-u-ml-sm">
+        <Badge isRead className="pf-v6-u-ml-sm">
           {selectedUniqueEnumLabels.length}
         </Badge>
       )}
@@ -102,11 +103,11 @@ export const EnumFilter = ({
   return (
     <ToolbarFilter
       key={filterId}
-      chips={selectedUniqueEnumLabels}
-      deleteChip={(category, option) => {
+      labels={selectedUniqueEnumLabels}
+      deleteLabel={(category, option) => {
         deleteFilter(option);
       }}
-      deleteChipGroup={() => {
+      deleteLabelGroup={() => {
         onUniqueFilterUpdate([]);
       }}
       categoryName={title}
@@ -130,7 +131,6 @@ export const EnumFilter = ({
         popperProps={{
           appendTo: document.body,
           direction: 'down',
-          enableFlip: true,
         }}
       >
         <SelectList>{renderOptions()}</SelectList>

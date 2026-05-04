@@ -22,7 +22,7 @@ const ConcernsColumnPopover: FC = () => {
       {/* Informational */}
       <Flex flexWrap={{ default: 'nowrap' }} spaceItems={{ default: 'spaceItemsSm' }}>
         <FlexItem>
-          <InfoCircleIcon color="var(--pf-v5-global--info-color--100)" />
+          <InfoCircleIcon color="var(--pf-t--global--color--status--info--default)" />
         </FlexItem>
 
         <FlexItem>
@@ -35,7 +35,7 @@ const ConcernsColumnPopover: FC = () => {
       {/* Warning */}
       <Flex flexWrap={{ default: 'nowrap' }} spaceItems={{ default: 'spaceItemsSm' }}>
         <FlexItem>
-          <ExclamationTriangleIcon color="var(--pf-v5-global--warning-color--100)" />
+          <ExclamationTriangleIcon color="var(--pf-t--global--color--status--warning--default)" />
         </FlexItem>
 
         <FlexItem>
@@ -49,7 +49,7 @@ const ConcernsColumnPopover: FC = () => {
       {/* Critical */}
       <Flex flexWrap={{ default: 'nowrap' }} spaceItems={{ default: 'spaceItemsSm' }}>
         <FlexItem>
-          <ExclamationCircleIcon color="var(--pf-v5-global--danger-color--100)" />
+          <ExclamationCircleIcon color="var(--pf-t--global--color--status--danger--default)" />
         </FlexItem>
 
         <FlexItem>

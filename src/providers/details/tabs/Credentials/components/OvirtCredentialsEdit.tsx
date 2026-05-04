@@ -11,6 +11,7 @@ import {
   Divider,
   Form,
   InputGroup,
+  InputGroupItem,
   TextInput,
 } from '@patternfly/react-core';
 import { EyeIcon, EyeSlashIcon } from '@patternfly/react-icons';
@@ -124,22 +125,26 @@ const OvirtCredentialsEdit: FC<CredentialsEditModeByTypeProps> = ({
         validated={passwordValidation.type}
       >
         <InputGroup>
-          <TextInput
-            spellCheck="false"
-            isRequired
-            type={passwordHidden ? 'password' : 'text'}
-            aria-label="Password input"
-            value={password}
-            validated={passwordValidation.type}
-            onChange={onChangePassword}
-          />
-          <Button
-            variant={ButtonVariant.control}
-            onClick={onClickTogglePassword}
-            aria-label={passwordHidden ? 'Show password' : 'Hide password'}
-          >
-            {passwordHidden ? <EyeIcon /> : <EyeSlashIcon />}
-          </Button>
+          <InputGroupItem isFill>
+            <TextInput
+              spellCheck="false"
+              isRequired
+              type={passwordHidden ? 'password' : 'text'}
+              aria-label="Password input"
+              value={password}
+              validated={passwordValidation.type}
+              onChange={onChangePassword}
+            />
+          </InputGroupItem>
+          <InputGroupItem>
+            <Button
+              variant={ButtonVariant.control}
+              onClick={onClickTogglePassword}
+              aria-label={passwordHidden ? 'Show password' : 'Hide password'}
+            >
+              {passwordHidden ? <EyeIcon /> : <EyeSlashIcon />}
+            </Button>
+          </InputGroupItem>
         </InputGroup>
       </FormGroupWithHelpText>
 

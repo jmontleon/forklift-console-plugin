@@ -145,7 +145,7 @@ const TypeaheadSelect = (
     <Select
       isOpen={isOpen}
       onSelect={(_, selectedValue) => {
-        handleSelect(selectedValue);
+        handleSelect(selectedValue as string | number | undefined);
       }}
       onOpenChange={(open) => {
         if (!open) {

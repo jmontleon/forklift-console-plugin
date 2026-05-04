@@ -13,15 +13,14 @@ import { useActiveNamespace, useFlag } from '@openshift-console/dynamic-plugin-s
 import {
   Card,
   CardBody,
+  CardHeader,
+  Content,
+  ContentVariants,
   ExpandableSection,
   Flex,
   FlexItem,
   Split,
   SplitItem,
-  Text,
-  TextContent,
-  TextVariants,
-  Tile,
 } from '@patternfly/react-core';
 import { type ProviderType, TELEMETRY_EVENTS } from '@utils/analytics/constants';
 import { useForkliftAnalytics } from '@utils/analytics/hooks/useForkliftAnalytics';
@@ -64,9 +63,9 @@ const WelcomeCard: FC = () => {
       <CardBody>
         <ExpandableSection
           toggleContent={
-            <TextContent>
-              <Text component={TextVariants.h3}>{t('Welcome')}</Text>
-            </TextContent>
+            <Content>
+              <Content component={ContentVariants.h3}>{t('Welcome')}</Content>
+            </Content>
           }
           isExpanded={!hideWelcomeCardByContext}
           onToggle={(_ev, isExpanded) => {
@@ -80,7 +79,7 @@ const WelcomeCard: FC = () => {
             <SplitItem className="forklift-overview__welcome-right">
               <Flex direction={{ default: 'column' }} spacer={{ default: 'spacerMd' }}>
                 <FlexItem>
-                  <Text className="forklift-overview__welcome-text">
+                  <Content className="forklift-overview__welcome-text">
                     <ForkliftTrans>
                       Migration Toolkit for Virtualization (MTV) migrates virtual machines at scale
                       to{' '}
@@ -90,51 +89,66 @@ const WelcomeCard: FC = () => {
                       . This allows organizations to more easily access workloads running on virtual
                       machines while developing new cloud-native applications.
                     </ForkliftTrans>
-                  </Text>
+                  </Content>
                 </FlexItem>
                 <FlexItem>
-                  <Text className="forklift-overview__welcome-text">
+                  <Content className="forklift-overview__welcome-text">
                     <ForkliftTrans>You can migrate virtual machines from:</ForkliftTrans>
-                  </Text>
+                  </Content>
                 </FlexItem>
                 <FlexItem>
                   <div className="forklift-overview__welcome-tiles">
-                    <Tile
+                    <Card
+                      isCompact
+                      isClickable
                       className="vmware-tile"
-                      title={providerItems.vsphere.title}
-                      icon={<img alt="" src={images.vmwareImg} />}
                       onClick={() => {
                         navigateToProvider(providerItems.vsphere.key);
                       }}
-                    />
-                    <Tile
-                      title={providerItems.ova.title}
-                      icon={<img alt="" src={images.ovaImg} />}
+                    >
+                      <CardHeader><img alt="" src={images.vmwareImg} /></CardHeader>
+                      <CardBody>{providerItems.vsphere.title}</CardBody>
+                    </Card>
+                    <Card
+                      isCompact
+                      isClickable
                       onClick={() => {
                         navigateToProvider(providerItems.ova.key);
                       }}
-                    />
-                    <Tile
-                      title={providerItems.openstack.title}
-                      icon={<img alt="" src={images.openstackImg} />}
+                    >
+                      <CardHeader><img alt="" src={images.ovaImg} /></CardHeader>
+                      <CardBody>{providerItems.ova.title}</CardBody>
+                    </Card>
+                    <Card
+                      isCompact
+                      isClickable
                       onClick={() => {
                         navigateToProvider(providerItems.openstack.key);
                       }}
-                    />
-                    <Tile
-                      title={providerItems.ovirt.title}
-                      icon={<img alt="" src={images.redhatImg} />}
+                    >
+                      <CardHeader><img alt="" src={images.openstackImg} /></CardHeader>
+                      <CardBody>{providerItems.openstack.title}</CardBody>
+                    </Card>
+                    <Card
+                      isCompact
+                      isClickable
                       onClick={() => {
                         navigateToProvider(providerItems.ovirt.key);
                       }}
-                    />
-                    <Tile
-                      title={providerItems.openshift.title}
-                      icon={<img alt="" src={images.openshiftImg} />}
+                    >
+                      <CardHeader><img alt="" src={images.redhatImg} /></CardHeader>
+                      <CardBody>{providerItems.ovirt.title}</CardBody>
+                    </Card>
+                    <Card
+                      isCompact
+                      isClickable
                       onClick={() => {
                         navigateToProvider(providerItems.openshift.key);
                       }}
-                    />
+                    >
+                      <CardHeader><img alt="" src={images.openshiftImg} /></CardHeader>
+                      <CardBody>{providerItems.openshift.title}</CardBody>
+                    </Card>
                   </div>
                 </FlexItem>
               </Flex>

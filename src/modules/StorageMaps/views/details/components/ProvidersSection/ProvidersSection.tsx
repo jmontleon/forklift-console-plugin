@@ -13,6 +13,7 @@ import {
   Button,
   ButtonVariant,
   DescriptionList,
+  DescriptionListGroup,
   Flex,
   FlexItem,
   Spinner,
@@ -99,38 +100,42 @@ export const ProvidersSection: FC<ProvidersSectionProps> = ({ obj }) => {
       </Flex>
 
       <DescriptionList
-        className="pf-v5-u-mt-md"
+        className="pf-v6-u-mt-md"
         columnModifier={{
           default: '1Col',
         }}
       >
-        <ProvidersEdit
-          providers={providers}
-          selectedProviderName={state.StorageMap?.spec?.provider?.source?.name ?? ''}
-          label={t('Source provider')}
-          placeHolderLabel={t('Select a provider')}
-          onChange={onChangeSource}
-          invalidLabel={t('The chosen provider is no longer available.')}
-          mode={state.sourceProviderMode ?? 'view'}
-          helpContent="source provider"
-          setMode={() => {
-            dispatch({ payload: 'edit', type: 'SET_SOURCE_PROVIDER_MODE' });
-          }}
-        />
+        <DescriptionListGroup>
+          <ProvidersEdit
+            providers={providers}
+            selectedProviderName={state.StorageMap?.spec?.provider?.source?.name ?? ''}
+            label={t('Source provider')}
+            placeHolderLabel={t('Select a provider')}
+            onChange={onChangeSource}
+            invalidLabel={t('The chosen provider is no longer available.')}
+            mode={state.sourceProviderMode ?? 'view'}
+            helpContent="source provider"
+            setMode={() => {
+              dispatch({ payload: 'edit', type: 'SET_SOURCE_PROVIDER_MODE' });
+            }}
+          />
+        </DescriptionListGroup>
 
-        <ProvidersEdit
-          providers={targetProviders}
-          selectedProviderName={state.StorageMap?.spec?.provider?.destination?.name ?? ''}
-          label={t('Target provider')}
-          placeHolderLabel={t('Select a provider')}
-          onChange={onChangeTarget}
-          invalidLabel={t('The chosen provider is no longer available.')}
-          mode={state.targetProviderMode ?? 'view'}
-          helpContent="Target provider"
-          setMode={() => {
-            dispatch({ payload: 'edit', type: 'SET_TARGET_PROVIDER_MODE' });
-          }}
-        />
+        <DescriptionListGroup>
+          <ProvidersEdit
+            providers={targetProviders}
+            selectedProviderName={state.StorageMap?.spec?.provider?.destination?.name ?? ''}
+            label={t('Target provider')}
+            placeHolderLabel={t('Select a provider')}
+            onChange={onChangeTarget}
+            invalidLabel={t('The chosen provider is no longer available.')}
+            mode={state.targetProviderMode ?? 'view'}
+            helpContent="Target provider"
+            setMode={() => {
+              dispatch({ payload: 'edit', type: 'SET_TARGET_PROVIDER_MODE' });
+            }}
+          />
+        </DescriptionListGroup>
       </DescriptionList>
     </LoadingSuspend>
   );

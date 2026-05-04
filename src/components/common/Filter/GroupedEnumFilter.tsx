@@ -9,6 +9,7 @@ import {
   SelectGroup,
   SelectList,
   SelectOption,
+  type SelectOptionProps,
   ToolbarFilter,
 } from '@patternfly/react-core';
 import { FilterIcon } from '@patternfly/react-icons';
@@ -23,7 +24,6 @@ const renderOptions = (
 ) =>
   supportedGroups.map(({ groupId, label }) => (
     <SelectGroup key={groupId} label={label}>
-      <SelectList>
         {supportedEnumValues
           .filter((item) => item.groupId === groupId)
           .map(({ id, label: itemLabel }) => (
@@ -36,7 +36,6 @@ const renderOptions = (
               {itemLabel}
             </SelectOption>
           ))}
-      </SelectList>
     </SelectGroup>
   ));
 
@@ -132,7 +131,7 @@ export const GroupedEnumFilter = ({
     );
   };
 
-  const onSelect = (_event: ReactMouseEvent | undefined, value: string | number | undefined) => {
+  const onSelect = (_event: ReactMouseEvent | undefined, value: SelectOptionProps['value']) => {
     const label = value?.toString();
     if (label) {
       const labelId = label2enum?.[label] ? label2enum[label]?.id : label;
@@ -158,7 +157,7 @@ export const GroupedEnumFilter = ({
     >
       {placeholderLabel}
       {!isEmpty(selectedEnumIds) && (
-        <Badge isRead className="pf-v5-u-ml-sm">
+        <Badge isRead className="pf-v6-u-ml-sm">
           {selectedEnumIds.length}
         </Badge>
       )}
@@ -175,17 +174,17 @@ export const GroupedEnumFilter = ({
       {supportedGroups.reduce(
         (acc, { groupId, label }) => (
           <ToolbarFilter
-            chips={selectedEnumIds
+            labels={selectedEnumIds
               .filter((id) => id2enum[id])
               .map((id) => id2enum[id])
               .filter((enumVal) => enumVal.groupId === groupId)
               .map(({ id, label: enumLabel }) => ({ key: id, node: enumLabel }))}
-            deleteChip={(category, option) => {
+            deleteLabel={(category, option) => {
               // values are one enum so id is enough to identify (category is not needed)
               const id = typeof option === 'string' ? option : option.key;
               deleteFilter(id);
             }}
-            deleteChipGroup={(category) => {
+            deleteLabelGroup={(category) => {
               const categoryId = typeof category === 'string' ? category : category.key;
               deleteGroup(categoryId);
             }}

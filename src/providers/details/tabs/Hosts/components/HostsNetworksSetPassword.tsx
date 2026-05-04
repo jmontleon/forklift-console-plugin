@@ -2,7 +2,7 @@ import { type Dispatch, type FC, type FormEvent, type SetStateAction, useState }
 import { validateNoSpaces } from 'src/modules/Providers/utils/validators/common';
 
 import { FormGroupWithHelpText } from '@components/common/FormGroupWithHelpText/FormGroupWithHelpText';
-import { Button, ButtonVariant, InputGroup, TextInput } from '@patternfly/react-core';
+import { Button, ButtonVariant, InputGroup, InputGroupItem, TextInput } from '@patternfly/react-core';
 import { EyeIcon, EyeSlashIcon } from '@patternfly/react-icons';
 import { useForkliftTranslation } from '@utils/i18n';
 import { ValidationState } from '@utils/validation/Validation';
@@ -43,19 +43,23 @@ const HostsNetworksSetPassword: FC<HostsNetworksSetPasswordProps> = ({ password,
       validated={passwordValidation}
     >
       <InputGroup>
-        <TextInput
-          spellCheck="false"
-          className="forklift-host-modal-input-secret"
-          isRequired
-          type={passwordHidden ? 'password' : 'text'}
-          aria-label="Password input"
-          value={password}
-          onChange={onChangePassword}
-          validated={passwordValidation}
-        />
-        <Button variant={ButtonVariant.control} onClick={togglePasswordHidden}>
-          {passwordHidden ? <EyeIcon /> : <EyeSlashIcon />}
-        </Button>
+        <InputGroupItem isFill>
+          <TextInput
+            spellCheck="false"
+            className="forklift-host-modal-input-secret"
+            isRequired
+            type={passwordHidden ? 'password' : 'text'}
+            aria-label="Password input"
+            value={password}
+            onChange={onChangePassword}
+            validated={passwordValidation}
+          />
+        </InputGroupItem>
+        <InputGroupItem>
+          <Button variant={ButtonVariant.control} onClick={togglePasswordHidden}>
+            {passwordHidden ? <EyeIcon /> : <EyeSlashIcon />}
+          </Button>
+        </InputGroupItem>
       </InputGroup>
     </FormGroupWithHelpText>
   );

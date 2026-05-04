@@ -7,7 +7,6 @@ import {
   DataListAction,
   DataListCell,
   DataListItem,
-  DataListItemCells,
   DataListItemRow,
   Form,
   FormGroup,
@@ -27,15 +26,19 @@ import '../ProvidersCreateVmMigration.style.css';
 
 const toGroup = (sources: MappingSource[], noSourcesLabel: string, selectedSource: string) =>
   isEmpty(sources) ? (
-    <SelectOption value={noSourcesLabel} isDisabled={true}>
-      {noSourcesLabel}
-    </SelectOption>
-  ) : (
-    sources.map(({ isMapped, label }) => (
-      <SelectOption value={label} key={label} isDisabled={isMapped && label !== selectedSource}>
-        {label}
+    <SelectList>
+      <SelectOption value={noSourcesLabel} isDisabled={true}>
+        {noSourcesLabel}
       </SelectOption>
-    ))
+    </SelectList>
+  ) : (
+    <SelectList>
+      {sources.map(({ isMapped, label }) => (
+        <SelectOption value={label} key={label} isDisabled={isMapped && label !== selectedSource}>
+          {label}
+        </SelectOption>
+      ))}
+    </SelectList>
   );
 
 type MappingListItemProps = {
@@ -131,88 +134,82 @@ export const MappingListItem: FC<MappingListItemProps> = ({
   return (
     <DataListItem aria-labelledby="">
       <DataListItemRow>
-        <DataListItemCells
-          dataListCells={[
-            <DataListCell key="source">
-              <Form>
-                <FormGroup label={t('Source')}>
-                  {/* Custom select does not support the complex toggle being used here */}
-                  {/* eslint-disable-next-line no-restricted-syntax */}
-                  <Select
-                    role="menu"
-                    aria-label=""
-                    aria-labelledby=""
-                    isOpen={isSrcOpen}
-                    selected={srcSelected}
-                    onSelect={onSelectSource}
-                    onOpenChange={(nextOpen: boolean) => {
-                      setIsSrcOpen(nextOpen);
-                    }}
-                    toggle={srcToggle}
-                    shouldFocusToggleOnSelect
-                    shouldFocusFirstItemOnOpen={false}
-                    isScrollable
-                    popperProps={{
-                      direction: 'down',
-                      enableFlip: true,
-                    }}
-                  >
-                    <SelectList>
-                      {!isEmpty(usedSources) && (
-                        <SelectGroup label={usedSourcesLabel} key="usedSources">
-                          {toGroup(usedSources, noSourcesLabel, source)}
-                        </SelectGroup>
-                      )}
-                      <SelectGroup label={generalSourcesLabel} key="generalSources">
-                        {toGroup(generalSources, noSourcesLabel, source)}
-                      </SelectGroup>
-                    </SelectList>
-                  </Select>
-                </FormGroup>
-              </Form>
-            </DataListCell>,
-            <DataListCell key="destination">
-              <Form>
-                <FormGroup label={t('Target')}>
-                  {/* Custom select does not support the complex toggle being used here */}
-                  {/* eslint-disable-next-line no-restricted-syntax */}
-                  <Select
-                    role="menu"
-                    aria-label=""
-                    aria-labelledby=""
-                    isOpen={isTrgOpen}
-                    selected={trgSelected}
-                    onSelect={onSelectDestination}
-                    onOpenChange={(nextOpen: boolean) => {
-                      setIsTrgOpen(nextOpen);
-                    }}
-                    toggle={trgToggle}
-                    shouldFocusToggleOnSelect
-                    shouldFocusFirstItemOnOpen={false}
-                    isScrollable
-                    popperProps={{
-                      direction: 'down',
-                      enableFlip: true,
-                    }}
-                  >
-                    <SelectList>
-                      {destinations.map((label) => (
-                        <SelectOption value={label} key={label}>
-                          {label}
-                        </SelectOption>
-                      ))}
-                    </SelectList>
-                  </Select>
-                </FormGroup>
-              </Form>
-            </DataListCell>,
-          ]}
-        />
+        <DataListCell key="source">
+          <Form>
+            <FormGroup label={t('Source')}>
+              {/* Custom select does not support the complex toggle being used here */}
+              {/* eslint-disable-next-line no-restricted-syntax */}
+              <Select
+                role="menu"
+                aria-label=""
+                aria-labelledby=""
+                isOpen={isSrcOpen}
+                selected={srcSelected}
+                onSelect={onSelectSource}
+                onOpenChange={(nextOpen: boolean) => {
+                  setIsSrcOpen(nextOpen);
+                }}
+                toggle={srcToggle}
+                shouldFocusToggleOnSelect
+                shouldFocusFirstItemOnOpen={false}
+                isScrollable
+                popperProps={{
+                  direction: 'down',
+                  enableFlip: true,
+                }}
+              >
+                {!isEmpty(usedSources) && (
+                  <SelectGroup label={usedSourcesLabel} key="usedSources">
+                    {toGroup(usedSources, noSourcesLabel, source)}
+                  </SelectGroup>
+                )}
+                <SelectGroup label={generalSourcesLabel} key="generalSources">
+                  {toGroup(generalSources, noSourcesLabel, source)}
+                </SelectGroup>
+              </Select>
+            </FormGroup>
+          </Form>
+        </DataListCell>
+        <DataListCell key="destination">
+          <Form>
+            <FormGroup label={t('Target')}>
+              {/* Custom select does not support the complex toggle being used here */}
+              {/* eslint-disable-next-line no-restricted-syntax */}
+              <Select
+                role="menu"
+                aria-label=""
+                aria-labelledby=""
+                isOpen={isTrgOpen}
+                selected={trgSelected}
+                onSelect={onSelectDestination}
+                onOpenChange={(nextOpen: boolean) => {
+                  setIsTrgOpen(nextOpen);
+                }}
+                toggle={trgToggle}
+                shouldFocusToggleOnSelect
+                shouldFocusFirstItemOnOpen={false}
+                isScrollable
+                popperProps={{
+                  direction: 'down',
+                  enableFlip: true,
+                }}
+              >
+                <SelectList>
+                  {destinations.map((label) => (
+                    <SelectOption value={label} key={label}>
+                      {label}
+                    </SelectOption>
+                  ))}
+                </SelectList>
+              </Select>
+            </FormGroup>
+          </Form>
+        </DataListCell>
         <DataListAction
           id={`mapping_list_item_${index}`}
           aria-label={t('Actions')}
           aria-labelledby=""
-          className="pf-v5-u-align-items-center"
+          className="pf-v6-u-align-items-center"
         >
           <Button
             onClick={onClick}

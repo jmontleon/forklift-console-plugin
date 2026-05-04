@@ -13,6 +13,7 @@ import {
   Divider,
   Form,
   InputGroup,
+  InputGroupItem,
   TextInput,
 } from '@patternfly/react-core';
 import { EyeIcon, EyeSlashIcon } from '@patternfly/react-icons';
@@ -95,22 +96,26 @@ const OpenshiftCredentialsEdit: FC<CredentialsEditModeByTypeProps> = ({
         validated={tokenValidation.type}
       >
         <InputGroup>
-          <TextInput
-            spellCheck="false"
-            isRequired
-            type={tokenHidden ? 'password' : 'text'}
-            aria-label="Token input"
-            onChange={onChangeToken}
-            value={token}
-            validated={tokenValidation.type}
-          />
-          <Button
-            variant={ButtonVariant.control}
-            onClick={onClickToggleToken}
-            aria-label={tokenHidden ? 'Show token' : 'Hide token'}
-          >
-            {tokenHidden ? <EyeIcon /> : <EyeSlashIcon />}
-          </Button>
+          <InputGroupItem isFill>
+            <TextInput
+              spellCheck="false"
+              isRequired
+              type={tokenHidden ? 'password' : 'text'}
+              aria-label="Token input"
+              onChange={onChangeToken}
+              value={token}
+              validated={tokenValidation.type}
+            />
+          </InputGroupItem>
+          <InputGroupItem>
+            <Button
+              variant={ButtonVariant.control}
+              onClick={onClickToggleToken}
+              aria-label={tokenHidden ? 'Show token' : 'Hide token'}
+            >
+              {tokenHidden ? <EyeIcon /> : <EyeSlashIcon />}
+            </Button>
+          </InputGroupItem>
         </InputGroup>
       </FormGroupWithHelpText>
 

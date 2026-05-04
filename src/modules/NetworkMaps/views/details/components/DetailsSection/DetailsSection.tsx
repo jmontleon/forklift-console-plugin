@@ -5,7 +5,7 @@ import NameDetailsItem from '@components/DetailItems/NameDetailItem';
 import NamespaceDetailsItem from '@components/DetailItems/NamespaceDetailItem';
 import OwnerDetailsItem from '@components/DetailItems/OwnerDetailItem';
 import type { V1beta1NetworkMap } from '@kubev2v/types';
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 
 type DetailsSectionProps = {
   obj: V1beta1NetworkMap;
@@ -18,13 +18,15 @@ const DetailsSection: FC<DetailsSectionProps> = ({ obj }) => {
         default: '1Col',
       }}
     >
-      <NameDetailsItem resource={obj} />
+      <DescriptionListGroup>
+        <NameDetailsItem resource={obj} />
 
-      <NamespaceDetailsItem resource={obj} />
+        <NamespaceDetailsItem resource={obj} />
 
-      <CreatedAtDetailsItem resource={obj} />
+        <CreatedAtDetailsItem resource={obj} />
 
-      <OwnerDetailsItem resource={obj} />
+        <OwnerDetailsItem resource={obj} />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

@@ -3,7 +3,7 @@ import type { RowProps } from 'src/components/common/TableView/types';
 import { createStatusCell } from 'src/modules/utils/createStatusCell';
 
 import type { ResourceField } from '@components/common/utils/types';
-import { Td, Tr } from '@patternfly/react-table';
+import { Tbody, Td, Tr } from '@patternfly/react-table';
 
 import { StorageMapActionsDropdown } from '../../actions/StorageMapActionsDropdown';
 import type { StorageMapData } from '../../utils/types/StorageMapData';
@@ -44,11 +44,13 @@ const renderTd = ({ resourceData, resourceFieldId, resourceFields }: RenderTdPro
 
 const ProviderRow: FC<RowProps<StorageMapData>> = ({ resourceData, resourceFields }) => {
   return (
-    <Tr>
-      {resourceFields.map(({ resourceFieldId }) =>
-        renderTd({ resourceData, resourceFieldId, resourceFields }),
-      )}
-    </Tr>
+    <Tbody>
+      <Tr>
+        {resourceFields.map(({ resourceFieldId }) =>
+          renderTd({ resourceData, resourceFieldId, resourceFields }),
+        )}
+      </Tr>
+    </Tbody>
   );
 };
 

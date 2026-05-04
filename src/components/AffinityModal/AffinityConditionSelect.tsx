@@ -6,7 +6,7 @@ import {
   useState,
 } from 'react';
 
-import { FormGroup, Select as PfSelect, SelectOption } from '@patternfly/react-core';
+import { FormGroup, Select as PfSelect, SelectList, SelectOption } from '@patternfly/react-core';
 import { useForkliftTranslation } from '@utils/i18n';
 import selectToggle from '@utils/selectToggle';
 
@@ -49,11 +49,13 @@ const AffinityConditionSelect: FC<AffinityConditionSelectProps> = ({
         onSelect={handleChange}
         selected={focusedAffinity?.condition}
       >
-        {Object.entries(AFFINITY_CONDITION_LABELS).map(([key, value]) => (
-          <SelectOption key={key} value={key}>
-            {value}
-          </SelectOption>
-        ))}
+        <SelectList>
+          {Object.entries(AFFINITY_CONDITION_LABELS).map(([key, value]) => (
+            <SelectOption key={key} value={key}>
+              {value}
+            </SelectOption>
+          ))}
+        </SelectList>
       </PfSelect>
     </FormGroup>
   );

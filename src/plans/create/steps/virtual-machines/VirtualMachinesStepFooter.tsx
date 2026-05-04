@@ -6,6 +6,9 @@ import {
   Button,
   ButtonVariant,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
   useWizardContext,
 } from '@patternfly/react-core';
@@ -128,32 +131,36 @@ const VirtualMachinesStepFooter: FC = () => {
         <Modal
           isOpen
           variant={ModalVariant.large}
-          title={t('Confirm selections with critical issues')}
-          titleIconVariant="danger"
-          description={t(
-            'Critical issues detected in your selected VMs will cause the migration to fail. Resolve these issues or remove the VMs from the plan before starting the migration.',
-          )}
           onClose={closeModal}
-          actions={[
+        >
+          <ModalHeader
+            title={t('Confirm selections with critical issues')}
+            titleIconVariant="danger"
+            description={t(
+              'Critical issues detected in your selected VMs will cause the migration to fail. Resolve these issues or remove the VMs from the plan before starting the migration.',
+            )}
+          />
+          <ModalBody>
+            <VirtualMachinesTable
+              vmData={criticalVmData}
+              initialSelectedIds={Object.keys(vmsWithCriticalIssues)}
+              value={pendingVms}
+              isSelectable
+              onChange={handleVmSelectionChange}
+              hasCriticalConcernFilter
+            />
+          </ModalBody>
+          <ModalFooter>
             <Button key="confirm" onClick={confirmSelection}>
               {t('Confirm selections')}
-            </Button>,
+            </Button>
             <Button key="deselect" variant={ButtonVariant.secondary} onClick={deselectCriticalVms}>
               {t('Deselect critical issue VMs')}
-            </Button>,
+            </Button>
             <Button key="cancel" variant={ButtonVariant.secondary} onClick={closeModal}>
               {t('Cancel')}
-            </Button>,
-          ]}
-        >
-          <VirtualMachinesTable
-            vmData={criticalVmData}
-            initialSelectedIds={Object.keys(vmsWithCriticalIssues)}
-            value={pendingVms}
-            isSelectable
-            onChange={handleVmSelectionChange}
-            hasCriticalConcernFilter
-          />
+            </Button>
+          </ModalFooter>
         </Modal>
       )}
     </>

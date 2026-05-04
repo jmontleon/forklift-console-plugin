@@ -4,8 +4,8 @@ import { DateTime } from 'luxon';
 import {
   DatePicker,
   InputGroup,
+  InputGroupItem,
   isValidDate as isValidJSDate,
-  type ToolbarChip,
   ToolbarFilter,
   Tooltip,
 } from '@patternfly/react-core';
@@ -20,6 +20,11 @@ import {
 } from '../utils/dates';
 
 import type { FilterTypeProps } from './types';
+
+interface ToolbarLabel {
+  key: string;
+  node?: React.ReactNode;
+}
 
 /**
  * This Filter type enables selecting an closed date range.
@@ -57,9 +62,9 @@ export const DateRangeFilter = ({
       ),
     };
   };
-  const optionToRange = (option: ToolbarChip): string => option?.key;
+  const optionToRange = (option: ToolbarLabel): string => option?.key;
 
-  const clearSingleRange = (option: ToolbarChip) => {
+  const clearSingleRange = (option: ToolbarLabel) => {
     const target = optionToRange(option);
     onFilterUpdate([...validFilters.filter((range) => range !== target)]);
   };
@@ -94,44 +99,48 @@ export const DateRangeFilter = ({
   return (
     <ToolbarFilter
       key={filterId}
-      chips={validFilters.map(rangeToOption)}
-      deleteChip={(category, option) => {
-        clearSingleRange(option as ToolbarChip);
+      labels={validFilters.map(rangeToOption)}
+      deleteLabel={(category, option) => {
+        clearSingleRange(option as ToolbarLabel);
       }}
-      deleteChipGroup={() => onFilterUpdate([])}
-      categoryName={title as unknown as string}
+      deleteLabelGroup={() => onFilterUpdate([])}
+      categoryName={title}
       showToolbarItem={showFilter}
     >
       <InputGroup>
-        <DatePicker
-          value={toISODate(from)}
-          dateFormat={(date) => DateTime.fromJSDate(date).toISODate()}
-          dateParse={(str) => DateTime.fromISO(str).toJSDate()}
-          onChange={onFromDateChange}
-          aria-label="Interval start"
-          placeholder={placeholderLabel}
-          // disable error text (no space in toolbar scenario)
-          invalidFormatText={''}
-          // default value ("parent") creates collision with sticky table header
-          appendTo={document.body}
-          popoverProps={{
-            footerContent: helperText,
-          }}
-        />
-        <DatePicker
-          value={toISODate(to)}
-          onChange={onToDateChange}
-          isDisabled={!isValidJSDate(from)}
-          // disable error text (no space in toolbar scenario)
-          invalidFormatText={''}
-          rangeStart={from}
-          aria-label="Interval end"
-          placeholder={placeholderLabel}
-          appendTo={document.body}
-          popoverProps={{
-            footerContent: helperText,
-          }}
-        />
+        <InputGroupItem>
+          <DatePicker
+            value={toISODate(from)}
+            dateFormat={(date) => DateTime.fromJSDate(date).toISODate()}
+            dateParse={(str) => DateTime.fromISO(str).toJSDate()}
+            onChange={onFromDateChange}
+            aria-label="Interval start"
+            placeholder={placeholderLabel}
+            // disable error text (no space in toolbar scenario)
+            invalidFormatText={''}
+            // default value ("parent") creates collision with sticky table header
+            appendTo={document.body}
+            popoverProps={{
+              footerContent: helperText,
+            }}
+          />
+        </InputGroupItem>
+        <InputGroupItem>
+          <DatePicker
+            value={toISODate(to)}
+            onChange={onToDateChange}
+            isDisabled={!isValidJSDate(from)}
+            // disable error text (no space in toolbar scenario)
+            invalidFormatText={''}
+            rangeStart={from}
+            aria-label="Interval end"
+            placeholder={placeholderLabel}
+            appendTo={document.body}
+            popoverProps={{
+              footerContent: helperText,
+            }}
+          />
+        </InputGroupItem>
       </InputGroup>
     </ToolbarFilter>
   );

@@ -3,7 +3,7 @@ import { Controller, useWatch } from 'react-hook-form';
 import EmptyCategorySelectOption from 'src/plans/components/EmptyCategorySelectOption';
 
 import Select from '@components/common/Select';
-import { SelectGroup, SelectList, SelectOption } from '@patternfly/react-core';
+import { SelectGroup, SelectOption } from '@patternfly/react-core';
 import { getDuplicateValues, isEmpty } from '@utils/helpers';
 import { useForkliftTranslation } from '@utils/i18n';
 
@@ -46,7 +46,6 @@ const SourceNetworkField: FC<SourceNetworkFieldProps> = ({
           placeholder={t('Select source network')}
         >
           <SelectGroup label={t('Networks used by the selected VMs')}>
-            <SelectList>
               {isEmpty(usedSourceNetworks) ? (
                 <EmptyCategorySelectOption resourceName="networks" />
               ) : (
@@ -64,11 +63,9 @@ const SourceNetworkField: FC<SourceNetworkFieldProps> = ({
                   </SelectOption>
                 ))
               )}
-            </SelectList>
           </SelectGroup>
 
           <SelectGroup label={t('Other networks present on the source provider')}>
-            <SelectList>
               {isEmpty(otherSourceNetworks) ? (
                 <EmptyCategorySelectOption resourceName="networks" />
               ) : (
@@ -88,7 +85,6 @@ const SourceNetworkField: FC<SourceNetworkFieldProps> = ({
                   </SelectOption>
                 ))
               )}
-            </SelectList>
           </SelectGroup>
         </Select>
       )}

@@ -11,6 +11,7 @@ import {
   CardBody,
   CardTitle,
   DescriptionList,
+  DescriptionListGroup,
 } from '@patternfly/react-core';
 
 import EditControllerCPULimit from '../fields/EditControllerCPULimit';
@@ -70,17 +71,29 @@ const SettingsCard: FC<SettingsCardProps> = ({ obj }) => {
               default: '1Col',
             }}
           >
-            <EditMaxVMInFlight resource={obj} onSave={handleShowSaved} />
+            <DescriptionListGroup>
+              <EditMaxVMInFlight resource={obj} onSave={handleShowSaved} />
+            </DescriptionListGroup>
 
-            <EditControllerCPULimit resource={obj} onSave={handleShowSaved} />
+            <DescriptionListGroup>
+              <EditControllerCPULimit resource={obj} onSave={handleShowSaved} />
+            </DescriptionListGroup>
 
-            <EditControllerMemoryLimit resource={obj} onSave={handleShowSaved} />
+            <DescriptionListGroup>
+              <EditControllerMemoryLimit resource={obj} onSave={handleShowSaved} />
+            </DescriptionListGroup>
 
-            <EditInventoryMemoryLimit resource={obj} onSave={handleShowSaved} />
+            <DescriptionListGroup>
+              <EditInventoryMemoryLimit resource={obj} onSave={handleShowSaved} />
+            </DescriptionListGroup>
 
-            <EditPreCopyInterval resource={obj} onSave={handleShowSaved} />
+            <DescriptionListGroup>
+              <EditPreCopyInterval resource={obj} onSave={handleShowSaved} />
+            </DescriptionListGroup>
 
-            <EditSnapshotPoolingInterval resource={obj} onSave={handleShowSaved} />
+            <DescriptionListGroup>
+              <EditSnapshotPoolingInterval resource={obj} onSave={handleShowSaved} />
+            </DescriptionListGroup>
           </DescriptionList>
         </CardBody>
       </Card>

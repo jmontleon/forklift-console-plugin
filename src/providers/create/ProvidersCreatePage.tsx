@@ -142,7 +142,7 @@ const ProvidersCreatePage: FC<{
 
   return (
     <Form>
-      <PageSection variant="light">
+      <PageSection variant="secondary">
         <ProvidersCreatePageHeader apiError={apiError} />
 
         <ProvidersCreateFormsSection

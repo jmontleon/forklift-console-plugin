@@ -6,6 +6,7 @@ import {
   DrawerCloseButton,
   DrawerContent,
   DrawerContentBody,
+  DrawerHead,
   DrawerPanelBody,
   DrawerPanelContent,
 } from '@patternfly/react-core';
@@ -32,13 +33,15 @@ export const DrawerProvider: FC<{ children: ReactNode }> = ({ children }) => {
 
   const panelContent = (
     <DrawerPanelContent>
-      <DrawerPanelBody className="pf-v5-c-drawer__head drawer-head">
-        <span ref={focusRef} tabIndex={isOpen ? 0 : -1}>
-          {drawerTitle}
-        </span>
-        <DrawerActions>
-          <DrawerCloseButton onClick={closeDrawer} />
-        </DrawerActions>
+      <DrawerPanelBody className="drawer-head">
+        <DrawerHead>
+          <span ref={focusRef} tabIndex={isOpen ? 0 : -1}>
+            {drawerTitle}
+          </span>
+          <DrawerActions>
+            <DrawerCloseButton onClick={closeDrawer} />
+          </DrawerActions>
+        </DrawerHead>
       </DrawerPanelBody>
       <DrawerPanelBody>{drawerContent}</DrawerPanelBody>
     </DrawerPanelContent>

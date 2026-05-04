@@ -7,7 +7,6 @@ import {
   DataListAction,
   DataListCell,
   DataListItem,
-  DataListItemCells,
   DataListItemRow,
   Divider,
   MenuToggle,
@@ -16,6 +15,7 @@ import {
   SelectGroup,
   SelectList,
   SelectOption,
+  type SelectOptionProps,
 } from '@patternfly/react-core';
 import { MinusCircleIcon } from '@patternfly/react-icons';
 
@@ -82,7 +82,7 @@ export const MappingListItem: FC<MappingListItemProps> = ({
 
   const onSelectSource = (
     _event: ReactMouseEvent | undefined,
-    value: string | number | undefined,
+    value: SelectOptionProps['value'],
   ) => {
     replaceMapping?.({
       current: { destination, source },
@@ -95,7 +95,7 @@ export const MappingListItem: FC<MappingListItemProps> = ({
 
   const onSelectDestination = (
     _event: ReactMouseEvent | undefined,
-    value: string | number | undefined,
+    value: SelectOptionProps['value'],
   ) => {
     replaceMapping?.({
       current: { destination, source },
@@ -112,9 +112,7 @@ export const MappingListItem: FC<MappingListItemProps> = ({
   return (
     <DataListItem aria-labelledby="" data-testid={`${mappingType}-mapping-row-${index}`}>
       <DataListItemRow>
-        <DataListItemCells
-          dataListCells={[
-            <DataListCell key="source">
+        <DataListCell key="source">
               {/* Custom select does not support the complex toggle being used here */}
               {/* eslint-disable-next-line no-restricted-syntax */}
               <Select
@@ -139,7 +137,7 @@ export const MappingListItem: FC<MappingListItemProps> = ({
                   </SelectGroup>
                 </SelectList>
               </Select>
-            </DataListCell>,
+            </DataListCell>
             <DataListCell key="destination">
               {/* Custom select does not support the complex toggle being used here */}
               {/* eslint-disable-next-line no-restricted-syntax */}
@@ -169,9 +167,7 @@ export const MappingListItem: FC<MappingListItemProps> = ({
                   )}
                 </SelectList>
               </Select>
-            </DataListCell>,
-          ]}
-        />
+            </DataListCell>
         {isEditable && (
           <DataListAction
             id={`${mappingType}_mapping_list_item_${index}`}

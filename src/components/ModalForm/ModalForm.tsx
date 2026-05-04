@@ -9,6 +9,9 @@ import {
   type ButtonProps,
   ButtonVariant,
   Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
   ModalVariant,
 } from '@patternfly/react-core';
 import { useForkliftTranslation } from '@utils/i18n';
@@ -62,13 +65,23 @@ const ModalForm: ModalComponent<ModalFormProps> = ({
   return (
     <Modal
       variant={variant}
-      title={title}
       isOpen
-      showClose={false}
       position="top"
       onClose={closeModal}
       data-testid={testId}
-      actions={[
+      className={className}
+    >
+      <ModalHeader title={title} />
+      <ModalBody>
+        {children}
+
+        {error && (
+          <Alert title={t('Error')} variant={AlertVariant.danger} isInline>
+            {t('{{errorMessage}}', { errorMessage: error })}
+          </Alert>
+        )}
+      </ModalBody>
+      <ModalFooter>
         <Button
           key="confirm"
           variant={confirmVariant ?? ButtonVariant.primary}
@@ -78,14 +91,12 @@ const ModalForm: ModalComponent<ModalFormProps> = ({
           data-testid="modal-confirm-button"
         >
           {confirmLabel ?? t('Save')}
-        </Button>,
-        ...(additionalAction
-          ? [
-              <Button key="secondary" {...additionalAction}>
-                {additionalAction?.children}
-              </Button>,
-            ]
-          : []),
+        </Button>
+        {additionalAction && (
+          <Button key="secondary" {...additionalAction}>
+            {additionalAction?.children}
+          </Button>
+        )}
         <Button
           key="cancel"
           variant={ButtonVariant.secondary}
@@ -93,17 +104,8 @@ const ModalForm: ModalComponent<ModalFormProps> = ({
           data-testid="modal-cancel-button"
         >
           {cancelLabel ?? t('Cancel')}
-        </Button>,
-      ]}
-      className={className}
-    >
-      {children}
-
-      {error && (
-        <Alert title={t('Error')} variant={AlertVariant.danger} isInline>
-          {t('{{errorMessage}}', { errorMessage: error })}
-        </Alert>
-      )}
+        </Button>
+      </ModalFooter>
     </Modal>
   );
 };

@@ -4,7 +4,7 @@ import { OpenstackSecretFieldsId } from 'src/providers/utils/constants';
 import { useForkliftTranslation } from 'src/utils/i18n';
 
 import { FormGroupWithHelpText } from '@components/common/FormGroupWithHelpText/FormGroupWithHelpText';
-import { Button, ButtonVariant, InputGroup, TextInput } from '@patternfly/react-core';
+import { Button, ButtonVariant, InputGroup, InputGroupItem, TextInput } from '@patternfly/react-core';
 import { EyeIcon, EyeSlashIcon } from '@patternfly/react-icons';
 import type { ValidationMsg } from '@utils/validation/Validation';
 
@@ -77,23 +77,27 @@ const TokenWithUserIDSecretFieldsEditSection: FC<CredentialsEditModeByTypeProps>
         validated={tokenValidation.type}
       >
         <InputGroup>
-          <TextInput
-            spellCheck="false"
-            isRequired
-            type={passwordHidden ? 'password' : 'text'}
-            id={OpenstackSecretFieldsId.Token}
-            name={OpenstackSecretFieldsId.Token}
-            value={token}
-            onChange={onChangeFactory(OpenstackSecretFieldsId.Token)}
-            validated={tokenValidation.type}
-          />
-          <Button
-            variant={ButtonVariant.control}
-            onClick={onClickTogglePassword}
-            aria-label={passwordHidden ? 'Show password' : 'Hide password'}
-          >
-            {passwordHidden ? <EyeIcon /> : <EyeSlashIcon />}
-          </Button>
+          <InputGroupItem isFill>
+            <TextInput
+              spellCheck="false"
+              isRequired
+              type={passwordHidden ? 'password' : 'text'}
+              id={OpenstackSecretFieldsId.Token}
+              name={OpenstackSecretFieldsId.Token}
+              value={token}
+              onChange={onChangeFactory(OpenstackSecretFieldsId.Token)}
+              validated={tokenValidation.type}
+            />
+          </InputGroupItem>
+          <InputGroupItem>
+            <Button
+              variant={ButtonVariant.control}
+              onClick={onClickTogglePassword}
+              aria-label={passwordHidden ? 'Show password' : 'Hide password'}
+            >
+              {passwordHidden ? <EyeIcon /> : <EyeSlashIcon />}
+            </Button>
+          </InputGroupItem>
         </InputGroup>
       </FormGroupWithHelpText>
 

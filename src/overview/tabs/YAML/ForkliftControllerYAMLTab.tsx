@@ -6,7 +6,7 @@ import { useForkliftTranslation } from 'src/utils/i18n';
 
 import { ResourceYAMLEditorWrapper } from '@components/ResourceYAMLEditorWrapper/ResourceYAMLEditorWrapper';
 import { ResourceYAMLEditor } from '@openshift-console/dynamic-plugin-sdk';
-import { Bullseye, CardTitle } from '@patternfly/react-core';
+import { Bullseye, Card, CardTitle } from '@patternfly/react-core';
 
 const ForkliftControllerYAMLTab: FC = () => {
   const [forkliftController, loaded, loadError] = useK8sWatchForkliftController();
@@ -19,14 +19,16 @@ const ForkliftControllerYAMLTab: FC = () => {
         </Bullseye>
       }
     >
-      <CardTitle className="forklift-title pf-v5-u-p-lg pf-v5-u-pb-0">
-        <TabTitle
-          title={t('YAML')}
-          helpContent={t(
-            'You can write configuration files for the Migration Toolkit for Virtualization using YAML, a human-readable data serialization language.',
-          )}
-        />
-      </CardTitle>
+      <Card className="forklift-title pf-v6-u-p-lg pf-v6-u-pb-0">
+        <CardTitle>
+          <TabTitle
+            title={t('YAML')}
+            helpContent={t(
+              'You can write configuration files for the Migration Toolkit for Virtualization using YAML, a human-readable data serialization language.',
+            )}
+          />
+        </CardTitle>
+      </Card>
 
       {forkliftController && loaded && !loadError && (
         <ResourceYAMLEditorWrapper>

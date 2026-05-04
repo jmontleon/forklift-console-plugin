@@ -11,6 +11,7 @@ import {
   Divider,
   Form,
   InputGroup,
+  InputGroupItem,
   TextInput,
 } from '@patternfly/react-core';
 import { EyeIcon, EyeSlashIcon } from '@patternfly/react-icons';
@@ -122,23 +123,27 @@ const EsxiCredentialsEdit: FC<CredentialsEditModeByTypeProps> = ({ onNewSecretCh
         validated={passwordValidation.type}
       >
         <InputGroup>
-          <TextInput
-            data-testid="provider-password-input"
-            spellCheck="false"
-            isRequired
-            type={passwordHidden ? 'password' : 'text'}
-            aria-label="Password input"
-            onChange={onChangePassword}
-            value={password}
-            validated={passwordValidation.type}
-          />
-          <Button
-            variant={ButtonVariant.control}
-            onClick={onClickTogglePassword}
-            aria-label={passwordHidden ? 'Show password' : 'Hide password'}
-          >
-            {passwordHidden ? <EyeIcon /> : <EyeSlashIcon />}
-          </Button>
+          <InputGroupItem isFill>
+            <TextInput
+              data-testid="provider-password-input"
+              spellCheck="false"
+              isRequired
+              type={passwordHidden ? 'password' : 'text'}
+              aria-label="Password input"
+              onChange={onChangePassword}
+              value={password}
+              validated={passwordValidation.type}
+            />
+          </InputGroupItem>
+          <InputGroupItem>
+            <Button
+              variant={ButtonVariant.control}
+              onClick={onClickTogglePassword}
+              aria-label={passwordHidden ? 'Show password' : 'Hide password'}
+            >
+              {passwordHidden ? <EyeIcon /> : <EyeSlashIcon />}
+            </Button>
+          </InputGroupItem>
         </InputGroup>
       </FormGroupWithHelpText>
 

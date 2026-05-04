@@ -4,7 +4,7 @@ import { FormGroupWithHelpText } from 'src/components/common/FormGroupWithHelpTe
 import { OpenstackSecretFieldsId } from 'src/providers/utils/constants';
 import { useForkliftTranslation } from 'src/utils/i18n';
 
-import { Button, ButtonVariant, InputGroup, TextInput } from '@patternfly/react-core';
+import { Button, ButtonVariant, InputGroup, InputGroupItem, TextInput } from '@patternfly/react-core';
 import { EyeIcon, EyeSlashIcon } from '@patternfly/react-icons';
 import type { ValidationMsg } from '@utils/validation/Validation';
 
@@ -104,23 +104,27 @@ const ApplicationWithIDSecretFieldsEditSection: FC<CredentialsEditModeByTypeProp
         validated={applicationCredentialSecretValidation.type}
       >
         <InputGroup>
-          <TextInput
-            spellCheck="false"
-            isRequired
-            type={passwordHidden ? 'password' : 'text'}
-            id={OpenstackSecretFieldsId.ApplicationCredentialSecret}
-            name={OpenstackSecretFieldsId.ApplicationCredentialSecret}
-            value={applicationCredentialSecret}
-            onChange={onChangeFactory(OpenstackSecretFieldsId.ApplicationCredentialSecret)}
-            validated={applicationCredentialSecretValidation.type}
-          />
-          <Button
-            variant={ButtonVariant.control}
-            onClick={onClickTogglePassword}
-            aria-label={passwordHidden ? 'Show password' : 'Hide password'}
-          >
-            {passwordHidden ? <EyeIcon /> : <EyeSlashIcon />}
-          </Button>
+          <InputGroupItem isFill>
+            <TextInput
+              spellCheck="false"
+              isRequired
+              type={passwordHidden ? 'password' : 'text'}
+              id={OpenstackSecretFieldsId.ApplicationCredentialSecret}
+              name={OpenstackSecretFieldsId.ApplicationCredentialSecret}
+              value={applicationCredentialSecret}
+              onChange={onChangeFactory(OpenstackSecretFieldsId.ApplicationCredentialSecret)}
+              validated={applicationCredentialSecretValidation.type}
+            />
+          </InputGroupItem>
+          <InputGroupItem>
+            <Button
+              variant={ButtonVariant.control}
+              onClick={onClickTogglePassword}
+              aria-label={passwordHidden ? 'Show password' : 'Hide password'}
+            >
+              {passwordHidden ? <EyeIcon /> : <EyeSlashIcon />}
+            </Button>
+          </InputGroupItem>
         </InputGroup>
       </FormGroupWithHelpText>
 

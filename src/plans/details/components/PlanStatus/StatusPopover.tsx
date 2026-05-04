@@ -64,15 +64,17 @@ const StatusPopover: FC<StatusPopoverProps> = ({ count, plan, status, vms }) => 
                   <ListItem key={name}>
                     {name}
                     {failedTaskName && (
-                      <ListItem
-                        icon={
-                          <Icon status="danger">
-                            <TimesIcon />
-                          </Icon>
-                        }
-                      >
-                        {failedTaskName}
-                      </ListItem>
+                      <List>
+                        <ListItem
+                          icon={
+                            <Icon status="danger">
+                              <TimesIcon />
+                            </Icon>
+                          }
+                        >
+                          {failedTaskName}
+                        </ListItem>
+                      </List>
                     )}
                   </ListItem>
                 );

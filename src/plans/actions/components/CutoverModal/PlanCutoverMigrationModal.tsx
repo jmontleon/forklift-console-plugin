@@ -9,6 +9,7 @@ import {
   ButtonVariant,
   DatePicker,
   InputGroup,
+  InputGroupItem,
   Stack,
   StackItem,
   TimePicker,
@@ -118,19 +119,23 @@ const PlanCutoverMigrationModal: ModalComponent<PlanModalProps> = ({ plan, ...re
         </Stack>
       </ForkliftTrans>
       <InputGroup className="forklift-plan-cutover-migration-inputgroup">
-        <DatePicker
-          onChange={onDateChange}
-          aria-label="Cutover date"
-          placeholder="YYYY-MM-DD"
-          appendTo={document.body}
-          value={yyyyMMddFormat(cutoverDate ? new Date(cutoverDate) : new Date())}
-        />
-        <TimePicker
-          aria-label="Cutover time"
-          onChange={onTimeChange}
-          menuAppendTo={document.body}
-          time={time}
-        />
+        <InputGroupItem>
+          <DatePicker
+            onChange={onDateChange}
+            aria-label="Cutover date"
+            placeholder="YYYY-MM-DD"
+            appendTo={document.body}
+            value={yyyyMMddFormat(cutoverDate ? new Date(cutoverDate) : new Date())}
+          />
+        </InputGroupItem>
+        <InputGroupItem>
+          <TimePicker
+            aria-label="Cutover time"
+            onChange={onTimeChange}
+            menuAppendTo={document.body}
+            time={time}
+          />
+        </InputGroupItem>
       </InputGroup>
     </ModalForm>
   );

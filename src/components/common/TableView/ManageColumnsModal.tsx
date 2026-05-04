@@ -1,25 +1,26 @@
-import { createRef, type FormEvent, useState } from 'react';
+import { type FormEvent, useState } from 'react';
 
 import {
   Button,
   ButtonVariant,
+  Content,
+  ContentVariants,
   DataList,
   DataListCell,
   DataListCheck,
   DataListControl,
   DataListDragButton,
-  DataListItem,
   DataListItemCells,
   DataListItemRow,
-  DragDrop,
-  Draggable,
-  type DraggableItemPosition,
-  Droppable,
   Modal,
-  Text,
-  TextContent,
-  TextVariants,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
 } from '@patternfly/react-core';
+import {
+  DragDropSort,
+  type DraggableObject,
+} from '@patternfly/react-drag-drop';
 
 import type { ResourceField } from '../utils/types';
 
@@ -100,32 +101,6 @@ export const ManageColumnsModal = ({
   const restoreDefaults = () => {
     setEditedColumns([...filterActionsAndHidden(defaultColumns)]);
   };
-  const onDrop: (source: DraggableItemPosition, dest?: DraggableItemPosition) => boolean = (
-    source,
-    dest,
-  ) => {
-    if (!dest) {
-      return false;
-    }
-
-    const draggedItem = editedColumns[source.index];
-    const itemCurrentlyAtDestination = editedColumns[dest.index];
-
-    if (!draggedItem || !itemCurrentlyAtDestination) {
-      return false;
-    }
-
-    const base = editedColumns.filter(
-      ({ resourceFieldId: id }) => id !== draggedItem?.resourceFieldId,
-    );
-
-    setEditedColumns([
-      ...base.slice(0, dest.index),
-      draggedItem,
-      ...base.slice(dest.index, base.length),
-    ]);
-    return true;
-  };
 
   const onSelect = (updatedId: string, updatedValue: boolean): void => {
     setEditedColumns(
@@ -154,18 +129,84 @@ export const ManageColumnsModal = ({
     onSelect(id, checked);
   };
 
+  const draggableItems: DraggableObject[] = editedColumns.map(
+    ({ isIdentity, isVisible, label, resourceFieldId: id }) => {
+      const fieldId = id!;
+      return {
+        id: fieldId,
+        content: (
+          <DataListItemRow>
+            <DataListControl>
+              <DataListDragButton
+                aria-label={reorderLabel}
+                aria-labelledby={`draggable-${fieldId}`}
+              />
+              <DataListCheck
+                aria-labelledby={`draggable-${fieldId}`}
+                name={fieldId}
+                checked={
+                  // visibility for identity resourceFields (namespace) is governed by parent component
+                  isIdentity
+                    ? resourceFields.find(
+                        (resourceField) => resourceField.resourceFieldId === fieldId,
+                      )?.isVisible
+                    : isVisible
+                }
+                isDisabled={isIdentity}
+                onChange={(e, value) => {
+                  onChangeFactory(fieldId)(value, e);
+                }}
+                otherControls
+              />
+            </DataListControl>
+            <DataListItemCells
+              dataListCells={[
+                <DataListCell key={fieldId}>
+                  <span id={`draggable-${fieldId}`}>{label}</span>
+                </DataListCell>,
+              ]}
+            />
+          </DataListItemRow>
+        ),
+      };
+    },
+  );
+
+  const onDrop = (
+    _event: unknown,
+    newItems: DraggableObject[],
+  ) => {
+    // Map the reordered DraggableObject IDs back to editedColumns
+    const reordered = newItems
+      .map((item) => editedColumns.find((col) => col.resourceFieldId === String(item.id)))
+      .filter(Boolean) as ResourceField[];
+    setEditedColumns(reordered);
+  };
+
   return (
     <Modal
-      title={title}
       isOpen={showModal}
       variant="small"
-      description={
-        <TextContent>
-          <Text component={TextVariants.p}>{description}</Text>
-        </TextContent>
-      }
       onClose={onClose}
-      actions={[
+    >
+      <ModalHeader
+        title={title}
+        description={
+          <Content>
+            <Content component={ContentVariants.p}>{description}</Content>
+          </Content>
+        }
+      />
+      <ModalBody>
+        <DragDropSort
+          items={draggableItems}
+          onDrop={onDrop}
+          variant="DataList"
+        >
+          <DataList aria-label={title} id="table-column-management" isCompact />
+        </DragDropSort>
+      </ModalBody>
+      <ModalFooter>
         <Button
           key="save"
           variant={ButtonVariant.primary}
@@ -173,63 +214,14 @@ export const ManageColumnsModal = ({
           onClick={onSave}
         >
           {saveLabel}
-        </Button>,
+        </Button>
         <Button key="cancel" variant={ButtonVariant.secondary} onClick={onClose}>
           {cancelLabel}
-        </Button>,
+        </Button>
         <Button key="restore" variant={ButtonVariant.link} onClick={restoreDefaults}>
           {restoreLabel}
-        </Button>,
-      ]}
-    >
-      <DragDrop onDrop={onDrop}>
-        <Droppable hasNoWrapper>
-          <DataList aria-label={title} id="table-column-management" isCompact>
-            {editedColumns.map(({ isIdentity, isVisible, label, resourceFieldId: id }) => {
-              const fieldId = id!;
-
-              return (
-                <Draggable key={fieldId} hasNoWrapper>
-                  <DataListItem aria-labelledby={`draggable-${fieldId}`} ref={createRef()}>
-                    <DataListItemRow>
-                      <DataListControl>
-                        <DataListDragButton
-                          aria-label={reorderLabel}
-                          aria-labelledby={`draggable-${fieldId}`}
-                        />
-                        <DataListCheck
-                          aria-labelledby={`draggable-${fieldId}`}
-                          name={fieldId}
-                          checked={
-                            // visibility for identity resourceFields (namespace) is governed by parent component
-                            isIdentity
-                              ? resourceFields.find(
-                                  (resourceField) => resourceField.resourceFieldId === fieldId,
-                                )?.isVisible
-                              : isVisible
-                          }
-                          isDisabled={isIdentity}
-                          onChange={(e, value) => {
-                            onChangeFactory(fieldId)(value, e);
-                          }}
-                          otherControls
-                        />
-                      </DataListControl>
-                      <DataListItemCells
-                        dataListCells={[
-                          <DataListCell key={fieldId}>
-                            <span id={`draggable-${fieldId}`}>{label}</span>
-                          </DataListCell>,
-                        ]}
-                      />
-                    </DataListItemRow>
-                  </DataListItem>
-                </Draggable>
-              );
-            })}
-          </DataList>
-        </Droppable>
-      </DragDrop>
+        </Button>
+      </ModalFooter>
     </Modal>
   );
 };

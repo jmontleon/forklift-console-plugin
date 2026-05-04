@@ -7,7 +7,7 @@ import NameDetailsItem from '@components/DetailItems/NameDetailItem';
 import NamespaceDetailsItem from '@components/DetailItems/NamespaceDetailItem';
 import OwnerDetailsItem from '@components/DetailItems/OwnerDetailItem';
 import { PlanModel, type V1beta1Plan } from '@kubev2v/types';
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 import { FEATURE_NAMES } from '@utils/constants';
 import { getNamespace } from '@utils/crds/common/selectors';
 import { useFeatureFlags } from '@utils/hooks/useFeatureFlags';
@@ -40,20 +40,24 @@ const DetailsSection: FC<DetailsSectionProps> = ({ plan }) => {
   return (
     <>
       <DescriptionList>
-        <StatusDetailsItem plan={plan} />
+        <DescriptionListGroup>
+          <StatusDetailsItem plan={plan} />
+        </DescriptionListGroup>
       </DescriptionList>
       <DescriptionList
         columnModifier={{
           default: '2Col',
         }}
       >
-        <NameDetailsItem resource={plan} />
-        <WarmDetailsItem plan={plan} canPatch={canPatch} shouldRender={isOvirt || isVsphere} />
-        <LiveDetailsItem plan={plan} canPatch={canPatch} shouldRender={isLiveMigrationEnabled} />
-        <NamespaceDetailsItem resource={plan} />
-        <TargetNamespaceDetailsItem plan={plan} canPatch={canPatch} />
-        <CreatedAtDetailsItem resource={plan} />
-        <OwnerDetailsItem resource={plan} />
+        <DescriptionListGroup>
+          <NameDetailsItem resource={plan} />
+          <WarmDetailsItem plan={plan} canPatch={canPatch} shouldRender={isOvirt || isVsphere} />
+          <LiveDetailsItem plan={plan} canPatch={canPatch} shouldRender={isLiveMigrationEnabled} />
+          <NamespaceDetailsItem resource={plan} />
+          <TargetNamespaceDetailsItem plan={plan} canPatch={canPatch} />
+          <CreatedAtDetailsItem resource={plan} />
+          <OwnerDetailsItem resource={plan} />
+        </DescriptionListGroup>
       </DescriptionList>
     </>
   );

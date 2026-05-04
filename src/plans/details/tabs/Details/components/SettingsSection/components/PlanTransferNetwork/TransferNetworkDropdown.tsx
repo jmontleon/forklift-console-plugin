@@ -75,7 +75,7 @@ const TransferNetworkDropdown: FC<TransferNetworkDropdownProps> = ({
     <Dropdown
       isOpen={isOpen}
       onOpenChange={setIsOpen}
-      onSelect={() => {
+      onSelect={(_event, _value) => {
         setIsOpen(false);
       }}
       toggle={(toggleRef: Ref<MenuToggleElement>) => (

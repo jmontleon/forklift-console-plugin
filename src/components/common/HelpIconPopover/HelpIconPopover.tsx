@@ -26,9 +26,9 @@ export const HelpIconPopover: FC<HelpIconPopoverProps> = ({
       icon={<HelpIcon />}
       onClick={onClick}
       className={classNames(
-        'pf-v5-u-align-items-center',
-        'pf-v5-u-p-0',
-        'pf-v5-u-ml-sm',
+        'pf-v6-u-align-items-center',
+        'pf-v6-u-p-0',
+        'pf-v6-u-ml-sm',
         className,
       )}
     />

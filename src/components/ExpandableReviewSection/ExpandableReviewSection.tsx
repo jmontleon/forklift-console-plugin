@@ -59,7 +59,7 @@ const ExpandableReviewSection: FC<ExpandableReviewSectionProps> = ({
       }}
       allowFullScreen
     >
-      <div className="pf-v5-u-p-lg pf-v5-u-pt-0">{children}</div>
+      <div className="pf-v6-u-p-lg pf-v6-u-pt-0">{children}</div>
     </ExpandableSection>
   );
 };
