@@ -11,8 +11,8 @@ import {
 	ChartAxis,
 	ChartStack,
 	ChartVoronoiContainer
-} from '@patternfly/react-charts/victory';
-import type { ChartAreaProps } from '@patternfly/react-charts/src/components/ChartArea/ChartArea';
+} from '@patternfly/react-charts';
+import type { ChartAreaProps } from '@patternfly/react-charts';
 import { Button, ButtonVariant } from '@patternfly/react-core';
 import { TELEMETRY_EVENTS } from '@utils/analytics/constants';
 import { useForkliftAnalytics } from '@utils/analytics/hooks/useForkliftAnalytics';

@@ -7,7 +7,7 @@ import LoadingSuspend from '@components/LoadingSuspend';
 import type { V1beta1ForkliftController } from '@kubev2v/types';
 import {
 	ChartDonut
-} from '@patternfly/react-charts/victory';
+} from '@patternfly/react-charts';
 import { Card, CardBody, CardHeader, CardTitle } from '@patternfly/react-core';
 
 import { useVmMigrationsDataPoints } from '../hooks/useVmMigrationsDataPoints';
