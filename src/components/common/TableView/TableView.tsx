@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from 'react';
 
 import { Bullseye } from '@patternfly/react-core';
-import { InnerScrollContainer, Table, Tbody, Td, Thead, Tr } from '@patternfly/react-table';
+import { InnerScrollContainer, Table, Tbody, Td, Tr } from '@patternfly/react-table';
 import { isEmpty } from '@utils/helpers';
 
 import { UID } from '../utils/constants';
@@ -45,11 +45,7 @@ export const TableView = <T,>({
   return (
     <InnerScrollContainer>
       <Table aria-label={ariaLabel} variant="compact" isStickyHeader className="table-view">
-        <Thead>
-          <Tr>
-            <Header {...{ activeSort, dataOnScreen: entities, setActiveSort, visibleColumns }} />
-          </Tr>
-        </Thead>
+        <Header {...{ activeSort, dataOnScreen: entities, setActiveSort, visibleColumns }} />
         <Tbody>
           {hasChildren && (
             <Tr>

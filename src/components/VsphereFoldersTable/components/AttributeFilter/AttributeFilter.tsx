@@ -1,6 +1,7 @@
 import { COLUMN_IDS } from '@components/VsphereFoldersTable/utils/types';
 import {
   SearchInput,
+  ToolbarContent,
   ToolbarFilter,
   ToolbarGroup,
   ToolbarItem,
@@ -88,17 +89,19 @@ export const AttributeFiltersToolbar = <T,>({
   });
 
   return (
-    <ToolbarToggleGroup toggleIcon={<FilterIcon />} breakpoint="xl">
-      <ToolbarGroup variant="filter-group">
-        <ToolbarItem>
-          <FilterAttributeSelect
-            attributes={attributes}
-            activeId={activeId}
-            onChange={setActiveId}
-          />
-        </ToolbarItem>
-        {filterGroups}
-      </ToolbarGroup>
-    </ToolbarToggleGroup>
+    <ToolbarContent>
+      <ToolbarToggleGroup toggleIcon={<FilterIcon />} breakpoint="xl">
+        <ToolbarGroup variant="filter-group">
+          <ToolbarItem>
+            <FilterAttributeSelect
+              attributes={attributes}
+              activeId={activeId}
+              onChange={setActiveId}
+            />
+          </ToolbarItem>
+          {filterGroups}
+        </ToolbarGroup>
+      </ToolbarToggleGroup>
+    </ToolbarContent>
   );
 };

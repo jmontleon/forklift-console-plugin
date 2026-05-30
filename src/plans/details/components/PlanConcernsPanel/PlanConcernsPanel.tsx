@@ -75,18 +75,20 @@ const PlanConcernsPanel: FC<PlanConcernsPanelProps> = ({
       <DrawerHead>
         <div className="pfext-quick-start-panel-content__title" tabIndex={-1}>
           <Stack hasGutter>
-            <StackItem>
-              <Title
-                headingLevel="h2"
-                size="xl"
-                className="pfext-quick-start-panel-content__name plan-concerns-panel__content__title "
-              >
-                {MIGRATION_PLAN_CONCERNS_TITLE_LABEL}
-              </Title>
-            </StackItem>
-            <StackItem>
-              <section>{MIGRATION_PLAN_CONCERNS_DESC_LABEL}</section>
-            </StackItem>
+            <StackItem
+              component={
+                <Title
+                  headingLevel="h2"
+                  size="xl"
+                  className="pfext-quick-start-panel-content__name plan-concerns-panel__content__title "
+                >
+                  {MIGRATION_PLAN_CONCERNS_TITLE_LABEL}
+                </Title>
+              }
+            />
+            <StackItem
+              component={<section>{MIGRATION_PLAN_CONCERNS_DESC_LABEL}</section>}
+            />
           </Stack>
         </div>
 

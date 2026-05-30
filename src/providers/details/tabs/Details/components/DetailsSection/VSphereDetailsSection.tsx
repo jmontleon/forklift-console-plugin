@@ -12,7 +12,7 @@ import NameDetailsItem from '@components/DetailItems/NameDetailItem';
 import NamespaceDetailsItem from '@components/DetailItems/NamespaceDetailItem';
 import OwnerDetailsItem from '@components/DetailItems/OwnerDetailItem';
 import type { VSphereProvider } from '@forklift-ui/types';
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 
 import type { DetailsSectionProps } from './utils/types';
 import { VDDKDetailsItem } from './VDDKDetailsItem';
@@ -28,45 +28,65 @@ const VSphereDetailsSection: FC<DetailsSectionProps> = ({ data }) => {
         default: '2Col',
       }}
     >
-      <TypeDetailsItem resource={provider} />
-      <DetailsItem
-        testId="product-detail-item"
-        title={t('Product')}
-        content={
-          (inventory as VSphereProvider)?.product || (
-            <span className="text-muted">{t('Empty')}</span>
-          )
-        }
-        helpContent={t(`VMware only: vSphere product name.`)}
-        crumbs={['Inventory', 'providers', provider.spec?.type ?? '', '[UID]']}
-      />
-      <NameDetailsItem resource={provider} />
-      <ExternalManagementLinkDetailsItem
-        resource={provider}
-        canPatch={permissions.canPatch}
-        webUILinkText={t(`VMware vSphere UI`)}
-        webUILink={getVSphereProviderWebUILink(provider)}
-      />
-      <URLDetailsItem
-        resource={provider}
-        canPatch={permissions.canPatch}
-        helpContent={
-          <ForkliftTrans>
-            URL of the API endpoint of the vCenter on which the source VM is mounted. Ensure that
-            the URL includes the sdk path, usually <strong>/sdk</strong>.<br />
-            <br />
-            For example: <strong>https://vCenter-host-example.com/sdk</strong>.<br />
-            <br />
-            If a certificate for FQDN is specified, the value of this field needs to match the FQDN
-            in the certificate.
-          </ForkliftTrans>
-        }
-      />
-      <NamespaceDetailsItem resource={provider} />
-      <CredentialsDetailsItem resource={provider} />
-      <CreatedAtDetailsItem resource={provider} />
-      <OwnerDetailsItem resource={provider} />
-      <VDDKDetailsItem resource={provider} canPatch={permissions.canPatch} />
+      <DescriptionListGroup>
+        <TypeDetailsItem resource={provider} />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <DetailsItem
+          testId="product-detail-item"
+          title={t('Product')}
+          content={
+            (inventory as VSphereProvider)?.product || (
+              <span className="text-muted">{t('Empty')}</span>
+            )
+          }
+          helpContent={t(`VMware only: vSphere product name.`)}
+          crumbs={['Inventory', 'providers', provider.spec?.type ?? '', '[UID]']}
+        />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <NameDetailsItem resource={provider} />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <ExternalManagementLinkDetailsItem
+          resource={provider}
+          canPatch={permissions.canPatch}
+          webUILinkText={t(`VMware vSphere UI`)}
+          webUILink={getVSphereProviderWebUILink(provider)}
+        />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <URLDetailsItem
+          resource={provider}
+          canPatch={permissions.canPatch}
+          helpContent={
+            <ForkliftTrans>
+              URL of the API endpoint of the vCenter on which the source VM is mounted. Ensure that
+              the URL includes the sdk path, usually <strong>/sdk</strong>.<br />
+              <br />
+              For example: <strong>https://vCenter-host-example.com/sdk</strong>.<br />
+              <br />
+              If a certificate for FQDN is specified, the value of this field needs to match the FQDN
+              in the certificate.
+            </ForkliftTrans>
+          }
+        />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <NamespaceDetailsItem resource={provider} />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <CredentialsDetailsItem resource={provider} />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <CreatedAtDetailsItem resource={provider} />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <OwnerDetailsItem resource={provider} />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <VDDKDetailsItem resource={provider} canPatch={permissions.canPatch} />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

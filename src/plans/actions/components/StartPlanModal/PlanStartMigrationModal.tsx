@@ -51,17 +51,19 @@ const PlanStartMigrationModal: ModalComponent<PlanStartMigrationModalProps> = ({
       {...rest}
     >
       <Stack hasGutter>
-        <StackItem>
-          <ForkliftTrans>
-            <StackItem>
-              {isOvaProvider
-                ? ovaMigrationMessage
-                : t('Start the {{migrationType}} migration for plan', { migrationType })}{' '}
-              <strong className="co-break-word">{name}</strong>?
-            </StackItem>
-            {isOvaProvider ? null : <StackItem>{migrationMessage}</StackItem>}
-          </ForkliftTrans>
-        </StackItem>
+        <StackItem
+          component={
+            <ForkliftTrans>
+              <StackItem>
+                {isOvaProvider
+                  ? ovaMigrationMessage
+                  : t('Start the {{migrationType}} migration for plan', { migrationType })}{' '}
+                <strong className="co-break-word">{name}</strong>?
+              </StackItem>
+              {isOvaProvider ? null : <StackItem>{migrationMessage}</StackItem>}
+            </ForkliftTrans>
+          }
+        />
       </Stack>
     </ModalForm>
   );

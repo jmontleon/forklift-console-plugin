@@ -6,12 +6,12 @@ afterEach(cleanup);
 
 test('NoResultsMatchFilter', () => {
   const clear = jest.fn();
-  const { asFragment, getByRole } = render(<NoResultsMatchFilter clearAllFilters={clear} />);
+  const { asFragment, getByText } = render(<NoResultsMatchFilter clearAllFilters={clear} />);
   const firstRender = asFragment();
 
   expect(firstRender).toMatchSnapshot();
 
-  fireEvent.click(getByRole('button'));
+  fireEvent.click(getByText('Clear all filters'));
 
   expect(clear).toBeCalledTimes(1);
 });

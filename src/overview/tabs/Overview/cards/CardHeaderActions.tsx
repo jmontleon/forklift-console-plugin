@@ -1,6 +1,6 @@
 import { type MouseEvent, type Ref, useState } from 'react';
 
-import { MenuToggle, type MenuToggleElement, Select, SelectOption } from '@patternfly/react-core';
+import { MenuToggle, type MenuToggleElement, Select, SelectList, SelectOption, type SelectOptionProps } from '@patternfly/react-core';
 import { t } from '@utils/i18n';
 
 import { TimeRangeOptions, valueToLabel } from '../utils/timeRangeOptions';
@@ -16,7 +16,7 @@ const HeaderActions = ({
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const onSelect = (_event: MouseEvent | undefined, value: string | number | undefined) => {
+  const onSelect = (_event: MouseEvent | undefined, value: SelectOptionProps['value'] | undefined) => {
     setSelectedTimeRange(value as TimeRangeOptions);
     setIsOpen(false);
   };
@@ -47,20 +47,22 @@ const HeaderActions = ({
       toggle={toggle}
       onOpenChange={setIsOpen}
     >
-      <SelectOption value={TimeRangeOptions.Last24H}>
-        {valueToLabel[TimeRangeOptions.Last24H]}
-      </SelectOption>
-      <SelectOption value={TimeRangeOptions.Last10Days}>
-        {valueToLabel[TimeRangeOptions.Last10Days]}
-      </SelectOption>
-      <SelectOption value={TimeRangeOptions.Last31Days}>
-        {valueToLabel[TimeRangeOptions.Last31Days]}
-      </SelectOption>
-      {showAll && (
-        <SelectOption value={TimeRangeOptions.All}>
-          {valueToLabel[TimeRangeOptions.All]}
+      <SelectList>
+        <SelectOption value={TimeRangeOptions.Last24H}>
+          {valueToLabel[TimeRangeOptions.Last24H]}
         </SelectOption>
-      )}
+        <SelectOption value={TimeRangeOptions.Last10Days}>
+          {valueToLabel[TimeRangeOptions.Last10Days]}
+        </SelectOption>
+        <SelectOption value={TimeRangeOptions.Last31Days}>
+          {valueToLabel[TimeRangeOptions.Last31Days]}
+        </SelectOption>
+        {showAll && (
+          <SelectOption value={TimeRangeOptions.All}>
+            {valueToLabel[TimeRangeOptions.All]}
+          </SelectOption>
+        )}
+      </SelectList>
     </Select>
   );
 };

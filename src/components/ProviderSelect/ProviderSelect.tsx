@@ -13,7 +13,6 @@ import { useK8sWatchResource } from '@openshift-console/dynamic-plugin-sdk';
 import {
   EmptyState,
   EmptyStateVariant,
-  Icon,
   SelectList,
   SelectOption,
 } from '@patternfly/react-core';
@@ -114,7 +113,7 @@ const ProviderSelect = (
       <SelectList>
         {isEmpty(filteredProviders)
           ? (emptyState ?? (
-              <EmptyState variant={EmptyStateVariant.xs}>
+              <EmptyState variant={EmptyStateVariant.xs} titleText="No providers available">
                 <ForkliftTrans>
                   There are no providers in project <strong>{namespace}</strong>. Create one from
                   the{' '}
@@ -137,9 +136,7 @@ const ProviderSelect = (
 
               return (
                 <SelectOption
-                  icon={
-                    <Icon size="lg">{getProviderTypeIcon(provider?.spec?.type, isDarkTheme)}</Icon>
-                  }
+                  icon={getProviderTypeIcon(provider?.spec?.type, isDarkTheme)}
                   key={providerName}
                   value={provider}
                 >

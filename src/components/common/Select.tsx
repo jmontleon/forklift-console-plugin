@@ -74,6 +74,7 @@ const Select = (
     <PfSelect
       isScrollable
       shouldFocusToggleOnSelect
+      popperProps={{ appendTo: 'inline' }}
       id={id}
       isOpen={isOpen}
       selected={value}

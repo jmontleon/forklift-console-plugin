@@ -35,14 +35,14 @@ const TargetProjectField: FC<TargetProjectFieldProps> = ({ testId = 'target-proj
       labelHelp={
         <HelpIconPopover>
           <Stack hasGutter>
-            <StackItem>
-              {t(
+            <StackItem
+              component={t(
                 'The target project is the project, within your selected target provider, that your virtual machines will be migrated to. This is different from the project that your migration plan will be created in and where your provider was created.',
               )}
-            </StackItem>
-            <StackItem>
-              {t('Projects, also known as namespaces, separate resources within clusters.')}
-            </StackItem>
+            />
+            <StackItem
+              component={t('Projects, also known as namespaces, separate resources within clusters.')}
+            />
           </Stack>
         </HelpIconPopover>
       }

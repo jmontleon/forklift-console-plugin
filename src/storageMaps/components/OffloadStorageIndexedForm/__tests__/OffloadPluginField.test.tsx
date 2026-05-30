@@ -26,7 +26,7 @@ describe('OffloadPluginField', () => {
 
     renderWithForm(<OffloadPluginField fieldId="test-field" />);
 
-    expect(screen.getByRole('button', { name: 'Select menu toggle' })).toBeDisabled();
+    expect(screen.getByLabelText('Select menu toggle')).toBeDisabled();
   });
 
   it('allows user to open dropdown and see available plugins', async () => {
@@ -39,7 +39,7 @@ describe('OffloadPluginField', () => {
 
     renderWithForm(<OffloadPluginField fieldId="test-field" />);
 
-    const select = screen.getByRole('button', { name: 'Select menu toggle' });
+    const select = screen.getByLabelText('Select menu toggle');
     expect(select).toBeEnabled();
     expect(select).toHaveTextContent('Select offload plugin');
 
@@ -57,7 +57,7 @@ describe('OffloadPluginField', () => {
 
     renderWithForm(<OffloadPluginField fieldId="test-field" />);
 
-    const select = screen.getByRole('button', { name: 'Select menu toggle' });
+    const select = screen.getByLabelText('Select menu toggle');
     expect(select).toBeEnabled();
 
     await user.click(select);

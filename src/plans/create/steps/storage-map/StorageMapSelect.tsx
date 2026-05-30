@@ -11,10 +11,8 @@ import { useK8sWatchResource } from '@openshift-console/dynamic-plugin-sdk';
 import {
   EmptyState,
   EmptyStateBody,
-  EmptyStateVariant,
   SelectList,
   SelectOption,
-  Title,
 } from '@patternfly/react-core';
 import { getName } from '@utils/crds/common/selectors';
 import { getResourceUrl } from '@utils/getResourceUrl';
@@ -69,12 +67,9 @@ const StorageMapSelect = (
 
   const emptyState = (
     <EmptyState
-      titleText={
-        <Title headingLevel="h4" size="md">
-          {t('You do not have any storage maps without owner references.')}
-        </Title>
-      }
-      variant={EmptyStateVariant.xs}
+      headingLevel="h4"
+      titleText={t('You do not have any storage maps without owner references.')}
+      variant="xs"
     >
       <EmptyStateBody>
         <ExternalLink href={`${storageMapsListUrl}/~new`} isInline>

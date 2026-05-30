@@ -7,7 +7,6 @@ import {
   Flex,
   FormGroup,
   type FormGroupProps,
-  Icon,
   Tooltip,
 } from '@patternfly/react-core';
 import { MinusCircleIcon, PlusCircleIcon } from '@patternfly/react-icons';
@@ -61,11 +60,7 @@ const FieldBuilderTable: FC<FieldBuilderTableProps<FormData>> = ({
             const button = (
               <Button
                 data-testid={`remove-row-${rowIndex}`}
-                icon={
-                  <Icon size="md">
-                    <MinusCircleIcon />
-                  </Icon>
-                }
+                icon={<MinusCircleIcon />}
                 isInline
                 variant={ButtonVariant.plain}
                 isDisabled={removeButton.isDisabled?.(rowIndex)}

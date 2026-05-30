@@ -90,10 +90,9 @@ export const AttributeValueFilter = ({
           }}
           toggle={toggle}
           shouldFocusToggleOnSelect
-          shouldFocusFirstItemOnOpen={false}
+          focusTimeoutDelay={-1}
           isScrollable
           popperProps={{
-            appendTo: document.body,
             direction: 'down',
             enableFlip: true,
           }}

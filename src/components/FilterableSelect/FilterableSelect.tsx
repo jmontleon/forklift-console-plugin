@@ -120,9 +120,9 @@ export const FilterableSelect: FunctionComponent<FilterableSelectProps> = ({
    * Handles item selection from the dropdown.
    *
    * @param {MouseEvent<Element, MouseEvent> | undefined} _event The click event.
-   * @param {string | number | undefined} itemId The id of the selected item.
+   * @param {SelectOptionProps['value'] | undefined} itemId The id of the selected item.
    */
-  const onItemSelect = (_event: MouseEvent | undefined, itemId: string | number | undefined) => {
+  const onItemSelect = (_event: MouseEvent | undefined, itemId: SelectOptionProps['value'] | undefined) => {
     if (itemId !== undefined) {
       setInputValue(itemId as string);
       setFilterValue(itemId as string);
@@ -167,6 +167,7 @@ export const FilterableSelect: FunctionComponent<FilterableSelectProps> = ({
       aria-disabled={isDisabled}
       isPlain={isPlain}
       isScrollable={isScrollable}
+      popperProps={{ appendTo: 'inline' }}
     >
       <SelectList>
         {selectOptions.map((option, index) => (

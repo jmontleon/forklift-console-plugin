@@ -41,16 +41,16 @@ const StorageSecretField: FC<StorageSecretFieldProps> = ({ fieldId, sourceProvid
       labelHelp={
         <HelpIconPopover>
           <Stack hasGutter>
-            <StackItem>
-              {t(
+            <StackItem
+              component={t(
                 "Holds the authentication credentials for your storage provider, allowing the offload plugin to securely connect to and control your storage hardware's API (for example, Hitachi Vantara or NetApp ONTAP).",
               )}
-            </StackItem>
-            <StackItem>
-              {t(
+            />
+            <StackItem
+              component={t(
                 'This secret must be created in your project beforehand, typically using details provided by your storage administrator.',
               )}
-            </StackItem>
+            />
           </Stack>
         </HelpIconPopover>
       }

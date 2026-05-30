@@ -25,21 +25,21 @@ describe('useScrollPositionPersistence - Scroll Event Tracking', () => {
     createMockDebouncedFn(mockCreateCancellableDebounce);
   });
 
-  it('attaches scroll listener when active with element', () => {
+  it('attaches scroll listener when active with element', async () => {
     const mockElement = createMockScrollableElement();
 
     const { result } = renderHook(() =>
       useScrollPositionPersistence(createDefaultOptions({ isActive: true })),
     );
 
-    act(() => {
+    await act(async () => {
       result.current(mockElement as unknown as HTMLDivElement);
     });
 
     expect(mockElement.addEventListener).toHaveBeenCalledWith('scroll', expect.any(Function));
   });
 
-  it('calls onPositionChange with scroll position', () => {
+  it('calls onPositionChange with scroll position', async () => {
     const onPositionChange = jest.fn();
     const mockElement = createMockScrollableElement();
 
@@ -47,25 +47,25 @@ describe('useScrollPositionPersistence - Scroll Event Tracking', () => {
       useScrollPositionPersistence(createDefaultOptions({ onPositionChange, isActive: true })),
     );
 
-    act(() => {
+    await act(async () => {
       result.current(mockElement as unknown as HTMLDivElement);
     });
 
-    act(() => {
+    await act(async () => {
       fireScrollEvent(mockElement, testScrollPosition);
     });
 
     expect(onPositionChange).toHaveBeenCalledWith(testScrollPosition);
   });
 
-  it('does not attach listener when isActive is false', () => {
+  it('does not attach listener when isActive is false', async () => {
     const mockElement = createMockScrollableElement();
 
     const { result } = renderHook(() =>
       useScrollPositionPersistence(createDefaultOptions({ isActive: false })),
     );
 
-    act(() => {
+    await act(async () => {
       result.current(mockElement as unknown as HTMLDivElement);
     });
 
@@ -113,14 +113,14 @@ describe('useScrollPositionPersistence - Debounce Behavior', () => {
     );
   });
 
-  it('cancels debounced call on cleanup', () => {
+  it('cancels debounced call on cleanup', async () => {
     const mockElement = createMockScrollableElement();
 
     const { result, unmount } = renderHook(() =>
       useScrollPositionPersistence(createDefaultOptions()),
     );
 
-    act(() => {
+    await act(async () => {
       result.current(mockElement as unknown as HTMLDivElement);
     });
 

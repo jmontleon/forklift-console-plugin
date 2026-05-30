@@ -3,7 +3,7 @@ import type { RowProps } from 'src/components/common/TableView/types';
 import { createStatusCell } from 'src/components/table/utils/createStatusCell';
 
 import type { ResourceField } from '@components/common/utils/types';
-import { Td, Tr } from '@patternfly/react-table';
+import { Tbody, Td, Tr } from '@patternfly/react-table';
 import { renderResourceRowCells } from '@utils/renderResourceRowCells';
 
 import NetworkMapActionsDropdown from '../actions/NetworkMapActionsDropdown';
@@ -44,7 +44,9 @@ const renderTd = ({ resourceData, resourceFieldId, resourceFields }: RenderTdPro
 };
 
 const ProviderRow: FC<RowProps<NetworkMapData>> = ({ resourceData, resourceFields }) => (
-  <Tr>{renderResourceRowCells(resourceFields, resourceData, renderTd)}</Tr>
+  <Tbody>
+    <Tr>{renderResourceRowCells(resourceFields, resourceData, renderTd)}</Tr>
+  </Tbody>
 );
 
 export default ProviderRow;

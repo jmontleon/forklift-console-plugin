@@ -50,14 +50,14 @@ const ProviderProjectField: FC = () => {
       labelHelp={
         <HelpIconPopover>
           <Stack hasGutter>
-            <StackItem>
-              {t(
+            <StackItem
+              component={t(
                 'The project that your provider will be created in. This determines where the provider credentials and configuration will be stored.',
               )}
-            </StackItem>
-            <StackItem>
-              {t('Projects, also known as namespaces, separate resources within clusters.')}
-            </StackItem>
+            />
+            <StackItem
+              component={t('Projects, also known as namespaces, separate resources within clusters.')}
+            />
           </Stack>
         </HelpIconPopover>
       }

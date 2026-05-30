@@ -57,7 +57,7 @@ describe('StandardPageWithSelection', () => {
       );
 
       // Should have checkboxes for each row
-      const checkboxes = screen.getAllByRole('checkbox');
+      const checkboxes = screen.getAllByRole('switch');
       expect(checkboxes.length).toBeGreaterThan(0);
     });
 
@@ -77,7 +77,7 @@ describe('StandardPageWithSelection', () => {
       );
 
       // Click first checkbox
-      const checkboxes = screen.getAllByRole('checkbox');
+      const checkboxes = screen.getAllByRole('switch');
       await user.click(checkboxes[1]); // Skip header checkbox
 
       expect(onSelect).toHaveBeenCalledWith(['1']);
@@ -97,7 +97,7 @@ describe('StandardPageWithSelection', () => {
         />,
       );
 
-      const checkboxes = screen.getAllByRole('checkbox');
+      const checkboxes = screen.getAllByRole('switch');
       // Header checkbox should be in mixed state, items 1 and 3 should be checked
       expect(checkboxes[1]).toBeChecked(); // First item
       expect(checkboxes[2]).not.toBeChecked(); // Second item
@@ -120,7 +120,7 @@ describe('StandardPageWithSelection', () => {
       );
 
       // Click header checkbox to select all
-      const checkboxes = screen.getAllByRole('checkbox');
+      const checkboxes = screen.getAllByRole('switch');
       await user.click(checkboxes[0]); // Header checkbox
 
       expect(onSelect).toHaveBeenCalledWith(['1', '2', '3']);

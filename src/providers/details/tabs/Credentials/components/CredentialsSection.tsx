@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 
 import type { IoK8sApiCoreV1Secret, V1beta1Provider } from '@forklift-ui/types';
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 
 import CredentialContent from './CredentialContent';
 type CredentialsSectionProps = {
@@ -13,7 +13,9 @@ type CredentialsSectionProps = {
 const CredentialsSection: FC<CredentialsSectionProps> = ({ provider, reveal, secret }) => {
   return (
     <DescriptionList>
-      <CredentialContent provider={provider} secret={secret} reveal={reveal} />
+      <DescriptionListGroup>
+        <CredentialContent provider={provider} secret={secret} reveal={reveal} />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

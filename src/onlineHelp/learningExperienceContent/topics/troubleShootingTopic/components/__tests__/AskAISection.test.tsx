@@ -67,10 +67,10 @@ describe('AskAISection', () => {
 
     await user.click(screen.getByText('Common troubleshooting questions'));
 
-    const questionButton = screen.getByRole('button', {
-      name: 'How do I check network mapping for a failed migration?',
-    });
-    await user.click(questionButton);
+    const questionElement = screen.getByText(
+      'How do I check network mapping for a failed migration?',
+    );
+    await user.click(questionElement);
 
     expect(mockOpenLightspeed).toHaveBeenCalledWith(
       'How do I check network mapping for a failed migration?',

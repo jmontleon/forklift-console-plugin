@@ -55,7 +55,6 @@ const GroupedSourceStorageField: FC<GroupedSourceStorageFieldProps> = ({
           placeholder={t('Select source storage')}
         >
           <SelectGroup label={t('Storages used by the selected VMs')}>
-            <SelectList>
               {isEmpty(usedSourceStorages) ? (
                 <EmptyCategorySelectOption resourceName="storages" />
               ) : (
@@ -73,11 +72,9 @@ const GroupedSourceStorageField: FC<GroupedSourceStorageFieldProps> = ({
                   </SelectOption>
                 ))
               )}
-            </SelectList>
           </SelectGroup>
 
           <SelectGroup label={t('Other storages present on the source provider')}>
-            <SelectList>
               {isEmpty(otherSourceStorages) ? (
                 <EmptyCategorySelectOption resourceName="storages" />
               ) : (
@@ -97,7 +94,6 @@ const GroupedSourceStorageField: FC<GroupedSourceStorageFieldProps> = ({
                   </SelectOption>
                 ))
               )}
-            </SelectList>
           </SelectGroup>
         </Select>
       )}

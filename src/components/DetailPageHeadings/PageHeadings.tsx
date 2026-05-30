@@ -42,7 +42,7 @@ export const PageHeadings: FC<PageHeadingsProps> = ({
     <div className="pf-v6-c-page__main-section">
       <BreadCrumbs model={model} namespace={namespace} />
       <span className="co-m-pane__heading co-resource-item">
-        <h1 className="pf-v6-c-content--h1" data-testid={testId}>
+        <h1 data-testid={testId}>
           <Split hasGutter>
             <SplitItem>
               <ResourceIcon

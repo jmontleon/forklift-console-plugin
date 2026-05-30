@@ -20,52 +20,52 @@ describe('useScrollPositionPersistence - Scroll Position Restoration', () => {
     createMockDebouncedFn(mockCreateCancellableDebounce);
   });
 
-  it('restores scroll position when savedPosition > 0', () => {
+  it('restores scroll position when savedPosition > 0', async () => {
     const options = createDefaultOptions({ savedPosition: testSavedPosition, isActive: true });
     const mockElement = createMockScrollableElement(0);
 
     const { result } = renderHook(() => useScrollPositionPersistence(options));
 
-    act(() => {
+    await act(() => {
       result.current(mockElement as unknown as HTMLDivElement);
     });
 
     expect(mockElement.scrollTop).toBe(testSavedPosition);
   });
 
-  it('does not restore when savedPosition is 0', () => {
+  it('does not restore when savedPosition is 0', async () => {
     const options = createDefaultOptions({ savedPosition: 0, isActive: true });
     const mockElement = createMockScrollableElement(testScrollPosition);
 
     const { result } = renderHook(() => useScrollPositionPersistence(options));
 
-    act(() => {
+    await act(() => {
       result.current(mockElement as unknown as HTMLDivElement);
     });
 
     expect(mockElement.scrollTop).toBe(testScrollPosition);
   });
 
-  it('does not restore when isActive is false', () => {
+  it('does not restore when isActive is false', async () => {
     const options = createDefaultOptions({ savedPosition: testSavedPosition, isActive: false });
     const mockElement = createMockScrollableElement(0);
 
     const { result } = renderHook(() => useScrollPositionPersistence(options));
 
-    act(() => {
+    await act(() => {
       result.current(mockElement as unknown as HTMLDivElement);
     });
 
     expect(mockElement.scrollTop).toBe(0);
   });
 
-  it('restores only once per activation', () => {
+  it('restores only once per activation', async () => {
     const options = createDefaultOptions({ savedPosition: testSavedPosition });
     const mockElement = createMockScrollableElement();
 
     const { result, rerender } = renderHook(() => useScrollPositionPersistence(options));
 
-    act(() => {
+    await act(() => {
       result.current(mockElement as unknown as HTMLDivElement);
     });
 
@@ -77,7 +77,7 @@ describe('useScrollPositionPersistence - Scroll Position Restoration', () => {
     expect(mockElement.scrollTop).toBe(testUserScrollPosition);
   });
 
-  it('resets restoration flag when isActive becomes false', () => {
+  it('resets restoration flag when isActive becomes false', async () => {
     const mockElement = createMockScrollableElement();
     let isActive = true;
 
@@ -87,7 +87,7 @@ describe('useScrollPositionPersistence - Scroll Position Restoration', () => {
       ),
     );
 
-    act(() => {
+    await act(() => {
       result.current(mockElement as unknown as HTMLDivElement);
     });
 

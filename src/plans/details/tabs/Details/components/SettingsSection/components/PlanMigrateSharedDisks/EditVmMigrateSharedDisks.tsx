@@ -66,8 +66,7 @@ const EditVmMigrateSharedDisks: ModalComponent<EditVmMigrateSharedDisksProps> = 
       {...rest}
     >
       <Stack hasGutter>
-        <StackItem>
-          <Radio
+        <StackItem component={<Radio
             id="shared-disks-inherit"
             name="shared-disks-option"
             label={t('Inherit plan wide setting')}
@@ -81,11 +80,10 @@ const EditVmMigrateSharedDisks: ModalComponent<EditVmMigrateSharedDisksProps> = 
               setValue(undefined);
             }}
             data-testid="shared-disks-option-inherit"
-          />
+          />}>
           {isInherit && planValue && sharedDisksSlowdownAlert}
         </StackItem>
-        <StackItem>
-          <Radio
+        <StackItem component={<Radio
             id="shared-disks-enabled"
             name="shared-disks-option"
             label={t('Migrate shared disks')}
@@ -94,11 +92,10 @@ const EditVmMigrateSharedDisks: ModalComponent<EditVmMigrateSharedDisksProps> = 
               setValue(true);
             }}
             data-testid="shared-disks-option-enabled"
-          />
+          />}>
           {!isInherit && resolvedValue && sharedDisksSlowdownAlert}
         </StackItem>
-        <StackItem>
-          <Radio
+        <StackItem component={<Radio
             id="shared-disks-disabled"
             name="shared-disks-option"
             label={t('Do not migrate shared disks')}
@@ -107,8 +104,7 @@ const EditVmMigrateSharedDisks: ModalComponent<EditVmMigrateSharedDisksProps> = 
               setValue(false);
             }}
             data-testid="shared-disks-option-disabled"
-          />
-        </StackItem>
+          />} />
       </Stack>
     </ModalForm>
   );

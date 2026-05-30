@@ -31,10 +31,10 @@ describe('useLearningExperienceContext - Actions', () => {
   });
 
   describe('Drawer Open/Close', () => {
-    it('openLearningExperience sets state to true and persists', () => {
+    it('openLearningExperience sets state to true and persists', async () => {
       const { result } = renderHook(() => useLearningExperienceContext());
 
-      act(() => {
+      await act(async () => {
         result.current.openLearningExperience();
       });
 
@@ -42,12 +42,12 @@ describe('useLearningExperienceContext - Actions', () => {
       expect(mockPersistValue).toHaveBeenCalledWith('isLearningExperienceOpen', true);
     });
 
-    it('closeLearningExperience sets state to false and persists', () => {
+    it('closeLearningExperience sets state to false and persists', async () => {
       setupMocks(createMockPersistedState({ isLearningExperienceOpen: true }));
 
       const { result } = renderHook(() => useLearningExperienceContext());
 
-      act(() => {
+      await act(async () => {
         result.current.closeLearningExperience();
       });
 
@@ -57,10 +57,10 @@ describe('useLearningExperienceContext - Actions', () => {
   });
 
   describe('Drawer Width', () => {
-    it('setDrawerWidth updates state and persists value', () => {
+    it('setDrawerWidth updates state and persists value', async () => {
       const { result } = renderHook(() => useLearningExperienceContext());
 
-      act(() => {
+      await act(async () => {
         result.current.setDrawerWidth(testDrawerWidth);
       });
 
@@ -70,10 +70,10 @@ describe('useLearningExperienceContext - Actions', () => {
   });
 
   describe('Scroll Positions', () => {
-    it('setScrollPosition updates state and persists value', () => {
+    it('setScrollPosition updates state and persists value', async () => {
       const { result } = renderHook(() => useLearningExperienceContext());
 
-      act(() => {
+      await act(async () => {
         result.current.setScrollPosition(testScrollPosition);
       });
 
@@ -81,10 +81,10 @@ describe('useLearningExperienceContext - Actions', () => {
       expect(mockPersistValue).toHaveBeenCalledWith('scrollPosition', testScrollPosition);
     });
 
-    it('setReferenceScrollPosition updates state and persists value', () => {
+    it('setReferenceScrollPosition updates state and persists value', async () => {
       const { result } = renderHook(() => useLearningExperienceContext());
 
-      act(() => {
+      await act(async () => {
         result.current.setReferenceScrollPosition(testReferenceId, testReferenceScrollPosition);
       });
 
@@ -98,10 +98,10 @@ describe('useLearningExperienceContext - Actions', () => {
   });
 
   describe('Expansion Items', () => {
-    it('openExpansionItem adds item and persists', () => {
+    it('openExpansionItem adds item and persists', async () => {
       const { result } = renderHook(() => useLearningExperienceContext());
 
-      act(() => {
+      await act(async () => {
         result.current.openExpansionItem(testItemId);
       });
 
@@ -109,24 +109,24 @@ describe('useLearningExperienceContext - Actions', () => {
       expect(mockPersistValue).toHaveBeenCalledWith('openExpansionItems', [testItemId]);
     });
 
-    it('openExpansionItem does not duplicate existing item', () => {
+    it('openExpansionItem does not duplicate existing item', async () => {
       setupMocks(createMockPersistedState({ openExpansionItems: [testItemId] }));
 
       const { result } = renderHook(() => useLearningExperienceContext());
 
-      act(() => {
+      await act(async () => {
         result.current.openExpansionItem(testItemId);
       });
 
       expect(result.current.openExpansionItems.filter((id) => id === testItemId)).toHaveLength(1);
     });
 
-    it('closeExpansionItem removes item and persists', () => {
+    it('closeExpansionItem removes item and persists', async () => {
       setupMocks(createMockPersistedState({ openExpansionItems: [testItemId, testItemId2] }));
 
       const { result } = renderHook(() => useLearningExperienceContext());
 
-      act(() => {
+      await act(async () => {
         result.current.closeExpansionItem(testItemId);
       });
 
@@ -135,12 +135,12 @@ describe('useLearningExperienceContext - Actions', () => {
       expect(mockPersistValue).toHaveBeenCalledWith('openExpansionItems', [testItemId2]);
     });
 
-    it('closeExpansionItem handles non-existent item gracefully', () => {
+    it('closeExpansionItem handles non-existent item gracefully', async () => {
       setupMocks(createMockPersistedState({ openExpansionItems: [testItemId] }));
 
       const { result } = renderHook(() => useLearningExperienceContext());
 
-      act(() => {
+      await act(async () => {
         result.current.closeExpansionItem('non-existent-id');
       });
 
@@ -149,12 +149,12 @@ describe('useLearningExperienceContext - Actions', () => {
   });
 
   describe('Topic Selection', () => {
-    it('setSelectedTopic sets topic and persists id', () => {
+    it('setSelectedTopic sets topic and persists id', async () => {
       const mockTopic = createMockTopic(testTopicId);
 
       const { result } = renderHook(() => useLearningExperienceContext());
 
-      act(() => {
+      await act(async () => {
         result.current.setSelectedTopic(mockTopic);
       });
 
@@ -162,13 +162,13 @@ describe('useLearningExperienceContext - Actions', () => {
       expect(mockPersistValue).toHaveBeenCalledWith('selectedTopicId', testTopicId);
     });
 
-    it('setSelectedTopic with null clears topic and persists null', () => {
+    it('setSelectedTopic with null clears topic and persists null', async () => {
       const mockTopic = createMockTopic(testExistingTopicId);
       setupMocks(createMockPersistedState({ selectedTopicId: testExistingTopicId }), mockTopic);
 
       const { result } = renderHook(() => useLearningExperienceContext());
 
-      act(() => {
+      await act(async () => {
         result.current.setSelectedTopic(null);
       });
 
@@ -176,12 +176,12 @@ describe('useLearningExperienceContext - Actions', () => {
       expect(mockPersistValue).toHaveBeenCalledWith('selectedTopicId', null);
     });
 
-    it('setSelectedTopic persists only topic id', () => {
+    it('setSelectedTopic persists only topic id', async () => {
       const mockTopic = createMockTopic(testTopicToPersistId);
 
       const { result } = renderHook(() => useLearningExperienceContext());
 
-      act(() => {
+      await act(async () => {
         result.current.setSelectedTopic(mockTopic);
       });
 
@@ -190,10 +190,10 @@ describe('useLearningExperienceContext - Actions', () => {
   });
 
   describe('Data Management', () => {
-    it('setData adds new data item and persists', () => {
+    it('setData adds new data item and persists', async () => {
       const { result } = renderHook(() => useLearningExperienceContext());
 
-      act(() => {
+      await act(async () => {
         result.current.setData('newKey', 'newValue');
       });
 
@@ -204,12 +204,12 @@ describe('useLearningExperienceContext - Actions', () => {
       );
     });
 
-    it('setData updates existing data item and persists', () => {
+    it('setData updates existing data item and persists', async () => {
       setupMocks(createMockPersistedState({ data: { existingKey: 'oldValue' } }));
 
       const { result } = renderHook(() => useLearningExperienceContext());
 
-      act(() => {
+      await act(async () => {
         result.current.setData('existingKey', 'updatedValue');
       });
 
@@ -220,12 +220,12 @@ describe('useLearningExperienceContext - Actions', () => {
       );
     });
 
-    it('clearData with key clears specific item', () => {
+    it('clearData with key clears specific item', async () => {
       setupMocks(createMockPersistedState({ data: { key1: 'value1', key2: 'value2' } }));
 
       const { result } = renderHook(() => useLearningExperienceContext());
 
-      act(() => {
+      await act(async () => {
         result.current.clearData('key1');
       });
 
@@ -233,12 +233,12 @@ describe('useLearningExperienceContext - Actions', () => {
       expect(result.current.data.key2).toBe('value2');
     });
 
-    it('clearData without key clears all data and persists', () => {
+    it('clearData without key clears all data and persists', async () => {
       setupMocks(createMockPersistedState({ data: { key1: 'value1', key2: 'value2' } }));
 
       const { result } = renderHook(() => useLearningExperienceContext());
 
-      act(() => {
+      await act(async () => {
         result.current.clearData();
       });
 
@@ -257,12 +257,12 @@ describe('useLearningExperienceContext - Actions', () => {
       expect(result.current).toBe(firstRenderValue);
     });
 
-    it('context value updates when state changes', () => {
+    it('context value updates when state changes', async () => {
       const { result } = renderHook(() => useLearningExperienceContext());
 
       const firstRenderValue = result.current;
 
-      act(() => {
+      await act(async () => {
         result.current.openLearningExperience();
       });
 

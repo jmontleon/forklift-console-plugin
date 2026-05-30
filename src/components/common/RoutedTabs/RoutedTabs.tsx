@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom-v5-compat';
 
-import { Tab, Tabs, TabTitleText } from '@patternfly/react-core';
+import { Tab, type TabProps, Tabs, TabTitleText } from '@patternfly/react-core';
 
 type RoutedTab = {
   name: string;

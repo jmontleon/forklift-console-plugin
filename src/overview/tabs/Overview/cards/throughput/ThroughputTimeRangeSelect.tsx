@@ -1,6 +1,6 @@
 import { type FC, type MouseEvent, type Ref, useState } from 'react';
 
-import { MenuToggle, type MenuToggleElement, Select, SelectOption } from '@patternfly/react-core';
+import { MenuToggle, type MenuToggleElement, Select, SelectList, SelectOption, type SelectOptionProps } from '@patternfly/react-core';
 import { useForkliftTranslation } from '@utils/i18n';
 
 import { ThroughputTimeRange, throughputTimeRangeToLabel } from '../../utils/throughputTimeRanges';
@@ -26,7 +26,7 @@ const ThroughputTimeRangeSelect: FC<ThroughputTimeRangeSelectProps> = ({
   const { t } = useForkliftTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
-  const onSelect = (_event: MouseEvent | undefined, value: string | number | undefined): void => {
+  const onSelect = (_event: MouseEvent | undefined, value: SelectOptionProps['value'] | undefined): void => {
     setSelectedRange(value as ThroughputTimeRange);
     setIsOpen(false);
   };
@@ -56,11 +56,13 @@ const ThroughputTimeRangeSelect: FC<ThroughputTimeRangeSelectProps> = ({
       toggle={toggle}
       onOpenChange={setIsOpen}
     >
-      {ORDERED_RANGES.map((range) => (
-        <SelectOption key={range} value={range}>
-          {throughputTimeRangeToLabel[range]}
-        </SelectOption>
-      ))}
+      <SelectList>
+        {ORDERED_RANGES.map((range) => (
+          <SelectOption key={range} value={range}>
+            {throughputTimeRangeToLabel[range]}
+          </SelectOption>
+        ))}
+      </SelectList>
     </Select>
   );
 };

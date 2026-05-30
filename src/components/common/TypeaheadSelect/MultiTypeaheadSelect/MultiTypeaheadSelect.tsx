@@ -136,6 +136,7 @@ const MultiTypeaheadSelect = (
         />
       )}
       shouldFocusFirstItemOnOpen={false}
+      popperProps={{ appendTo: 'inline' }}
       {...selectProps}
     >
       {isEmpty(options) && emptyState ? (

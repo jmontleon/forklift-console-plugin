@@ -3,6 +3,7 @@ import { useForkliftTranslation } from 'src/utils/i18n';
 
 import {
   Dropdown,
+  type DropdownItemProps,
   DropdownList,
   Flex,
   FlexItem,
@@ -25,7 +26,7 @@ const StorageMapActionsKebabDropdown: FC<StorageMapActionsDropdownProps> = ({ da
     setIsOpen((value) => !value);
   };
 
-  const onSelect = (_event: MouseEvent | undefined, _value: string | number | undefined) => {
+  const onSelect = (_event: MouseEvent | undefined, _value: DropdownItemProps['value']) => {
     setIsOpen(false);
   };
 
@@ -41,8 +42,9 @@ const StorageMapActionsKebabDropdown: FC<StorageMapActionsDropdownProps> = ({ da
           onClick={onToggleClick}
           isExpanded={isOpen}
           variant={isKebab ? 'plain' : 'default'}
+          {...(isKebab && { icon: <EllipsisVIcon /> })}
         >
-          {isKebab ? <EllipsisVIcon /> : t('Actions')}
+          {isKebab ? undefined : t('Actions')}
         </MenuToggle>
       )}
       shouldFocusToggleOnSelect

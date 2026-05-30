@@ -45,12 +45,12 @@ const EditVirtualMachineTargetName: ModalComponent<EditVirtualMachineTargetNameP
       {...rest}
     >
       <Stack hasGutter>
-        <StackItem>
+        <StackItem component={
           <ForkliftTrans>
             Enter the name you would like the <b>{vm.name}</b> VM to have after migration.
           </ForkliftTrans>
-        </StackItem>
-        <StackItem>
+        } />
+        <StackItem component={
           <FormGroupWithHelpText
             validated={validated}
             helperTextInvalid={errorMessage}
@@ -76,7 +76,7 @@ const EditVirtualMachineTargetName: ModalComponent<EditVirtualMachineTargetNameP
               data-testid="vm-target-name-input"
             />
           </FormGroupWithHelpText>
-        </StackItem>
+        } />
       </Stack>
     </ModalForm>
   );

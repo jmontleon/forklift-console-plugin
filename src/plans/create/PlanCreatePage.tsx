@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import LearningExperienceButton from 'src/onlineHelp/learningExperienceDrawer/LearningExperienceButton';
 import LearningExperienceDrawer from 'src/onlineHelp/learningExperienceDrawer/LearningExperienceDrawer';
 
-import { PageSection, PageSectionTypes, Split, SplitItem, Title } from '@patternfly/react-core';
+import { Page, PageSection, PageSectionTypes, Split, SplitItem, Title } from '@patternfly/react-core';
 import { useForkliftTranslation } from '@utils/i18n';
 
 import CreatePlanWizard from './CreatePlanWizard';
@@ -12,7 +12,7 @@ const PlanCreatePage: FC = () => {
 
   return (
     <LearningExperienceDrawer>
-      <div className="plan-create-page">
+      <Page className="plan-create-page">
         <PageSection hasBodyWrapper={false}>
           <Split>
             <SplitItem isFilled>
@@ -27,7 +27,7 @@ const PlanCreatePage: FC = () => {
         <PageSection hasBodyWrapper={false} type={PageSectionTypes.wizard}>
           <CreatePlanWizard />
         </PageSection>
-      </div>
+      </Page>
     </LearningExperienceDrawer>
   );
 };

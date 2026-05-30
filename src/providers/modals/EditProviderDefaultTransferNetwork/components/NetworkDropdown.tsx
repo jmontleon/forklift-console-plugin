@@ -5,6 +5,7 @@ import type { OpenShiftNetworkAttachmentDefinition, V1beta1Provider } from '@for
 import {
   Dropdown,
   DropdownItem,
+  type DropdownItemProps,
   DropdownList,
   MenuToggle,
   type MenuToggleElement,
@@ -27,7 +28,7 @@ const NetworkDropdown: FC<NetworkDropdownProps> = ({ onChange, provider, value }
     setIsOpen((isDropdownOpen) => !isDropdownOpen);
   };
 
-  const onSelect = (_event: MouseEvent | undefined, _value: string | number | undefined): void => {
+  const onSelect = (_event: MouseEvent | undefined, _value: DropdownItemProps['value'] | undefined): void => {
     setIsOpen(false);
   };
 

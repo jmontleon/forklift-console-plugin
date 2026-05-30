@@ -50,10 +50,14 @@ const ConvertorLabelsDetailsItem: FC<EditableDetailsItemProps> = ({
           description: (
             <ForkliftTrans>
               <Stack hasGutter>
-                <StackItem>{description}</StackItem>
-                <StackItem>
-                  Enter <strong>key=value</strong> pair(s). For example: project=myProject
-                </StackItem>
+                <StackItem component={description} />
+                <StackItem
+                  component={
+                    <>
+                      Enter <strong>key=value</strong> pair(s). For example: project=myProject
+                    </>
+                  }
+                />
               </Stack>
             </ForkliftTrans>
           ),

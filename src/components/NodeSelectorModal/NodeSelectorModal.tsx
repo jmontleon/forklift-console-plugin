@@ -66,7 +66,7 @@ const NodeSelectorModal: ModalComponent<NodeSelectorModalProps> = ({
     >
       <Form>
         <Stack hasGutter>
-          <StackItem>{description ?? NODE_SELECTOR_MODAL_DESCRIPTION}</StackItem>
+          <StackItem component={description ?? NODE_SELECTOR_MODAL_DESCRIPTION} />
 
           <LabelsList isEmpty={isEmpty(labels)} onLabelAdd={onSelectorLabelAdd}>
             {!isEmpty(labels) && (

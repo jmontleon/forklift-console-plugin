@@ -25,14 +25,14 @@ describe('useScrollPositionPersistence - Cleanup', () => {
     createMockDebouncedFn(mockCreateCancellableDebounce);
   });
 
-  it('removes scroll listener on unmount', () => {
+  it('removes scroll listener on unmount', async () => {
     const mockElement = createMockScrollableElement();
 
     const { result, unmount } = renderHook(() =>
       useScrollPositionPersistence(createDefaultOptions()),
     );
 
-    act(() => {
+    await act(async () => {
       result.current(mockElement as unknown as HTMLDivElement);
     });
 
@@ -41,35 +41,35 @@ describe('useScrollPositionPersistence - Cleanup', () => {
     expect(mockElement.removeEventListener).toHaveBeenCalledWith('scroll', expect.any(Function));
   });
 
-  it('removes scroll listener when element changes', () => {
+  it('removes scroll listener when element changes', async () => {
     const mockElement1 = createMockScrollableElement();
     const mockElement2 = createMockScrollableElement();
 
     const { result } = renderHook(() => useScrollPositionPersistence(createDefaultOptions()));
 
-    act(() => {
+    await act(async () => {
       result.current(mockElement1 as unknown as HTMLDivElement);
     });
 
-    act(() => {
+    await act(async () => {
       result.current(mockElement2 as unknown as HTMLDivElement);
     });
 
     expect(mockElement1.removeEventListener).toHaveBeenCalledWith('scroll', expect.any(Function));
   });
 
-  it('cancels pending debounced calls on cleanup', () => {
+  it('cancels pending debounced calls on cleanup', async () => {
     const mockElement = createMockScrollableElement();
 
     const { result, unmount } = renderHook(() =>
       useScrollPositionPersistence(createDefaultOptions()),
     );
 
-    act(() => {
+    await act(async () => {
       result.current(mockElement as unknown as HTMLDivElement);
     });
 
-    act(() => {
+    await act(async () => {
       fireScrollEvent(mockElement, testScrollPosition);
     });
 
@@ -87,7 +87,7 @@ describe('useScrollPositionPersistence - Edge Cases', () => {
     createMockDebouncedFn(mockCreateCancellableDebounce);
   });
 
-  it('handles rapid scroll events', () => {
+  it('handles rapid scroll events', async () => {
     const onPositionChange = jest.fn();
     const mockElement = createMockScrollableElement();
 
@@ -95,11 +95,11 @@ describe('useScrollPositionPersistence - Edge Cases', () => {
       useScrollPositionPersistence(createDefaultOptions({ onPositionChange })),
     );
 
-    act(() => {
+    await act(async () => {
       result.current(mockElement as unknown as HTMLDivElement);
     });
 
-    act(() => {
+    await act(async () => {
       fireScrollEvent(mockElement, testUserScrollPosition);
       fireScrollEvent(mockElement, testScrollPosition);
       fireScrollEvent(mockElement, testSavedPosition);
@@ -108,7 +108,7 @@ describe('useScrollPositionPersistence - Edge Cases', () => {
     expect(onPositionChange).toHaveBeenCalled();
   });
 
-  it('handles element reattachment', () => {
+  it('handles element reattachment', async () => {
     const mockElement1 = createMockScrollableElement();
     const mockElement2 = createMockScrollableElement();
 
@@ -116,24 +116,24 @@ describe('useScrollPositionPersistence - Edge Cases', () => {
       useScrollPositionPersistence(createDefaultOptions({ savedPosition: testSavedPosition })),
     );
 
-    act(() => {
+    await act(async () => {
       result.current(mockElement1 as unknown as HTMLDivElement);
     });
 
     expect(mockElement1.scrollTop).toBe(testSavedPosition);
 
-    act(() => {
+    await act(async () => {
       result.current(null);
     });
 
-    act(() => {
+    await act(async () => {
       result.current(mockElement2 as unknown as HTMLDivElement);
     });
 
     expect(mockElement2.addEventListener).toHaveBeenCalledWith('scroll', expect.any(Function));
   });
 
-  it('onPositionChange updates are reflected in scroll handler', () => {
+  it('onPositionChange updates are reflected in scroll handler', async () => {
     const onPositionChange1 = jest.fn();
     const onPositionChange2 = jest.fn();
     const mockElement = createMockScrollableElement();
@@ -144,13 +144,13 @@ describe('useScrollPositionPersistence - Edge Cases', () => {
       { initialProps: { onPositionChange: onPositionChange1 } },
     );
 
-    act(() => {
+    await act(async () => {
       result.current(mockElement as unknown as HTMLDivElement);
     });
 
     rerender({ onPositionChange: onPositionChange2 });
 
-    act(() => {
+    await act(async () => {
       fireScrollEvent(mockElement, testScrollPosition);
     });
 

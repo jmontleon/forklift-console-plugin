@@ -11,6 +11,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  type SelectOptionProps,
 } from '@patternfly/react-core';
 import { isEmpty } from '@utils/helpers';
 import { useForkliftTranslation } from '@utils/i18n';
@@ -48,7 +49,7 @@ const PlanSelectFilter: FC<PlanSelectFilterProps> = ({
     [plans, filterText],
   );
 
-  const onSelect = (_event: MouseEvent | undefined, value: string | number | undefined): void => {
+  const onSelect = (_event: MouseEvent | undefined, value: SelectOptionProps['value']): void => {
     const planId = value as string;
     const isSelected = selectedPlanIds.includes(planId);
 

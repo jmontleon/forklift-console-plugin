@@ -6,7 +6,7 @@ import InventoryNotReachable from 'src/providers/list/components/InventoryNotRea
 
 import LightspeedMcpWarning from '@components/common/LightspeedMcpWarning/LightspeedMcpWarning';
 import RoutedTabs from '@components/common/RoutedTabs/RoutedTabs';
-import { PageSection, Split, SplitItem, Title } from '@patternfly/react-core';
+import { Page, PageSection, Split, SplitItem, Title } from '@patternfly/react-core';
 import { TELEMETRY_EVENTS } from '@utils/analytics/constants';
 import { useForkliftAnalytics } from '@utils/analytics/hooks/useForkliftAnalytics';
 import { getOverviewPath } from '@utils/helpers/getOverviewPath';
@@ -69,7 +69,7 @@ const OverviewPage: FC = () => {
 
   return (
     <LearningExperienceDrawer>
-      <div className="forklift-details-page-layout">
+      <Page className="forklift-details-page-layout">
         <PageSection hasBodyWrapper={false}>
           <Split hasGutter style={{ alignItems: 'baseline' }}>
             <SplitItem isFilled>
@@ -102,7 +102,7 @@ const OverviewPage: FC = () => {
             <Route path={OverviewTabHref.Settings} element={<ForkliftControllerSettingsTab />} />
           </Routes>
         </div>
-      </div>
+      </Page>
     </LearningExperienceDrawer>
   );
 };

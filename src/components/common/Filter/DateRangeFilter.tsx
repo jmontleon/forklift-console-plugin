@@ -4,6 +4,7 @@ import { DateTime } from 'luxon';
 import {
   DatePicker,
   InputGroup,
+  InputGroupItem,
   isValidDate as isValidJSDate,
   ToolbarFilter,
   type ToolbarLabel,
@@ -99,41 +100,45 @@ export const DateRangeFilter = ({
         clearSingleRange(option as ToolbarLabel);
       }}
       deleteLabelGroup={() => onFilterUpdate([])}
-      categoryName={title as unknown as string}
+      categoryName={title ?? ''}
       showToolbarItem={showFilter}
     >
       <InputGroup>
-        <DatePicker
-          value={from ? toISODate(from) : undefined}
-          dateFormat={(date: Date) => DateTime.fromJSDate(date).toISODate() ?? ''}
-          dateParse={(str: string) => DateTime.fromISO(str).toJSDate()}
-          onChange={onFromDateChange}
-          aria-label="Interval start"
-          placeholder={placeholderLabel}
-          // disable error text (no space in toolbar scenario)
-          invalidFormatText={''}
-          // default value ("parent") creates collision with sticky table header
-          appendTo={document.body}
-          popoverProps={{
-            footerContent: helperText,
-          }}
-        />
-        <DatePicker
-          value={to ? toISODate(to) : undefined}
-          dateFormat={(date: Date) => DateTime.fromJSDate(date).toISODate() ?? ''}
-          dateParse={(str: string) => DateTime.fromISO(str).toJSDate()}
-          onChange={onToDateChange}
-          isDisabled={!isValidJSDate(from)}
-          // disable error text (no space in toolbar scenario)
-          invalidFormatText={''}
-          rangeStart={from}
-          aria-label="Interval end"
-          placeholder={placeholderLabel}
-          appendTo={document.body}
-          popoverProps={{
-            footerContent: helperText,
-          }}
-        />
+        <InputGroupItem>
+          <DatePicker
+            value={from ? toISODate(from) : undefined}
+            dateFormat={(date: Date) => DateTime.fromJSDate(date).toISODate() ?? ''}
+            dateParse={(str: string) => DateTime.fromISO(str).toJSDate()}
+            onChange={onFromDateChange}
+            aria-label="Interval start"
+            placeholder={placeholderLabel}
+            // disable error text (no space in toolbar scenario)
+            invalidFormatText={''}
+            // default value ("parent") creates collision with sticky table header
+            appendTo={document.body}
+            popoverProps={{
+              footerContent: helperText,
+            }}
+          />
+        </InputGroupItem>
+        <InputGroupItem>
+          <DatePicker
+            value={to ? toISODate(to) : undefined}
+            dateFormat={(date: Date) => DateTime.fromJSDate(date).toISODate() ?? ''}
+            dateParse={(str: string) => DateTime.fromISO(str).toJSDate()}
+            onChange={onToDateChange}
+            isDisabled={!isValidJSDate(from)}
+            // disable error text (no space in toolbar scenario)
+            invalidFormatText={''}
+            rangeStart={from}
+            aria-label="Interval end"
+            placeholder={placeholderLabel}
+            appendTo={document.body}
+            popoverProps={{
+              footerContent: helperText,
+            }}
+          />
+        </InputGroupItem>
       </InputGroup>
     </ToolbarFilter>
   );

@@ -74,9 +74,13 @@ const DuplicateModal: ModalComponent<PlanModalProps> = ({ plan, ...rest }) => {
     >
       <ForkliftTrans>
         <Stack hasGutter>
-          <StackItem>
-            Duplicate plan <strong className="co-break-word">{name}</strong>?
-          </StackItem>
+          <StackItem
+            component={
+              <>
+                Duplicate plan <strong className="co-break-word">{name}</strong>?
+              </>
+            }
+          />
           <FormGroupWithHelpText
             label={t('New migration plan name')}
             fieldId="name"
@@ -91,15 +95,25 @@ const DuplicateModal: ModalComponent<PlanModalProps> = ({ plan, ...rest }) => {
               }}
             />
           </FormGroupWithHelpText>
-          <StackItem>
-            All needed Mappings and Hooks will be duplicated and attached to the new Plan.
-          </StackItem>
-          <StackItem>
-            Storage map: <strong className="co-break-word">{storageMap?.metadata?.name}</strong>
-          </StackItem>
-          <StackItem>
-            Network map: <strong className="co-break-word">{networkMap?.metadata?.name}</strong>
-          </StackItem>
+          <StackItem
+            component={
+              <>All needed Mappings and Hooks will be duplicated and attached to the new Plan.</>
+            }
+          />
+          <StackItem
+            component={
+              <>
+                Storage map: <strong className="co-break-word">{storageMap?.metadata?.name}</strong>
+              </>
+            }
+          />
+          <StackItem
+            component={
+              <>
+                Network map: <strong className="co-break-word">{networkMap?.metadata?.name}</strong>
+              </>
+            }
+          />
         </Stack>
       </ForkliftTrans>
     </ModalForm>

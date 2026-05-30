@@ -6,7 +6,6 @@ import { DefaultHeader } from '@components/common/TableView/DefaultHeader';
 import { DefaultRow } from '@components/common/TableView/DefaultRow';
 import { withTr } from '@components/common/TableView/withTr';
 import type { TableSortContextProps } from '@components/TableSortContext';
-import { PageSection } from '@patternfly/react-core';
 
 import { PageContent } from './components/PageContent';
 import { PageHeader } from './components/PageHeader';
@@ -133,7 +132,7 @@ const StandardPageInner = <T,>({
         shouldShowLearningExperienceButton={shouldShowLearningExperienceButton}
       />
 
-      {alerts && <PageSection hasBodyWrapper={false}>{alerts}</PageSection>}
+      {alerts && alerts}
 
       <PageContent
         toolbar={

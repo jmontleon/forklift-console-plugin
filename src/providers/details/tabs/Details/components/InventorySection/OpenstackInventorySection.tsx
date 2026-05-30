@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 
 import type { InventorySectionProps } from './utils/types';
 import NetworkCountDetailsItem from './NetworkCountDetailsItem';
@@ -23,12 +23,14 @@ const OpenstackInventorySection: FC<InventorySectionProps> = ({ data }) => {
       horizontalTermWidthModifier={{ default: '15ch' }}
       columnModifier={{ default: '2Col' }}
     >
-      <NetworkCountDetailsItem resource={provider} inventory={inventory} />
-      <VolumeCountDetailsItem resource={provider} inventory={inventory} />
-      <VolumeTypeCountDetailsItem resource={provider} inventory={inventory} />
-      <VmCountDetailsItem resource={provider} inventory={inventory} />
-      <ProjectCountDetailsItem resource={provider} inventory={inventory} />
-      <RegionCountDetailsItem resource={provider} inventory={inventory} />
+      <DescriptionListGroup>
+        <NetworkCountDetailsItem resource={provider} inventory={inventory} />
+        <VolumeCountDetailsItem resource={provider} inventory={inventory} />
+        <VolumeTypeCountDetailsItem resource={provider} inventory={inventory} />
+        <VmCountDetailsItem resource={provider} inventory={inventory} />
+        <ProjectCountDetailsItem resource={provider} inventory={inventory} />
+        <RegionCountDetailsItem resource={provider} inventory={inventory} />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

@@ -25,7 +25,7 @@ const ReviewStepErrorState: FC<ReviewStepErrorStateProps> = ({ error, onBackToRe
       titleText={t('Failed to create plan')}
       headingLevel="h4"
       icon={ExclamationCircleIcon}
-      className="pf-v6-u-h-100"
+      headerClassName="pf-v6-u-h-100"
     >
       <EmptyStateBody>
         <Flex direction={{ default: 'column' }} spaceItems={{ default: 'spaceItemsLg' }}>

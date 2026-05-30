@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 import { useForkliftTranslation } from '@utils/i18n';
 
 import type { InventorySectionProps } from './utils/types';

@@ -29,7 +29,7 @@ const ProjectSelectEmptyState: FC<ProjectSelectEmptyStateProps> = ({
   }
 
   return (
-    <EmptyState headingLevel="h6" icon={errorLoading ? ExclamationTriangleIcon : PlusCircleIcon}>
+    <EmptyState headingLevel="h6" titleText="" icon={errorLoading ? ExclamationTriangleIcon : PlusCircleIcon}>
       <EmptyStateBody>{emptyStateMessage}</EmptyStateBody>
       {onCreate && !errorLoading ? (
         <EmptyStateFooter>

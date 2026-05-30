@@ -19,15 +19,13 @@ const PlanVirtualMachines: FC<PlanFieldProps> = ({ plan }) => {
     <Flex alignItems={{ default: 'alignItemsCenter' }}>
       <Link to={`${planURL}/vms`}>
         <Split>
-          <SplitItem className="pf-v6-u-pr-sm">
-            <VirtualMachineIcon />
-          </SplitItem>
-          <SplitItem>
-            {t('{{total}} VM', {
+          <SplitItem className="pf-v6-u-pr-sm" component={<VirtualMachineIcon />} />
+          <SplitItem
+            component={t('{{total}} VM', {
               count: planVMs?.length,
               total: planVMs?.length,
             })}
-          </SplitItem>
+          />
         </Split>
       </Link>
     </Flex>

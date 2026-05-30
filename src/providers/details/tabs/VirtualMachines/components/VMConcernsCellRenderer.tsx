@@ -36,13 +36,13 @@ export const VMConcernsCellRenderer: FC<VMCellProps> = ({ data }) => {
 
           if (hasConcernCategory) {
             return (
-              <SplitItem key={category}>
+              <SplitItem key={category} component={
                 <ConcernPopover
                   category={category}
                   concerns={groupedConcerns[category as ConcernCategory] || []}
                   conditions={[]}
                 />
-              </SplitItem>
+              } />
             );
           }
 

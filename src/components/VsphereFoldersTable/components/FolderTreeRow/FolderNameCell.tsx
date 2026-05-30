@@ -8,12 +8,14 @@ type FolderNameCellProps = { row: FolderRow; vmCount: number };
 const FolderNameCell: FC<FolderNameCellProps> = ({ row, vmCount }) => {
   return (
     <Split hasGutter>
-      <SplitItem>{row.folderName}</SplitItem>
-      <SplitItem>
-        <Label isCompact data-testid={`folder-${row.folderName}-vm-count`}>
-          {vmCount} VMs
-        </Label>
-      </SplitItem>
+      <SplitItem component={row.folderName} />
+      <SplitItem
+        component={
+          <Label isCompact data-testid={`folder-${row.folderName}-vm-count`}>
+            {vmCount} VMs
+          </Label>
+        }
+      />
     </Split>
   );
 };

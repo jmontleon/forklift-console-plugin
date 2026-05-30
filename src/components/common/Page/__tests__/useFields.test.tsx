@@ -136,7 +136,7 @@ describe('initialize fields from user settings', () => {
 });
 
 describe('saves fields to user settings', () => {
-  it('saves re-order and hidden NAME field)', () => {
+  it('saves re-order and hidden NAME field)', async () => {
     const saveSettings = jest.fn();
     const {
       result: {
@@ -152,7 +152,7 @@ describe('saves fields to user settings', () => {
         { clear: () => undefined, data: [], save: saveSettings },
       ),
     );
-    act(() => {
+    await act(async () => {
       setFields([
         { isVisible: true, label: '', resourceFieldId: NAMESPACE },
         { isVisible: false, label: '', resourceFieldId: NAME },
@@ -163,7 +163,7 @@ describe('saves fields to user settings', () => {
       { isVisible: false, resourceFieldId: NAME },
     ]);
   });
-  it('clears settings if equal to defaults)', () => {
+  it('clears settings if equal to defaults)', async () => {
     const clearSettings = jest.fn();
     const {
       result: {
@@ -179,7 +179,7 @@ describe('saves fields to user settings', () => {
         { clear: clearSettings, data: [], save: () => undefined },
       ),
     );
-    act(() => {
+    await act(async () => {
       setFields([
         { isVisible: true, label: '', resourceFieldId: NAME },
         { isVisible: true, label: '', resourceFieldId: NAMESPACE },

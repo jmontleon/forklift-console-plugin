@@ -3,8 +3,6 @@ import { learningExperienceTopics } from 'src/onlineHelp/learningExperienceConte
 import { LearningExperienceContext } from 'src/onlineHelp/learningExperienceDrawer/context/LearningExperienceContext';
 
 import {
-  Flex,
-  FlexItem,
   MenuToggle,
   type MenuToggleElement,
   Select as PfSelect,
@@ -34,13 +32,9 @@ const LearningExperienceSelect: FC = () => {
         }}
         isExpanded={isSelectOpen}
         style={{ width: '100%' }}
+        icon={<BarsIcon />}
       >
-        <Flex flexWrap={{ default: 'nowrap' }} spacer={{ default: 'spacerSm' }}>
-          <FlexItem>
-            <BarsIcon />
-          </FlexItem>
-          <FlexItem>{t('Select a topic')}</FlexItem>
-        </Flex>
+        {t('Select a topic')}
       </MenuToggle>
     );
   };
@@ -50,6 +44,7 @@ const LearningExperienceSelect: FC = () => {
       selected={selectedTopic?.id}
       toggle={toggle}
       isOpen={isSelectOpen}
+      popperProps={{ appendTo: 'inline' }}
       onOpenChange={(isOpen) => {
         setIsSelectOpen(isOpen);
       }}

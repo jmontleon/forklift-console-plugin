@@ -34,7 +34,7 @@ const SelectedToggle: FC<SelectedToggleProps> = ({ selectedVmKeys, setShowAll, s
   );
 
   return isEmpty(selectedVmKeys) ? (
-    <Popover triggerAction="hover" bodyContent={t('No VMs have been selected')}>
+    <Popover triggerAction="hover" appendTo="inline" bodyContent={t('No VMs have been selected')}>
       <div>{toggleGroup}</div>
     </Popover>
   ) : (

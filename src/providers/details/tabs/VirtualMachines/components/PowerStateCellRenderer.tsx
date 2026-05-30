@@ -20,7 +20,7 @@ export const PowerStateCellRenderer: FC<VMCellProps> = ({ data }) => {
   const [icon, tooltipText, shortText] = states[powerState] || states.unknown;
 
   return (
-    <TableIconCell icon={<Tooltip content={tooltipText}>{icon}</Tooltip>}>
+    <TableIconCell icon={<Tooltip content={tooltipText} appendTo="inline">{icon}</Tooltip>}>
       {shortText}
     </TableIconCell>
   );

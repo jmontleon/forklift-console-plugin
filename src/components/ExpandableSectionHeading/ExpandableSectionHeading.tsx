@@ -2,7 +2,7 @@ import type { FC, ReactNode } from 'react';
 import useToggle from 'src/utils/hooks/useToggle';
 
 import SectionHeading from '@components/headers/SectionHeading';
-import { Button, ButtonVariant, Flex, FlexItem, Icon, Tooltip } from '@patternfly/react-core';
+import { Button, ButtonVariant, Flex, FlexItem, Tooltip } from '@patternfly/react-core';
 import { AngleDownIcon, AngleRightIcon, HelpIcon } from '@patternfly/react-icons';
 
 import './ExpandableSectionHeading.scss';
@@ -49,9 +49,7 @@ const ExpandableSectionHeading: FC<ExpandableSectionHeadingProps> = ({
         {sectionHelpTip ? (
           <FlexItem>
             <Tooltip content={sectionHelpTip}>
-              <Icon size="md">
-                <HelpIcon />
-              </Icon>
+              <HelpIcon />
             </Tooltip>
           </FlexItem>
         ) : null}

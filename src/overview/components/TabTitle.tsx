@@ -1,4 +1,4 @@
-import { Button, ButtonVariant, Icon, Tooltip } from '@patternfly/react-core';
+import { Button, ButtonVariant, Tooltip } from '@patternfly/react-core';
 import { HelpIcon } from '@patternfly/react-icons';
 
 const TabTitle = ({ helpContent, title }: { helpContent: string; title: string }) => (
@@ -6,11 +6,7 @@ const TabTitle = ({ helpContent, title }: { helpContent: string; title: string }
     {title}{' '}
     <Tooltip content={helpContent}>
       <Button
-        icon={
-          <Icon size="md">
-            <HelpIcon />
-          </Icon>
-        }
+        icon={<HelpIcon />}
         variant={ButtonVariant.plain}
         className="pf-v6-u-px-xs"
       />

@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 
 import type { InventorySectionProps } from './utils/types';
 import ClusterCountDetailsItem from './ClusterCountDetailsItem';

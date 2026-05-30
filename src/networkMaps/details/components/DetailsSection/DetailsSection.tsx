@@ -5,7 +5,7 @@ import NameDetailsItem from '@components/DetailItems/NameDetailItem';
 import NamespaceDetailsItem from '@components/DetailItems/NamespaceDetailItem';
 import OwnerDetailsItem from '@components/DetailItems/OwnerDetailItem';
 import type { V1beta1NetworkMap } from '@forklift-ui/types';
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 
 type DetailsSectionProps = {
   obj: V1beta1NetworkMap;
@@ -18,13 +18,21 @@ const DetailsSection: FC<DetailsSectionProps> = ({ obj }) => {
         default: '1Col',
       }}
     >
-      <NameDetailsItem resource={obj} />
+      <DescriptionListGroup>
+        <NameDetailsItem resource={obj} />
+      </DescriptionListGroup>
 
-      <NamespaceDetailsItem resource={obj} />
+      <DescriptionListGroup>
+        <NamespaceDetailsItem resource={obj} />
+      </DescriptionListGroup>
 
-      <CreatedAtDetailsItem resource={obj} />
+      <DescriptionListGroup>
+        <CreatedAtDetailsItem resource={obj} />
+      </DescriptionListGroup>
 
-      <OwnerDetailsItem resource={obj} />
+      <DescriptionListGroup>
+        <OwnerDetailsItem resource={obj} />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

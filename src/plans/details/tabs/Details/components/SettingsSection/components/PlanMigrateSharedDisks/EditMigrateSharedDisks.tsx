@@ -29,26 +29,31 @@ const EditMigrateSharedDisks: ModalComponent<EditPlanProps> = ({ resource, ...re
       {...rest}
     >
       <Stack hasGutter>
-        <StackItem>
-          <Checkbox
-            id="migrate-shared-disks-checkbox"
-            data-testid="migrate-shared-disks-checkbox"
-            label={t('Migrate shared disks')}
-            isChecked={value}
-            onChange={(_, checked) => {
-              setValue(checked);
-            }}
-          />
-        </StackItem>
-        {value && (
-          <StackItem className="pf-v6-u-ml-lg">
-            <Alert
-              isPlain
-              isInline
-              variant={AlertVariant.info}
-              title={t('This may slow down the migration process')}
+        <StackItem
+          component={
+            <Checkbox
+              id="migrate-shared-disks-checkbox"
+              data-testid="migrate-shared-disks-checkbox"
+              label={t('Migrate shared disks')}
+              isChecked={value}
+              onChange={(_, checked) => {
+                setValue(checked);
+              }}
             />
-          </StackItem>
+          }
+        />
+        {value && (
+          <StackItem
+            className="pf-v6-u-ml-lg"
+            component={
+              <Alert
+                isPlain
+                isInline
+                variant={AlertVariant.info}
+                title={t('This may slow down the migration process')}
+              />
+            }
+          />
         )}
       </Stack>
     </ModalForm>

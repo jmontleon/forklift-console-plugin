@@ -35,8 +35,8 @@
   height: 270px;
   width: 270px;
 
-  --pf-v5-chart-donut--label--title--Fill: var(--pf-t--global--text--color--regular);
-  --pf-v5-chart-donut--label--subtitle--Fill: var(--pf-t--global--text--color--regular);
+  --pf-v6-chart-donut--label--title--Fill: var(--pf-t--global--text--color--regular);
+  --pf-v6-chart-donut--label--subtitle--Fill: var(--pf-t--global--text--color--regular);
 }
 
 .forklift-overview__status-migration-chart {
@@ -44,7 +44,7 @@
   padding-bottom: 16px;
   height: 100%;
 
-  --pf-v5-chart-global--label--Fill: var(--pf-t--global--text--color--regular);
+  --pf-v6-chart-global--label--Fill: var(--pf-t--global--text--color--regular);
 }
 
 .forklift-overview__vms {
@@ -106,7 +106,7 @@
   overflow: hidden;
   height: 100%;
 
-  --pf-v5-chart-global--label--Fill: var(--pf-t--global--text--color--regular);
+  --pf-v6-chart-global--label--Fill: var(--pf-t--global--text--color--regular);
 }
 
 .forklift-overview__throughput-plan-select {

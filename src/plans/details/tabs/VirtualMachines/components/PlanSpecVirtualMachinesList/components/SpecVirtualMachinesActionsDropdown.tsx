@@ -40,13 +40,12 @@ const SpecVirtualMachinesActionsDropdown: FC<SpecVirtualMachinesActionsDropdownP
           isExpanded={isOpen}
           variant="plain"
           data-testid="vm-actions-menu-toggle"
-        >
-          <EllipsisVIcon />
-        </MenuToggle>
+          icon={<EllipsisVIcon />}
+        />
       )}
       shouldFocusToggleOnSelect
       popperProps={{
-        position: 'right',
+        placement: 'right',
       }}
     >
       <SpecVirtualMachinesActionsDropdownItems

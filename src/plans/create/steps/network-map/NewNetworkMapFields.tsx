@@ -90,16 +90,16 @@ const NewNetworkMapFields: FC = () => {
         labelHelp={
           <HelpIconPopover>
             <Stack hasGutter>
-              <StackItem>
-                {t(
+              <StackItem
+                component={t(
                   'Your selected network mappings will automatically save as a network map when your plan is created.',
                 )}
-              </StackItem>
-              <StackItem>
-                {t(
+              />
+              <StackItem
+                component={t(
                   "Provide a name now, or we'll generate one when the map is created. You can find your network maps under the Network maps page.",
                 )}
-              </StackItem>
+              />
             </Stack>
           </HelpIconPopover>
         }

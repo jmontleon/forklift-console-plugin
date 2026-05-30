@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-import { ExpandableRowContent, Td, Tr } from '@patternfly/react-table';
+import { ExpandableRowContent, Tbody, Td, Tr } from '@patternfly/react-table';
 
 import type { RowProps } from './types';
 
@@ -13,7 +13,7 @@ export const withTr = <T,>(
 
     if (ExpandedComponent) {
       return (
-        <>
+        <Tbody isExpanded={isExpanded}>
           <Tr>
             <Component {...props} />
           </Tr>
@@ -27,7 +27,7 @@ export const withTr = <T,>(
               )}
             </Td>
           </Tr>
-        </>
+        </Tbody>
       );
     }
 

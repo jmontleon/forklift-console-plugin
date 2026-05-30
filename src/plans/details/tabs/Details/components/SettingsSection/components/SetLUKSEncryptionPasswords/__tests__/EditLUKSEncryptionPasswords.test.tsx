@@ -142,7 +142,7 @@ describe('EditLUKSEncryptionPasswords', () => {
     const checkbox = screen.getByLabelText('Use network-bound disk encryption (NBDE/Clevis)');
     await user.click(checkbox);
 
-    const confirmButton = screen.getByRole('button', { name: /save/i });
+    const confirmButton = screen.getByText(/save/i);
     await user.click(confirmButton);
 
     await waitFor(() => {

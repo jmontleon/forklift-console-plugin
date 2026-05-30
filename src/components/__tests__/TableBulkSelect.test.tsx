@@ -16,7 +16,7 @@ describe('TableBulkSelect', () => {
     const user = userEvent.setup();
     render(<TableBulkSelect {...defaultProps} />);
 
-    const mainCheckbox = screen.getByRole('checkbox', { name: 'Select page' });
+    const mainCheckbox = screen.getByRole('switch', { name: 'Select page' });
 
     await waitFor(async () => {
       await user.click(mainCheckbox);
@@ -27,7 +27,7 @@ describe('TableBulkSelect', () => {
   test('de-select all IDs on the current page with main checkbox', async () => {
     const user = userEvent.setup();
     const { rerender } = render(<TableBulkSelect {...defaultProps} selectedIds={[]} />);
-    const mainCheckbox = screen.getByRole('checkbox', { name: 'Select page' });
+    const mainCheckbox = screen.getByRole('switch', { name: 'Select page' });
 
     await waitFor(async () => {
       await user.click(mainCheckbox);
@@ -45,8 +45,8 @@ describe('TableBulkSelect', () => {
   test('de-select IDs across all pages with main checkbox', async () => {
     const user = userEvent.setup();
     const { rerender } = render(<TableBulkSelect {...defaultProps} selectedIds={[]} />);
-    const mainCheckbox = screen.getByRole('checkbox', { name: 'Select page' });
-    const dropdown = screen.getByRole('button', { name: 'Bulk select toggle' });
+    const mainCheckbox = screen.getByRole('switch', { name: 'Select page' });
+    const dropdown = screen.getByLabelText('Bulk select toggle');
 
     await waitFor(async () => {
       await user.click(dropdown);
@@ -67,7 +67,7 @@ describe('TableBulkSelect', () => {
     const user = userEvent.setup();
     render(<TableBulkSelect {...defaultProps} selectedIds={[]} />);
 
-    const dropdown = screen.getByRole('button', { name: 'Bulk select toggle' });
+    const dropdown = screen.getByLabelText('Bulk select toggle');
 
     await waitFor(async () => {
       await user.click(dropdown);
@@ -81,7 +81,7 @@ describe('TableBulkSelect', () => {
     const user = userEvent.setup();
     render(<TableBulkSelect {...defaultProps} selectedIds={[]} />);
 
-    const dropdown = screen.getByRole('button', { name: 'Bulk select toggle' });
+    const dropdown = screen.getByLabelText('Bulk select toggle');
 
     await waitFor(async () => {
       await user.click(dropdown);
@@ -95,7 +95,7 @@ describe('TableBulkSelect', () => {
     const user = userEvent.setup();
     render(<TableBulkSelect {...defaultProps} selectedIds={[]} />);
 
-    const dropdown = screen.getByRole('button', { name: 'Bulk select toggle' });
+    const dropdown = screen.getByLabelText('Bulk select toggle');
 
     await waitFor(async () => {
       await user.click(dropdown);

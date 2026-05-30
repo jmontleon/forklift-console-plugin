@@ -18,6 +18,7 @@ describe('TypeaheadSelect', () => {
   const defaultProps = {
     onChange: mockOnChange,
     options: mockOptions,
+    popperProps: { appendTo: 'inline' as const },
   };
 
   beforeEach(() => {
@@ -53,7 +54,7 @@ describe('TypeaheadSelect', () => {
       render(<TypeaheadSelect {...defaultProps} isDisabled />);
 
       const input = screen.getByRole('combobox');
-      const toggleButton = screen.getByRole('button', { name: /menu toggle/i });
+      const toggleButton = screen.getByLabelText(/menu toggle/i);
 
       // Verify that clicking doesn't open the dropdown (functional disabled behavior)
       await user.click(input);
@@ -123,7 +124,7 @@ describe('TypeaheadSelect', () => {
       // Focus input to make clear button appear
       await user.click(input);
 
-      const clearButton = screen.getByRole('button', { name: /clear/i });
+      const clearButton = screen.getByLabelText(/clear/i);
       expect(clearButton).toBeInTheDocument();
     });
 
@@ -134,7 +135,7 @@ describe('TypeaheadSelect', () => {
       const input = screen.getByRole('combobox');
       await user.click(input);
 
-      const clearButton = screen.getByRole('button', { name: /clear/i });
+      const clearButton = screen.getByLabelText(/clear/i);
       await user.click(clearButton);
 
       expect(mockOnChange).toHaveBeenCalledWith('');
@@ -156,7 +157,7 @@ describe('TypeaheadSelect', () => {
 
       // Clear the selection
       await user.click(input);
-      const clearButton = screen.getByRole('button', { name: /clear/i });
+      const clearButton = screen.getByLabelText(/clear/i);
       await user.click(clearButton);
       expect(mockOnChange).toHaveBeenCalledWith('');
 
@@ -297,7 +298,7 @@ describe('TypeaheadSelect', () => {
       const user = userEvent.setup();
       const customMessage = 'Custom no options message';
       render(
-        <TypeaheadSelect options={[]} onChange={mockOnChange} noOptionsMessage={customMessage} />,
+        <TypeaheadSelect options={[]} onChange={mockOnChange} noOptionsMessage={customMessage} popperProps={{ appendTo: 'inline' }} />,
       );
 
       const input = screen.getByRole('combobox');
@@ -362,7 +363,7 @@ describe('TypeaheadSelect', () => {
       render(<TypeaheadSelect {...defaultProps} />);
 
       const input = screen.getByRole('combobox');
-      const toggleButton = screen.getByRole('button', { name: /menu toggle/i });
+      const toggleButton = screen.getByLabelText(/menu toggle/i);
 
       // Initially closed
       expect(input).toHaveAttribute('aria-expanded', 'false');

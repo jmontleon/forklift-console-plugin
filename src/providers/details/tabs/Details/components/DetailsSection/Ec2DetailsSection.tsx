@@ -7,7 +7,7 @@ import CreatedAtDetailsItem from '@components/DetailItems/CreatedAtDetailItem';
 import NameDetailsItem from '@components/DetailItems/NameDetailItem';
 import NamespaceDetailsItem from '@components/DetailItems/NamespaceDetailItem';
 import OwnerDetailsItem from '@components/DetailItems/OwnerDetailItem';
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 
 import type { DetailsSectionProps } from './utils/types';
 
@@ -25,16 +25,28 @@ const Ec2DetailsSection: FC<DetailsSectionProps> = ({ data }) => {
         default: '2Col',
       }}
     >
-      <TypeDetailsItem resource={provider} />
-      <NameDetailsItem resource={provider} />
-      <NamespaceDetailsItem resource={provider} />
-      <URLDetailsItem
-        resource={provider}
-        canPatch={permissions.canPatch}
-        helpContent={t('EC2 API endpoint URL derived from the selected AWS region')}
-      />
-      <CreatedAtDetailsItem resource={provider} />
-      <OwnerDetailsItem resource={provider} />
+      <DescriptionListGroup>
+        <TypeDetailsItem resource={provider} />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <NameDetailsItem resource={provider} />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <NamespaceDetailsItem resource={provider} />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <URLDetailsItem
+          resource={provider}
+          canPatch={permissions.canPatch}
+          helpContent={t('EC2 API endpoint URL derived from the selected AWS region')}
+        />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <CreatedAtDetailsItem resource={provider} />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <OwnerDetailsItem resource={provider} />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

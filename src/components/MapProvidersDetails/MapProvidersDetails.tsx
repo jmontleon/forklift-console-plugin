@@ -8,7 +8,7 @@ import {
   type V1beta1StorageMap,
 } from '@forklift-ui/types';
 import { ResourceLink } from '@openshift-console/dynamic-plugin-sdk';
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 import {
   getMapDestinationProviderName,
   getMapDestinationProviderNamespace,
@@ -27,34 +27,38 @@ const MapProvidersDetails: FC<MapProvidersDetailsProps> = ({ obj }) => {
   const destinationProviderName = getMapDestinationProviderName(obj);
   return (
     <DescriptionList>
-      <DetailsItem
-        content={
-          sourceProviderName ? (
-            <ResourceLink
-              groupVersionKind={ProviderModelGroupVersionKind}
-              name={sourceProviderName}
-              namespace={getMapSourceProviderNamespace(obj)}
-            />
-          ) : (
-            t('None')
-          )
-        }
-        title={t('Source provider')}
-      />
-      <DetailsItem
-        content={
-          destinationProviderName ? (
-            <ResourceLink
-              groupVersionKind={ProviderModelGroupVersionKind}
-              name={destinationProviderName}
-              namespace={getMapDestinationProviderNamespace(obj)}
-            />
-          ) : (
-            t('None')
-          )
-        }
-        title={t('Target provider')}
-      />
+      <DescriptionListGroup>
+        <DetailsItem
+          content={
+            sourceProviderName ? (
+              <ResourceLink
+                groupVersionKind={ProviderModelGroupVersionKind}
+                name={sourceProviderName}
+                namespace={getMapSourceProviderNamespace(obj)}
+              />
+            ) : (
+              t('None')
+            )
+          }
+          title={t('Source provider')}
+        />
+      </DescriptionListGroup>
+      <DescriptionListGroup>
+        <DetailsItem
+          content={
+            destinationProviderName ? (
+              <ResourceLink
+                groupVersionKind={ProviderModelGroupVersionKind}
+                name={destinationProviderName}
+                namespace={getMapDestinationProviderNamespace(obj)}
+              />
+            ) : (
+              t('None')
+            )
+          }
+          title={t('Target provider')}
+        />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

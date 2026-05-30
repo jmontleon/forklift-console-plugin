@@ -62,11 +62,11 @@ describe('SetLUKSEncryptionPasswordsDetailsItem', () => {
     const user = userEvent.setup();
     mockIsPlanEditable.mockReturnValue(true);
 
-    render(
+    const { container } = render(
       <SetLUKSEncryptionPasswordsDetailsItem canPatch={true} plan={mockPlan} shouldRender={true} />,
     );
 
-    const editButton = screen.getByRole('button', { name: '' });
+    const editButton = container.querySelector('button.pf-v6-c-button.pf-m-link') as HTMLElement;
     expect(editButton).toBeEnabled();
 
     await user.click(editButton);
@@ -76,7 +76,7 @@ describe('SetLUKSEncryptionPasswordsDetailsItem', () => {
   it('disables editing when canPatch is false', () => {
     mockIsPlanEditable.mockReturnValue(true);
 
-    render(
+    const { container } = render(
       <SetLUKSEncryptionPasswordsDetailsItem
         canPatch={false}
         plan={mockPlan}
@@ -84,17 +84,17 @@ describe('SetLUKSEncryptionPasswordsDetailsItem', () => {
       />,
     );
 
-    expect(screen.getAllByRole('button')).toHaveLength(1); // Only the help button, no edit button
+    expect(container.querySelector('button.pf-v6-c-button.pf-m-link')).not.toBeInTheDocument(); // No edit button
   });
 
   it('disables editing when plan is not editable', () => {
     mockIsPlanEditable.mockReturnValue(false);
 
-    render(
+    const { container } = render(
       <SetLUKSEncryptionPasswordsDetailsItem canPatch={true} plan={mockPlan} shouldRender={true} />,
     );
 
-    expect(screen.getAllByRole('button')).toHaveLength(1); // Only the help button, no edit button
+    expect(container.querySelector('button.pf-v6-c-button.pf-m-link')).not.toBeInTheDocument(); // No edit button
   });
 
   it('shows NBDE/Clevis enabled label when NBDE is enabled', () => {

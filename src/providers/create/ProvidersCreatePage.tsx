@@ -3,6 +3,7 @@ import LearningExperienceButton from 'src/onlineHelp/learningExperienceDrawer/Le
 import LearningExperienceDrawer from 'src/onlineHelp/learningExperienceDrawer/LearningExperienceDrawer';
 
 import {
+  Page,
   PageSection,
   PageSectionTypes,
   Split,
@@ -19,35 +20,37 @@ const ProvidersCreateFormPage: FC = () => {
 
   return (
     <LearningExperienceDrawer>
-      <PageSection hasBodyWrapper={false}>
-        <Stack hasGutter>
-          <Split>
-            <SplitItem isFilled>
-              <Title headingLevel="h1" size="2xl">
-                {t('Create provider')}
-              </Title>
-            </SplitItem>
-            <SplitItem>
-              <LearningExperienceButton />
-            </SplitItem>
-          </Split>
+      <Page>
+        <PageSection hasBodyWrapper={false}>
+          <Stack hasGutter>
+            <Split>
+              <SplitItem isFilled>
+                <Title headingLevel="h1" size="2xl">
+                  {t('Create provider')}
+                </Title>
+              </SplitItem>
+              <SplitItem>
+                <LearningExperienceButton />
+              </SplitItem>
+            </Split>
 
-          <p className="pf-v6-u-text-color-subtle">
-            {t(
-              'Define the connection attributes the migration toolkit for virtualization needs to interact with your source and target providers.',
-            )}
-          </p>
-        </Stack>
-      </PageSection>
+            <p className="pf-v6-u-text-color-subtle">
+              {t(
+                'Define the connection attributes the migration toolkit for virtualization needs to interact with your source and target providers.',
+              )}
+            </p>
+          </Stack>
+        </PageSection>
 
-      <PageSection
-        hasBodyWrapper={false}
-        hasOverflowScroll
-        type={PageSectionTypes.default}
-        className="pf-v6-u-flex-grow-1"
-      >
-        <CreateProviderForm />
-      </PageSection>
+        <PageSection
+          hasBodyWrapper={false}
+          hasOverflowScroll
+          type={PageSectionTypes.default}
+          className="pf-v6-u-flex-grow-1"
+        >
+          <CreateProviderForm />
+        </PageSection>
+      </Page>
     </LearningExperienceDrawer>
   );
 };

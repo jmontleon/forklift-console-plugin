@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from 'react';
 
-import { DatePicker, InputGroup, ToolbarFilter } from '@patternfly/react-core';
+import { DatePicker, InputGroup, InputGroupItem, ToolbarFilter } from '@patternfly/react-core';
 
 import { changeFormatToISODate, isValidDate, parseISOtoJSDate, toISODate } from '../utils/dates';
 
@@ -62,17 +62,19 @@ export const DateFilter = ({
       showToolbarItem={showFilter}
     >
       <InputGroup>
-        <DatePicker
-          value={date}
-          dateFormat={(newDate: Date) => toISODate(newDate) ?? ''}
-          dateParse={(value: string) => parseISOtoJSDate(value) ?? new Date()}
-          onChange={onDateChange}
-          aria-label={title}
-          placeholder={placeholderLabel}
-          invalidFormatText={placeholderLabel}
-          // default value ("parent") creates collision with sticky table header
-          appendTo={document.body}
-        />
+        <InputGroupItem>
+          <DatePicker
+            value={date}
+            dateFormat={(newDate: Date) => toISODate(newDate) ?? ''}
+            dateParse={(value: string) => parseISOtoJSDate(value) ?? new Date()}
+            onChange={onDateChange}
+            aria-label={title}
+            placeholder={placeholderLabel}
+            invalidFormatText={placeholderLabel}
+            // default value ("parent") creates collision with sticky table header
+            appendTo={document.body}
+          />
+        </InputGroupItem>
       </InputGroup>
     </ToolbarFilter>
   );

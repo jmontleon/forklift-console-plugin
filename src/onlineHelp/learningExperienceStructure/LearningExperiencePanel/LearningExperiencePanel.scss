@@ -40,35 +40,8 @@
   }
 
   &__help-section {
-    .pf-v6-c-expandable-section__toggle-text {
-      --pf-v6-c-expandable-section__toggle-text--MarginLeft: var(--pf-t--global--spacer--xs);
-      text-align: left;
-    }
-
     .pf-v6-c-expandable-section__content {
       --pf-v6-c-expandable-section__content--MarginTop: 0;
-    }
-
-    .pf-v6-c-expandable-section__toggle {
-      align-items: baseline;
-    }
-
-    .pf-v6-c-content {
-      color: inherit;
-    }
-
-    &.m-non-expandable {
-      .pf-v6-c-expandable-section__toggle-text {
-        color: var(--pf-t--global--text--color--regular);
-      }
-
-      .pf-v6-c-expandable-section__toggle-icon {
-        color: transparent;
-      }
-
-      .pf-v6-c-expandable-section__toggle {
-        cursor: default;
-      }
     }
 
     li,
@@ -77,15 +50,6 @@
         &:not(:last-child) {
           margin-bottom: var(--pf-t--global--spacer--sm);
         }
-      }
-    }
-    .pf-v6-c-expandable-section__toggle-icon {
-      margin-left: calc(-1 * var(--pf-v6-global--spacer--md));
-    }
-
-    &.m-is-li {
-      .pf-v6-c-expandable-section__toggle-text {
-        margin-left: var(--pf-t--global--spacer--md);
       }
     }
   }

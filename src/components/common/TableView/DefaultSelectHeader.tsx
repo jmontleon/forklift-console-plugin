@@ -1,4 +1,4 @@
-import { Th } from '@patternfly/react-table';
+import { Th, Tr } from '@patternfly/react-table';
 
 import { buildSort } from './sort';
 import type { TableViewHeaderProps } from './types';
@@ -10,7 +10,7 @@ const DefaultSelectHeader = <T,>({
   visibleColumns,
 }: TableViewHeaderProps<T>) => {
   return (
-    <>
+    <Tr>
       {canSelect && <Th screenReaderText="Row select" />}
       {visibleColumns.map(({ info, label, resourceFieldId, sortable, testId }, columnIndex) => (
         <Th
@@ -31,7 +31,7 @@ const DefaultSelectHeader = <T,>({
           {label}
         </Th>
       ))}
-    </>
+    </Tr>
   );
 };
 

@@ -1,4 +1,4 @@
-import { type FC, Fragment, useState } from 'react';
+import { type FC, useState } from 'react';
 import { storageMapFieldLabels } from 'src/storageMaps/utils/constants';
 import { getPluginLabel, getVendorProductLabel } from 'src/storageMaps/utils/labelHelpers';
 import type { StorageMapping } from 'src/storageMaps/utils/types';
@@ -75,8 +75,7 @@ const StorageMapReviewTable: FC<StorageMapReviewTableProps> = ({ storageMap }) =
           </Tr>
         </Thead>
 
-        <Tbody>
-          {storageMap.map((mapping, index) => {
+        {storageMap.map((mapping, index) => {
             // Only render rows that have both source and target storage names
             if (
               mapping[CreatePlanStorageMapFieldId.SourceStorage].name &&
@@ -90,7 +89,7 @@ const StorageMapReviewTable: FC<StorageMapReviewTableProps> = ({ storageMap }) =
                 mapping[CreatePlanStorageMapFieldId.StorageProduct];
 
               return (
-                <Fragment key={rowKey}>
+                <Tbody key={rowKey}>
                   <Tr>
                     {hasOffloadStorage && (
                       <Td
@@ -167,13 +166,12 @@ const StorageMapReviewTable: FC<StorageMapReviewTableProps> = ({ storageMap }) =
                       </Td>
                     </Tr>
                   )}
-                </Fragment>
+                </Tbody>
               );
             }
 
             return null;
           })}
-        </Tbody>
       </Table>
     </Card>
   );

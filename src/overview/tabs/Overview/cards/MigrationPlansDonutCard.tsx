@@ -67,7 +67,7 @@ const MigrationPlansDonutCard: FC<MigrationPlansDonutCardProps> = () => {
       : ChartColors.Success;
 
   return (
-    <Card className="pf-m-full-height">
+    <Card isFullHeight>
       <CardTitle className="forklift-title">{t('Migration plans')}</CardTitle>
       <CardBody className="forklift-overview__status-migration pf-v6-u-display-flex pf-v6-u-align-items-center pf-v6-u-flex-direction-column">
         <div className="forklift-overview__status-migration-donut">

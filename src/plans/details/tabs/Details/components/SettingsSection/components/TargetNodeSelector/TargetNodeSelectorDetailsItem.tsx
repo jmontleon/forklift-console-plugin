@@ -43,7 +43,7 @@ const TargetNodeSelectorDetailsItem: FC<EditableDetailsItemProps> = ({ canPatch,
           description: (
             <ForkliftTrans>
               <Stack hasGutter>
-                <StackItem>{TARGET_NODE_SELECTOR_DETAILS_ITEM_DESCRIPTION}</StackItem>
+                <StackItem component={TARGET_NODE_SELECTOR_DETAILS_ITEM_DESCRIPTION} />
                 <StackItem>
                   Add labels to specify qualifying nodes. For each nodes label, set{' '}
                   <strong>key, value</strong> pair(s). For example: key set to{' '}

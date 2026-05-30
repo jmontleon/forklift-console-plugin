@@ -227,7 +227,7 @@ export class VirtualMachinesTab extends VirtualMachinesTable {
       .getByRole('columnheader')
       .getByRole('button', { name: columnName, exact: true });
     await columnHeader.click();
-    await expect(columnHeader.locator('[class*="sort-indicator"], .pf-v5-c-table__sort-indicator'))
+    await expect(columnHeader.locator('[class*="sort-indicator"], .pf-v6-c-table__sort-indicator'))
       .toBeVisible()
       .catch(() => undefined);
   }

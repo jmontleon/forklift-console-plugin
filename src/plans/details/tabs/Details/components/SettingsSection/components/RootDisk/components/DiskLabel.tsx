@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-import { Icon, Label, Tooltip } from '@patternfly/react-core';
+import { Label, Tooltip } from '@patternfly/react-core';
 import { ExclamationTriangleIcon } from '@patternfly/react-icons';
 import { useForkliftTranslation } from '@utils/i18n';
 
@@ -25,9 +25,9 @@ const DiskLabel: FC<DiskLabelProps> = ({ diskKey }) => {
               'Root filesystem format should start with "/dev/sd[X]", see documentation for more information.',
             )}
           >
-            <Icon className="pf-v6-u-mr-xs">
+            <span className="pf-v6-u-mr-xs">
               <ExclamationTriangleIcon color="#F0AB00" />
-            </Icon>
+            </span>
           </Tooltip>
         )
       }

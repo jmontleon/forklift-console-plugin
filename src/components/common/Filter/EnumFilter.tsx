@@ -8,6 +8,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  type SelectOptionProps,
   ToolbarFilter,
   type ToolbarLabel,
 } from '@patternfly/react-core';
@@ -67,7 +68,7 @@ export const EnumFilter = ({
     setIsOpen((prev) => !prev);
   };
 
-  const onSelect = (_event: ReactMouseEvent | undefined, value: string | number | undefined) => {
+  const onSelect = (_event: ReactMouseEvent | undefined, value: SelectOptionProps['value']) => {
     if (hasFilter(value as string)) {
       deleteFilter(value as string);
       return;
@@ -134,11 +135,6 @@ export const EnumFilter = ({
         shouldFocusToggleOnSelect
         shouldFocusFirstItemOnOpen={false}
         isScrollable
-        popperProps={{
-          appendTo: document.body,
-          direction: 'down',
-          enableFlip: true,
-        }}
       >
         <SelectList>{renderOptions()}</SelectList>
       </Select>

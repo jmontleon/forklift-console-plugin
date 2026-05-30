@@ -5,6 +5,7 @@ import { PROVIDER_TYPES, type ProviderTypes } from 'src/providers/utils/constant
 import {
   Dropdown,
   DropdownItem,
+  type DropdownItemProps,
   DropdownList,
   MenuToggle,
   type MenuToggleElement,
@@ -17,7 +18,7 @@ const SourceMigrationSelection: FC = () => {
   const { data, setData } = useContext(LearningExperienceContext);
   const providerType = (data?.providerType as ProviderTypes) ?? PROVIDER_TYPES.vsphere;
 
-  const onSelect = (_event: React.MouseEvent | undefined, value: string | number | undefined) => {
+  const onSelect = (_event: React.MouseEvent | undefined, value: DropdownItemProps['value'] | undefined) => {
     setIsOpen(false);
     setData('providerType', value as ProviderTypes);
   };

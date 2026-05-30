@@ -2,7 +2,7 @@ import { type FC, useState } from 'react';
 import { type RegisterOptions, useController } from 'react-hook-form';
 
 import { FormGroupWithHelpText } from '@components/common/FormGroupWithHelpText/FormGroupWithHelpText';
-import { Button, ButtonVariant, InputGroup, TextInput } from '@patternfly/react-core';
+import { Button, ButtonVariant, InputGroup, InputGroupItem, TextInput } from '@patternfly/react-core';
 import { EyeIcon, EyeSlashIcon } from '@patternfly/react-icons';
 import { getInputValidated } from '@utils/form';
 
@@ -57,28 +57,31 @@ const ProviderFormPasswordInput: FC<ProviderFormPasswordInputProps> = ({
       testId={testId ? `${testId}-helper` : undefined}
     >
       <InputGroup>
-        <TextInput
-          type={textHidden ? 'password' : 'text'}
-          id={fieldId}
-          value={(fieldValue as string) ?? ''}
-          onChange={(_event, val) => {
-            onChange(val);
-          }}
-          validated={getInputValidated(error)}
-          data-testid={testId}
-          spellCheck="false"
-          aria-label={`${label} input`}
-        />
-        <Button
-          variant={ButtonVariant.control}
-          onClick={() => {
-            setTextHidden((prev) => !prev);
-          }}
-          aria-label={textHidden ? `${label} show` : `${label} hide`}
-          data-testid={testId ? `${testId}-toggle` : undefined}
-        >
-          {textHidden ? <EyeIcon /> : <EyeSlashIcon />}
-        </Button>
+        <InputGroupItem isFill>
+          <TextInput
+            type={textHidden ? 'password' : 'text'}
+            id={fieldId}
+            value={(fieldValue as string) ?? ''}
+            onChange={(_event, val) => {
+              onChange(val);
+            }}
+            validated={getInputValidated(error)}
+            data-testid={testId}
+            spellCheck="false"
+            aria-label={`${label} input`}
+          />
+        </InputGroupItem>
+        <InputGroupItem>
+          <Button
+            variant={ButtonVariant.control}
+            onClick={() => {
+              setTextHidden((prev) => !prev);
+            }}
+            aria-label={textHidden ? `${label} show` : `${label} hide`}
+            data-testid={testId ? `${testId}-toggle` : undefined}
+            icon={textHidden ? <EyeIcon /> : <EyeSlashIcon />}
+          />
+        </InputGroupItem>
       </InputGroup>
     </FormGroupWithHelpText>
   );

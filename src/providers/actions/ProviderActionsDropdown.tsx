@@ -3,7 +3,7 @@ import classNames from 'classnames';
 import type { ProviderData } from 'src/providers/utils/types/ProviderData';
 import { useForkliftTranslation } from 'src/utils/i18n';
 
-import { Dropdown, MenuToggle, type MenuToggleElement } from '@patternfly/react-core';
+import { Dropdown, type DropdownItemProps, MenuToggle, type MenuToggleElement } from '@patternfly/react-core';
 import { EllipsisVIcon } from '@patternfly/react-icons';
 
 import ProviderActionsDropdownItems from './ProviderActionsDropdownItems';
@@ -29,7 +29,7 @@ const ProviderActionsDropdown: FC<ProviderActionsDropdownProps> = ({ data, isKeb
     setIsOpen((open) => !open);
   };
 
-  const onSelect = (_event: MouseEvent | undefined, _value: string | number | undefined) => {
+  const onSelect = (_event: MouseEvent | undefined, _value: DropdownItemProps['value'] | undefined) => {
     setIsOpen(false);
   };
 
@@ -45,8 +45,9 @@ const ProviderActionsDropdown: FC<ProviderActionsDropdownProps> = ({ data, isKeb
           onClick={onToggleClick}
           isExpanded={isOpen}
           variant={isKebab ? 'plain' : 'default'}
+          {...(isKebab && { icon: <EllipsisVIcon /> })}
         >
-          {isKebab ? <EllipsisVIcon /> : t('Actions')}
+          {!isKebab && t('Actions')}
         </MenuToggle>
       )}
       shouldFocusToggleOnSelect

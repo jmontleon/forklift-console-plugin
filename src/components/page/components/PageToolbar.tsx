@@ -10,7 +10,6 @@ import TableBulkSelect from '@components/TableBulkSelect';
 import type { OnPerPageSelect, OnSetPage } from '@patternfly/react-core';
 import {
   Pagination,
-  Split,
   Toolbar,
   ToolbarContent,
   ToolbarItem,
@@ -94,7 +93,6 @@ export const PageToolbar = <T,>({
   return (
     <Toolbar clearAllFilters={clearAllFilters} clearFiltersButtonText={t('Clear all filters')}>
       <ToolbarContent>
-        <Split hasGutter>
           {selectedIds && onSelect && dataIds && pageDataIds && (
             <TableBulkSelect
               selectedIds={selectedIds}
@@ -142,7 +140,6 @@ export const PageToolbar = <T,>({
             )}
             {!isEmpty(renderedGlobalActions) && renderedGlobalActions}
           </ToolbarToggleGroup>
-        </Split>
 
         {showPagination && (
           <ToolbarItem variant="pagination">

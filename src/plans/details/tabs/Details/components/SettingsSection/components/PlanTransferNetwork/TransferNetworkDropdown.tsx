@@ -91,7 +91,7 @@ const TransferNetworkDropdown: FC<TransferNetworkDropdownProps> = ({
         </MenuToggle>
       )}
       shouldFocusToggleOnSelect
-      popperProps={{ position: 'right' }}
+      popperProps={{ appendTo: 'inline', placement: 'bottom-end' }}
       isScrollable
     >
       <DropdownList>{dropdownItems}</DropdownList>

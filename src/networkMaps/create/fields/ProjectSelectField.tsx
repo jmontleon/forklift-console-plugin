@@ -52,10 +52,10 @@ const ProjectSelectField: FC = () => {
       labelHelp={
         <HelpIconPopover>
           <Stack hasGutter>
-            <StackItem>{t('The project that your network map will be created in.')}</StackItem>
-            <StackItem>
-              {t('Projects, also known as namespaces, separate resources within clusters.')}
-            </StackItem>
+            <StackItem component={t('The project that your network map will be created in.')} />
+            <StackItem
+              component={t('Projects, also known as namespaces, separate resources within clusters.')}
+            />
           </Stack>
         </HelpIconPopover>
       }

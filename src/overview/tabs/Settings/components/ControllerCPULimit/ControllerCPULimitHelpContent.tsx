@@ -8,16 +8,18 @@ const ControllerCPULimitHelpContent: FC = () => {
   const { t } = useForkliftTranslation();
   return (
     <Stack hasGutter>
-      <StackItem>
-        {t(
+      <StackItem
+        component={t(
           'Defines the CPU limits allocated to the main container in the controller pod. The default value is 500 milliCPU.',
         )}
-      </StackItem>
-      <StackItem>
-        <a href={MTV_SETTINGS} target="_blank" rel="noreferrer">
-          Learn more
-        </a>
-      </StackItem>
+      />
+      <StackItem
+        component={
+          <a href={MTV_SETTINGS} target="_blank" rel="noreferrer">
+            Learn more
+          </a>
+        }
+      />
     </Stack>
   );
 };

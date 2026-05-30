@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 
-import { Th } from '@patternfly/react-table';
+import { Th, Tr } from '@patternfly/react-table';
 
 import type { TableViewHeaderProps } from '../../common/TableView/types';
 
@@ -16,10 +16,10 @@ export const createHeaderWithSelection = <T,>({
 }) => {
   const HeaderWithSelection = ({ dataOnScreen, ...other }: TableViewHeaderProps<T>) => {
     return (
-      <>
+      <Tr>
         {isExpanded && <Th />}
         {HeaderComponent && <HeaderComponent {...{ ...other, canSelect, dataOnScreen }} />}
-      </>
+      </Tr>
     );
   };
 

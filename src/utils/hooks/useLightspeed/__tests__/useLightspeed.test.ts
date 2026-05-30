@@ -64,24 +64,24 @@ describe('useLightspeed', () => {
   });
 
   describe('openLightspeed', () => {
-    it('does not dispatch when unavailable', () => {
+    it('does not dispatch when unavailable', async () => {
       (mockUseResolvedExtensions as jest.Mock).mockReturnValue([[], true]);
 
       const { result } = renderHook(() => useLightspeed());
 
-      act(() => {
+      await act(async () => {
         result.current.openLightspeed('test prompt');
       });
 
       expect(mockDispatch).not.toHaveBeenCalled();
     });
 
-    it('dispatches openOLS action when called without arguments', () => {
+    it('dispatches openOLS action when called without arguments', async () => {
       (mockUseResolvedExtensions as jest.Mock).mockReturnValue([[OLS_EXTENSION], true]);
 
       const { result } = renderHook(() => useLightspeed());
 
-      act(() => {
+      await act(async () => {
         result.current.openLightspeed();
       });
 
@@ -89,12 +89,12 @@ describe('useLightspeed', () => {
       expect(mockDispatch).toHaveBeenCalledWith(expect.objectContaining({ type: 'openOLS' }));
     });
 
-    it('dispatches setQuery and openOLS when called with a prompt', () => {
+    it('dispatches setQuery and openOLS when called with a prompt', async () => {
       (mockUseResolvedExtensions as jest.Mock).mockReturnValue([[OLS_EXTENSION], true]);
 
       const { result } = renderHook(() => useLightspeed());
 
-      act(() => {
+      await act(async () => {
         result.current.openLightspeed('Why is my migration stuck?');
       });
 
@@ -107,7 +107,7 @@ describe('useLightspeed', () => {
       expect(mockDispatch).toHaveBeenCalledWith(expect.objectContaining({ type: 'openOLS' }));
     });
 
-    it('dispatches attachment actions when called with attachments', () => {
+    it('dispatches attachment actions when called with attachments', async () => {
       (mockUseResolvedExtensions as jest.Mock).mockReturnValue([[OLS_EXTENSION], true]);
 
       const { result } = renderHook(() => useLightspeed());
@@ -119,7 +119,7 @@ describe('useLightspeed', () => {
         value: 'apiVersion: forklift.konveyor.io/v1beta1',
       };
 
-      act(() => {
+      await act(async () => {
         result.current.openLightspeed('Check this plan', [attachment]);
       });
 
@@ -131,12 +131,12 @@ describe('useLightspeed', () => {
       );
     });
 
-    it('calls clickOLSSubmitButton when autoSubmit option is set', () => {
+    it('calls clickOLSSubmitButton when autoSubmit option is set', async () => {
       (mockUseResolvedExtensions as jest.Mock).mockReturnValue([[OLS_EXTENSION], true]);
 
       const { result } = renderHook(() => useLightspeed());
 
-      act(() => {
+      await act(async () => {
         result.current.openLightspeed('test prompt', undefined, { autoSubmit: true });
       });
 
@@ -144,12 +144,12 @@ describe('useLightspeed', () => {
       expect(clickOLSSubmitButton).toHaveBeenCalledTimes(1);
     });
 
-    it('does not call clickOLSSubmitButton when autoSubmit is not set', () => {
+    it('does not call clickOLSSubmitButton when autoSubmit is not set', async () => {
       (mockUseResolvedExtensions as jest.Mock).mockReturnValue([[OLS_EXTENSION], true]);
 
       const { result } = renderHook(() => useLightspeed());
 
-      act(() => {
+      await act(async () => {
         result.current.openLightspeed('test prompt');
       });
 

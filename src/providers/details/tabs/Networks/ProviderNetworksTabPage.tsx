@@ -11,7 +11,7 @@ import {
   ProviderModel,
 } from '@forklift-ui/types';
 import { useModal } from '@openshift-console/dynamic-plugin-sdk';
-import { Button, ButtonVariant, PageSection } from '@patternfly/react-core';
+import { Button, ButtonVariant, Page, PageSection } from '@patternfly/react-core';
 import { Table, TableVariant, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
 import { DEFAULT_NETWORK, EMPTY_MSG } from '@utils/constants';
 
@@ -69,7 +69,7 @@ const ProviderNetworksTabPage: FC<ProviderDetailsPageProps> = ({ name, namespace
   };
 
   return (
-    <div>
+    <Page>
       <PageSection hasBodyWrapper={false}>
         <SectionHeading text={t('NetworkAttachmentDefinitions')} />
         {permissions.canPatch && (
@@ -107,7 +107,7 @@ const ProviderNetworksTabPage: FC<ProviderDetailsPageProps> = ({ name, namespace
           </Tbody>
         </Table>
       </PageSection>
-    </div>
+    </Page>
   );
 };
 

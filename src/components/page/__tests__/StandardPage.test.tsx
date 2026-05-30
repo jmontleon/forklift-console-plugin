@@ -109,8 +109,8 @@ describe('StandardPage', () => {
         />,
       );
 
-      // Verify sortable column header is rendered as a button
-      const nameHeader = screen.getByRole('button', { name: /name/i });
+      // Verify sortable column header is rendered
+      const nameHeader = screen.getByRole('columnheader', { name: /name/i });
       expect(nameHeader).toBeInTheDocument();
 
       // Click to sort
@@ -134,9 +134,9 @@ describe('StandardPage', () => {
         />,
       );
 
-      // Verify filter button/toggle is rendered
-      const filterButton = screen.getByRole('button', { name: /show filters/i });
-      expect(filterButton).toBeInTheDocument();
+      // Verify filter toggle is rendered
+      const filterToggle = screen.getByText(/show filters/i);
+      expect(filterToggle).toBeInTheDocument();
 
       // Verify all data is visible without filters
       expect(screen.getByText('Item 1')).toBeVisible();

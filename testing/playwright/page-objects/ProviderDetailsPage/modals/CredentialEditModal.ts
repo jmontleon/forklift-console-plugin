@@ -34,7 +34,7 @@ export class CredentialEditModal extends BaseModal {
     // CA certificate upload (scoped via FileUpload container using the textarea's id)
     this.caCertificateTextarea = this.page.locator('#caCertificate');
     const caCertificateContainer = this.page
-      .locator('.pf-v5-c-file-upload, .pf-v6-c-file-upload')
+      .locator('.pf-v6-c-file-upload, .pf-v6-c-file-upload')
       .filter({ has: this.caCertificateTextarea });
     this.caCertificateUploadButton = caCertificateContainer.getByRole('button', { name: 'Upload' });
     this.caCertificateClearButton = caCertificateContainer.getByRole('button', { name: 'Clear' });

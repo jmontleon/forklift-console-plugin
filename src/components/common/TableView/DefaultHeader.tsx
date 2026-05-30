@@ -1,4 +1,4 @@
-import { Th } from '@patternfly/react-table';
+import { Th, Tr } from '@patternfly/react-table';
 
 import { buildSort } from './sort';
 import type { TableViewHeaderProps } from './types';
@@ -15,7 +15,7 @@ export const DefaultHeader = <T,>({
   visibleColumns,
 }: TableViewHeaderProps<T>) => {
   return (
-    <>
+    <Tr>
       {visibleColumns.map(
         ({ info, label, resourceFieldId, sortable, testId, width }, columnIndex) => (
           <Th
@@ -38,6 +38,6 @@ export const DefaultHeader = <T,>({
           </Th>
         ),
       )}
-    </>
+    </Tr>
   );
 };

@@ -83,17 +83,14 @@ const TargetStorageField: FC<TargetStorageFieldProps> = ({
             {hasRecommended ? (
               <>
                 <SelectGroup label={t('Recommended (same vendor)')}>
-                  <SelectList>
                     {recommended.map((storage) => (
                       <SelectOption key={storage.id} value={storage}>
                         {storage.name}
                       </SelectOption>
                     ))}
-                  </SelectList>
                 </SelectGroup>
                 <Divider component="li" />
                 <SelectGroup label={t('Other options')}>
-                  <SelectList>
                     {isEmpty(others) ? (
                       <SelectOption key="empty-other" isDisabled>
                         {t('No other storage classes available')}
@@ -105,7 +102,6 @@ const TargetStorageField: FC<TargetStorageFieldProps> = ({
                         </SelectOption>
                       ))
                     )}
-                  </SelectList>
                 </SelectGroup>
               </>
             ) : (

@@ -43,7 +43,7 @@ const PlanDeleteModal: ModalComponent<PlanModalProps> = ({ plan, ...rest }) => {
       {...rest}
     >
       <Stack hasGutter>
-        <StackItem>
+        <StackItem component={
           <ForkliftTrans>
             Are you sure you want to delete <strong className="co-break-word">{name}</strong> in
             {namespace && (
@@ -54,18 +54,18 @@ const PlanDeleteModal: ModalComponent<PlanModalProps> = ({ plan, ...rest }) => {
             )}
             ?
           </ForkliftTrans>
-        </StackItem>
-        <StackItem>
-          {status === PlanStatuses.Executing && (
+        } />
+        <StackItem component={
+          status === PlanStatuses.Executing && (
             <Alert
               variant="danger"
               title={t('Plan is currently running')}
               className="forklift-delete-modal__alert"
             />
-          )}
-        </StackItem>
-        <StackItem>
-          {status !== PlanStatuses.Archived && (
+          )
+        } />
+        <StackItem component={
+          status !== PlanStatuses.Archived && (
             <Alert
               variant="info"
               title={t('Plan is not archived')}
@@ -77,11 +77,11 @@ const PlanDeleteModal: ModalComponent<PlanModalProps> = ({ plan, ...rest }) => {
                 resources.
               </ForkliftTrans>
             </Alert>
-          )}
-        </StackItem>
-        <StackItem>
+          )
+        } />
+        <StackItem component={
           <ItemIsOwnedAlert owner={owner!} namespace={namespace} />
-        </StackItem>
+        } />
       </Stack>
     </ModalForm>
   );

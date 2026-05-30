@@ -50,9 +50,6 @@ const NetworkMapsAddButton: FC<{ namespace?: string; testId?: string }> = ({
         </MenuToggle>
       )}
       shouldFocusFirstItemOnOpen={false}
-      popperProps={{
-        position: 'right',
-      }}
     >
       <DropdownList>
         <DropdownItem

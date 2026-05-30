@@ -58,15 +58,15 @@ const EditProviderDefaultTransferNetwork: ModalComponent<
       onConfirm={onConfirm}
     >
       <Stack hasGutter>
-        <StackItem>
-          {t(
+        <StackItem
+          component={t(
             `You can select a default migration network for an OpenShift Virtualization provider in the Red Hat OpenShift web console to improve performance.
             The default migration network is used to transfer disks to the namespaces in which it is configured.If you do not select a migration network,
             the default migration network is the pod network, which might not be optimal for disk transfer.`,
           )}
-        </StackItem>
-        <StackItem>
-          <Form>
+        />
+        <StackItem
+          component={<Form>
             <FormGroupWithHelpText
               label={t('Default transfer network')}
               fieldId="transfer-network-input"
@@ -76,8 +76,8 @@ const EditProviderDefaultTransferNetwork: ModalComponent<
             >
               <NetworkDropdown provider={provider} value={value} onChange={setValue} />
             </FormGroupWithHelpText>
-          </Form>
-        </StackItem>
+          </Form>}
+        />
       </Stack>
     </ModalForm>
   );

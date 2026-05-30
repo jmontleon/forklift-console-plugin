@@ -170,6 +170,7 @@ const SettingsSelectInput: FC<SettingsSelectInputProps> = ({
       shouldFocusToggleOnSelect
       shouldFocusFirstItemOnOpen={false}
       popperProps={{
+        appendTo: 'inline',
         direction: 'down',
         enableFlip: true,
       }}

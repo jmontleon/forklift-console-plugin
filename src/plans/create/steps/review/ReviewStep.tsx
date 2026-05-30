@@ -39,7 +39,7 @@ const ReviewStep: FC<ReviewStepProps> = ({
         titleText={t('Creating plan')}
         headingLevel="h4"
         icon={Spinner}
-        className="pf-v6-u-h-100"
+        headerClassName="pf-v6-u-h-100"
       />
     );
   }

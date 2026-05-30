@@ -14,6 +14,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  type SelectOptionProps,
   type SelectProps,
 } from '@patternfly/react-core';
 import { isEmpty } from '@utils/helpers';
@@ -167,7 +168,7 @@ const TypeaheadSelect = (
   return (
     <Select
       isOpen={isOpen}
-      onSelect={(_, selectedValue: string | number | undefined) => {
+      onSelect={(_, selectedValue: SelectOptionProps['value']) => {
         handleSelect(selectedValue);
       }}
       onOpenChange={handleOpenChange}

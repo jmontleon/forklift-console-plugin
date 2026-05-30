@@ -67,8 +67,8 @@ const SourceNetworkField = <T extends FieldValues>({
           }}
           placeholder={t('Select source network')}
         >
-          <SelectGroup label={t('Networks used by the selected VMs')}>
-            <SelectList>
+          <SelectList>
+            <SelectGroup label={t('Networks used by the selected VMs')}>
               {isEmpty(usedSourceNetworks) ? (
                 <EmptyCategorySelectOption resourceName="networks" />
               ) : (
@@ -83,11 +83,9 @@ const SourceNetworkField = <T extends FieldValues>({
                   </SelectOption>
                 ))
               )}
-            </SelectList>
-          </SelectGroup>
+            </SelectGroup>
 
-          <SelectGroup label={t('Other networks present on the source provider')}>
-            <SelectList>
+            <SelectGroup label={t('Other networks present on the source provider')}>
               {isEmpty(otherSourceNetworks) ? (
                 <EmptyCategorySelectOption resourceName="networks" />
               ) : (
@@ -102,8 +100,8 @@ const SourceNetworkField = <T extends FieldValues>({
                   </SelectOption>
                 ))
               )}
-            </SelectList>
-          </SelectGroup>
+            </SelectGroup>
+          </SelectList>
         </Select>
       )}
     />

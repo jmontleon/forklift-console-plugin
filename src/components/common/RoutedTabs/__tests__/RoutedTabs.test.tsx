@@ -45,8 +45,8 @@ describe('RoutedTabs', () => {
     ];
     renderWithRouter(tabs, '/settings');
 
-    expect(screen.getByRole('tab', { name: 'Settings' })).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByRole('tab', { name: 'Overview' })).toHaveAttribute('aria-selected', 'false');
+    expect(screen.getByRole('tab', { name: 'Settings', selected: true })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Overview' })).not.toHaveAttribute('aria-selected');
   });
 
   it('defaults to first tab when path does not match', () => {
@@ -56,7 +56,7 @@ describe('RoutedTabs', () => {
     ];
     renderWithRouter(tabs, '/unknown');
 
-    expect(screen.getByRole('tab', { name: 'Overview' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: 'Overview', selected: true })).toBeInTheDocument();
   });
 
   it('navigates when tab is clicked', async () => {

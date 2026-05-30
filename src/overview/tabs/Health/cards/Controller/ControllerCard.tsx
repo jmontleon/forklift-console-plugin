@@ -28,7 +28,7 @@ const ControllerCard: FC<ControllerCardProps> = ({ limit, obj }) => {
   });
 
   return (
-    <Card className="pf-m-full-height">
+    <Card isFullHeight>
       <CardHeader
         actions={{
           actions: limit ? <Link to={'health'}>View all</Link> : null,

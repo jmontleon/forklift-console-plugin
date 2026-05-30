@@ -92,23 +92,19 @@ const StorageProductField: FC<StorageProductFieldProps> = ({ fieldId, suggestedP
             {suggestedProduct ? (
               <>
                 <SelectGroup label={t('Recommended')}>
-                  <SelectList>
-                    {recommendedProducts.map((product) => (
-                      <SelectOption key={product} value={product}>
-                        {getVendorProductLabel(product)}
-                      </SelectOption>
-                    ))}
-                  </SelectList>
+                  {recommendedProducts.map((product) => (
+                    <SelectOption key={product} value={product}>
+                      {getVendorProductLabel(product)}
+                    </SelectOption>
+                  ))}
                 </SelectGroup>
                 <Divider component="li" />
                 <SelectGroup label={t('Other options')}>
-                  <SelectList>
-                    {otherProducts.map((product) => (
-                      <SelectOption key={product} value={product}>
-                        {getVendorProductLabel(product)}
-                      </SelectOption>
-                    ))}
-                  </SelectList>
+                  {otherProducts.map((product) => (
+                    <SelectOption key={product} value={product}>
+                      {getVendorProductLabel(product)}
+                    </SelectOption>
+                  ))}
                 </SelectGroup>
               </>
             ) : (

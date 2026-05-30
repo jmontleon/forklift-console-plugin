@@ -42,10 +42,8 @@ const TargetLabelsDetailsItem: FC<EditableDetailsItemProps> = ({ canPatch, plan 
           description: (
             <ForkliftTrans>
               <Stack hasGutter>
-                <StackItem>{TARGET_LABELS_DETAILS_ITEM_DESCRIPTION}</StackItem>
-                <StackItem>
-                  Enter <strong>key=value</strong> pair(s). For example: project=myProject
-                </StackItem>
+                <StackItem component={TARGET_LABELS_DETAILS_ITEM_DESCRIPTION} />
+                <StackItem component={<>Enter <strong>key=value</strong> pair(s). For example: project=myProject</>} />
               </Stack>
             </ForkliftTrans>
           ),

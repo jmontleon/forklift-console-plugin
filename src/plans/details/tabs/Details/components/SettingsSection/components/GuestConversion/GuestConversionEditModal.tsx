@@ -45,7 +45,7 @@ const GuestConversionEditModal: ModalComponent<EditPlanProps> = ({ resource, ...
     >
       <Stack hasGutter>
         <StackItem>
-          <Content component={ContentVariants.p} className="pf-v6-u-color-200">
+          <Content component={ContentVariants.p}>
             {t(
               'Guest conversion uses the virt-v2v tool to modify all of the internal configurations of the VMs in the plan to make them compatible with Red Hat OpenShift Virtualization.',
             )}

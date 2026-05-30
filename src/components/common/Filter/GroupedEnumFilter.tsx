@@ -7,8 +7,8 @@ import {
   type MenuToggleElement,
   Select,
   SelectGroup,
-  SelectList,
   SelectOption,
+  type SelectOptionProps,
   ToolbarFilter,
 } from '@patternfly/react-core';
 import { FilterIcon } from '@patternfly/react-icons';
@@ -23,7 +23,6 @@ const renderOptions = (
 ) =>
   supportedGroups.map(({ groupId, label }) => (
     <SelectGroup key={groupId} label={label}>
-      <SelectList>
         {supportedEnumValues
           .filter((item) => item.groupId === groupId)
           .map(({ icon, id, label: itemLabel }) => (
@@ -36,7 +35,6 @@ const renderOptions = (
               {icon} {itemLabel}
             </SelectOption>
           ))}
-      </SelectList>
     </SelectGroup>
   ));
 

@@ -74,7 +74,7 @@ describe('display currently selected filters in the URL', () => {
       update: [],
       pushedState: '?foo=bar',
     },
-  ])('%s', ({ description, initialUrl, update, pushedState }) => {
+  ])('%s', async ({ description, initialUrl, update, pushedState }) => {
     window.location.search = initialUrl;
     const {
       result: {
@@ -85,7 +85,7 @@ describe('display currently selected filters in the URL', () => {
         fields: [{ label: NAME, resourceFieldId: NAME }],
       }),
     );
-    act(() => {
+    await act<void>(() => {
       setSelectedFilters({ [NAME]: update });
     });
     // eslint-disable-next-line @typescript-eslint/unbound-method

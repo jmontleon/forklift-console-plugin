@@ -64,17 +64,17 @@ const CACertificateField: FC = () => {
       labelHelp={
         <HelpIconPopover header={t('CA certificate')}>
           <Stack hasGutter>
-            <StackItem>
-              {t(
+            <StackItem
+              component={t(
                 'A CA certificate to be trusted when connecting to Openshift API endpoint. Ensure the CA certificate format is in a PEM encoded X.509 format.',
               )}
-            </StackItem>
+            />
 
-            <StackItem>
-              {t(
+            <StackItem
+              component={t(
                 'To use a CA certificate, drag the file to the text box or browse for it. To use the system CA certificate, leave the field empty. The certificate is not verified when Skip certificate validation is set.',
               )}
-            </StackItem>
+            />
           </Stack>
         </HelpIconPopover>
       }

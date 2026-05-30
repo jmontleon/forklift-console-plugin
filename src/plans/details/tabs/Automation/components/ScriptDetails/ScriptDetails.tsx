@@ -14,6 +14,7 @@ import {
   CodeBlock,
   CodeBlockCode,
   DescriptionList,
+  DescriptionListGroup,
 } from '@patternfly/react-core';
 import { useForkliftTranslation } from '@utils/i18n';
 
@@ -36,46 +37,50 @@ const ScriptDetails: FC<ScriptDetailsProps> = ({ script }) => {
     <Card isCompact>
       <CardBody>
         <DescriptionList columnModifier={{ default: '3Col' }}>
-          <DetailsItem
-            testId={`script-name-${script.name}`}
-            title={t('Name')}
-            content={script.name}
-          />
-          <DetailsItem
-            testId={`script-guest-type-${script.name}`}
-            title={t('Guest type')}
-            content={GuestTypeLabels[script.guestType]}
-          />
-          <DetailsItem
-            testId={`script-type-${script.name}`}
-            title={t('Script type')}
-            content={ScriptTypeLabels[script.scriptType]}
-          />
+          <DescriptionListGroup>
+            <DetailsItem
+              testId={`script-name-${script.name}`}
+              title={t('Name')}
+              content={script.name}
+            />
+            <DetailsItem
+              testId={`script-guest-type-${script.name}`}
+              title={t('Guest type')}
+              content={GuestTypeLabels[script.guestType]}
+            />
+            <DetailsItem
+              testId={`script-type-${script.name}`}
+              title={t('Script type')}
+              content={ScriptTypeLabels[script.scriptType]}
+            />
+          </DescriptionListGroup>
         </DescriptionList>
         <DescriptionList className="pf-v6-u-mt-md">
-          <DetailsItem
-            testId={`script-content-${script.name}`}
-            title={t('Content')}
-            content={
-              <>
-                <CodeBlock>
-                  <CodeBlockCode>{displayedContent}</CodeBlockCode>
-                </CodeBlock>
-                {isLongContent && (
-                  <Button
-                    variant={ButtonVariant.link}
-                    isInline
-                    onClick={() => {
-                      setIsExpanded((prev) => !prev);
-                    }}
-                    className="pf-v6-u-mt-sm"
-                  >
-                    {isExpanded ? t('Show less') : t('Show more')}
-                  </Button>
-                )}
-              </>
-            }
-          />
+          <DescriptionListGroup>
+            <DetailsItem
+              testId={`script-content-${script.name}`}
+              title={t('Content')}
+              content={
+                <>
+                  <CodeBlock>
+                    <CodeBlockCode>{displayedContent}</CodeBlockCode>
+                  </CodeBlock>
+                  {isLongContent && (
+                    <Button
+                      variant={ButtonVariant.link}
+                      isInline
+                      onClick={() => {
+                        setIsExpanded((prev) => !prev);
+                      }}
+                      className="pf-v6-u-mt-sm"
+                    >
+                      {isExpanded ? t('Show less') : t('Show more')}
+                    </Button>
+                  )}
+                </>
+              }
+            />
+          </DescriptionListGroup>
         </DescriptionList>
       </CardBody>
     </Card>

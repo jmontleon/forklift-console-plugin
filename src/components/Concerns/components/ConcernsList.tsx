@@ -11,13 +11,13 @@ const ConcernList: FC<{ concerns: Concern[]; conditions: V1beta1PlanStatusCondit
 }) => (
   <Stack>
     {concerns.map((concern) => (
-      <StackItem key={concern.category}>
-        {getCategoryIcon(concern.category)} {concern.label}
+      <StackItem key={concern.category} component={getCategoryIcon(concern.category)}>
+        {concern.label}
       </StackItem>
     ))}
     {conditions.map((condition) => (
-      <StackItem key={condition.category}>
-        {getCategoryIcon(condition.category)} {condition.message}
+      <StackItem key={condition.category} component={getCategoryIcon(condition.category)}>
+        {condition.message}
       </StackItem>
     ))}
   </Stack>

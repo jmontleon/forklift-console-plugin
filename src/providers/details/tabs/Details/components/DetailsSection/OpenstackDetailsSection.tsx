@@ -10,7 +10,7 @@ import CreatedAtDetailsItem from '@components/DetailItems/CreatedAtDetailItem';
 import NameDetailsItem from '@components/DetailItems/NameDetailItem';
 import NamespaceDetailsItem from '@components/DetailItems/NamespaceDetailItem';
 import OwnerDetailsItem from '@components/DetailItems/OwnerDetailItem';
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 
 import type { DetailsSectionProps } from './utils/types';
 
@@ -26,28 +26,30 @@ const OpenstackDetailsSection: FC<DetailsSectionProps> = ({ data }) => {
         default: '2Col',
       }}
     >
-      <TypeDetailsItem resource={provider} />
-      <ExternalManagementLinkDetailsItem
-        resource={provider}
-        canPatch={permissions.canPatch}
-        webUILinkText={t(`OpenStack dashboard UI`)}
-        webUILink={getOpenstackProviderWebUILink(provider)}
-      />
-      <NameDetailsItem resource={provider} />
-      <NamespaceDetailsItem resource={provider} />
-      <URLDetailsItem
-        resource={provider}
-        canPatch={permissions.canPatch}
-        helpContent={
-          <ForkliftTrans>
-            URL of the OpenStack Identity (Keystone) endpoint. For example:{' '}
-            <strong>https://identity_service.com:5000/v3</strong>.
-          </ForkliftTrans>
-        }
-      />
-      <CredentialsDetailsItem resource={provider} />
-      <CreatedAtDetailsItem resource={provider} />
-      <OwnerDetailsItem resource={provider} />
+      <DescriptionListGroup>
+        <TypeDetailsItem resource={provider} />
+        <ExternalManagementLinkDetailsItem
+          resource={provider}
+          canPatch={permissions.canPatch}
+          webUILinkText={t(`OpenStack dashboard UI`)}
+          webUILink={getOpenstackProviderWebUILink(provider)}
+        />
+        <NameDetailsItem resource={provider} />
+        <NamespaceDetailsItem resource={provider} />
+        <URLDetailsItem
+          resource={provider}
+          canPatch={permissions.canPatch}
+          helpContent={
+            <ForkliftTrans>
+              URL of the OpenStack Identity (Keystone) endpoint. For example:{' '}
+              <strong>https://identity_service.com:5000/v3</strong>.
+            </ForkliftTrans>
+          }
+        />
+        <CredentialsDetailsItem resource={provider} />
+        <CreatedAtDetailsItem resource={provider} />
+        <OwnerDetailsItem resource={provider} />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

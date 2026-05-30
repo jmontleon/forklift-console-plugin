@@ -77,7 +77,7 @@ describe('ScriptsSection', () => {
 
     render(<ScriptsSection configMap={mockConfigMap} plan={mockPlan} scripts={mockScripts} />);
 
-    const editButton = screen.getByRole('button', { name: /edit/i });
+    const editButton = screen.getByTestId('scripts-section-edit-button');
     await user.click(editButton);
 
     expect(mockLaunchOverlay).toHaveBeenCalledTimes(1);
@@ -88,7 +88,7 @@ describe('ScriptsSection', () => {
 
     render(<ScriptsSection configMap={mockConfigMap} plan={mockPlan} scripts={mockScripts} />);
 
-    const editButton = screen.getByRole('button', { name: /edit/i });
+    const editButton = screen.getByTestId('scripts-section-edit-button');
     expect(editButton).toBeDisabled();
   });
 });

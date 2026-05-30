@@ -40,14 +40,16 @@ const PlanActionsDropdown: FC<PlanActionsDropdownProps> = ({ isKebab, plan }) =>
           isExpanded={isOpen}
           variant={isKebab ? 'plain' : 'default'}
           data-testid={isKebab ? 'plan-kebab-actions-button' : 'plan-actions-dropdown-button'}
+          icon={isKebab ? <EllipsisVIcon /> : undefined}
         >
-          {isKebab ? <EllipsisVIcon /> : t('Actions')}
+          {!isKebab && t('Actions')}
         </MenuToggle>
       )}
       shouldFocusToggleOnSelect
       popperProps={{
         position: 'right',
         width: '200px',
+        appendTo: 'inline',
       }}
     >
       <PlanActionsDropdownItems plan={plan} />

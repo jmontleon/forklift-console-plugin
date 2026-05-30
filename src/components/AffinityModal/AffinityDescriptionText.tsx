@@ -11,14 +11,10 @@ const AffinityDescriptionText: FC = () => {
   return (
     <>
       <Stack hasGutter>
-        <StackItem className="text-muted">{AFFINITY_MODAL_DESCRIPTION}</StackItem>
+        <StackItem className="text-muted" component={AFFINITY_MODAL_DESCRIPTION} />
 
-        <StackItem className="text-muted">
-          {t('Rules with "Preferred" condition will stack with an "AND" relation between them.')}
-        </StackItem>
-        <StackItem className="text-muted">
-          {t('Rules with "Required" condition will stack with an "OR" relation between them.')}
-        </StackItem>
+        <StackItem className="text-muted" component={t('Rules with "Preferred" condition will stack with an "AND" relation between them.')} />
+        <StackItem className="text-muted" component={t('Rules with "Required" condition will stack with an "OR" relation between them.')} />
       </Stack>
     </>
   );

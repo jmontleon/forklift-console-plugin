@@ -48,14 +48,13 @@ const AffinityRowActionsDropdown: FC<AffinityRowActionsDropdownProps> = ({
       onOpenChange={setIsOpen}
       onSelect={onSelect}
       toggle={(toggleRef: Ref<MenuToggleElement>) => (
-        <MenuToggle ref={toggleRef} onClick={onToggleClick} isExpanded={isOpen} variant="plain">
-          <EllipsisVIcon />
-        </MenuToggle>
+        <MenuToggle ref={toggleRef} onClick={onToggleClick} isExpanded={isOpen} variant="plain" icon={<EllipsisVIcon />} />
       )}
       shouldFocusToggleOnSelect
       popperProps={{
         position: 'right',
         width: '200px',
+        appendTo: 'inline',
       }}
     >
       <DropdownList>

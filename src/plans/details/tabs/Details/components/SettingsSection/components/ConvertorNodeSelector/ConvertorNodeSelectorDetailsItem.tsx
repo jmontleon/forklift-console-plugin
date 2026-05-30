@@ -53,7 +53,7 @@ const ConvertorNodeSelectorDetailsItem: FC<EditableDetailsItemProps> = ({
           description: (
             <ForkliftTrans>
               <Stack hasGutter>
-                <StackItem>{description}</StackItem>
+                <StackItem component={description} />
                 <StackItem>
                   Add labels to specify qualifying nodes. For each nodes label, set{' '}
                   <strong>key, value</strong> pair(s). For example: key set to{' '}

@@ -54,22 +54,20 @@ const MigrationTypeRadio: FC<MigrationTypeRadioProps> = ({
           label={
             helpBody ? (
               <Split hasGutter>
-                <SplitItem>
+                <SplitItem component={
                   <HelpIconWithLabel label={migrationTypeLabels[migrationType]}>
                     <Stack hasGutter>
-                      <StackItem>{helpBody}</StackItem>
-                      <StackItem>
+                      <StackItem component={helpBody} />
+                      <StackItem component={
                         <ExternalLink isInline href={helpLink!}>
                           {t('Learn more')}
                         </ExternalLink>
-                      </StackItem>
+                      } />
                     </Stack>
                   </HelpIconWithLabel>
-                </SplitItem>
+                } />
                 {PreviewLabel && (
-                  <SplitItem>
-                    <PreviewLabel />
-                  </SplitItem>
+                  <SplitItem component={<PreviewLabel />} />
                 )}
               </Split>
             ) : (

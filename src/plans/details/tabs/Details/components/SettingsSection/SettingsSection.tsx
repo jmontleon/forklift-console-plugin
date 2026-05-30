@@ -5,7 +5,7 @@ import { getPlanMigrationType } from 'src/plans/details/utils/utils';
 import useGetDeleteAndEditAccessReview from 'src/utils/hooks/useGetDeleteAndEditAccessReview';
 
 import { PlanModel, type V1beta1Plan } from '@forklift-ui/types';
-import { DescriptionList } from '@patternfly/react-core';
+import { DescriptionList, DescriptionListGroup } from '@patternfly/react-core';
 import { FEATURE_NAMES } from '@utils/constants';
 import { getNamespace } from '@utils/crds/common/selectors';
 import { useFeatureFlags } from '@utils/hooks/useFeatureFlags';
@@ -58,31 +58,33 @@ const SettingsSection: FC<SettingsSectionProps> = ({ plan }) => {
         default: '2Col',
       }}
     >
-      <SetLUKSEncryptionPasswordsDetailsItem
-        plan={plan}
-        canPatch={canPatch}
-        shouldRender={isVsphere}
-      />
-      <RootDiskDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
-      <SharedDisksDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
-      <PVCNameTemplateDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
-      <TransferNetworkDetailsItem
-        plan={plan}
-        canPatch={canPatch}
-        shouldRender={isTransferNetworkVisible}
-      />
-      <VolumeNameTemplateDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
-      <PreserveStaticIPsDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
-      <NetworkNameTemplateDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
-      <PreserveClusterCpuModelDetailsItem plan={plan} canPatch={canPatch} shouldRender={isOvirt} />
-      <GuestConversionDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
-      <TargetPowerStateDetailsItem plan={plan} canPatch={canPatch} />
-      <TargetLabelsDetailsItem plan={plan} canPatch={canPatch} />
-      <TargetNodeSelectorDetailsItem plan={plan} canPatch={canPatch} />
-      <TargetAffinityDetailsItem plan={plan} canPatch={canPatch} />
-      <ConvertorLabelsDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
-      <ConvertorNodeSelectorDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
-      <ConvertorAffinityDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
+      <DescriptionListGroup>
+        <SetLUKSEncryptionPasswordsDetailsItem
+          plan={plan}
+          canPatch={canPatch}
+          shouldRender={isVsphere}
+        />
+        <RootDiskDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
+        <SharedDisksDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
+        <PVCNameTemplateDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
+        <TransferNetworkDetailsItem
+          plan={plan}
+          canPatch={canPatch}
+          shouldRender={isTransferNetworkVisible}
+        />
+        <VolumeNameTemplateDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
+        <PreserveStaticIPsDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
+        <NetworkNameTemplateDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
+        <PreserveClusterCpuModelDetailsItem plan={plan} canPatch={canPatch} shouldRender={isOvirt} />
+        <GuestConversionDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
+        <TargetPowerStateDetailsItem plan={plan} canPatch={canPatch} />
+        <TargetLabelsDetailsItem plan={plan} canPatch={canPatch} />
+        <TargetNodeSelectorDetailsItem plan={plan} canPatch={canPatch} />
+        <TargetAffinityDetailsItem plan={plan} canPatch={canPatch} />
+        <ConvertorLabelsDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
+        <ConvertorNodeSelectorDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
+        <ConvertorAffinityDetailsItem plan={plan} canPatch={canPatch} shouldRender={isVsphere} />
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

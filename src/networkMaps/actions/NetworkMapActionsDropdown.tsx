@@ -3,6 +3,7 @@ import { useForkliftTranslation } from 'src/utils/i18n';
 
 import {
   Dropdown,
+  type DropdownItemProps,
   DropdownList,
   Flex,
   FlexItem,
@@ -30,7 +31,7 @@ const NetworkMapActionsDropdown: FC<NetworkMapActionsDropdownProps> = ({ data, i
     setIsOpen((value) => !value);
   };
 
-  const onSelect = (_event: MouseEvent | undefined, _value: string | number | undefined) => {
+  const onSelect = (_event: MouseEvent | undefined, _value: DropdownItemProps['value'] | undefined) => {
     setIsOpen(false);
   };
 
@@ -51,8 +52,9 @@ const NetworkMapActionsDropdown: FC<NetworkMapActionsDropdownProps> = ({ data, i
               onClick={onToggleClick}
               isExpanded={isOpen}
               variant={isKebab ? 'plain' : 'default'}
+              {...(isKebab && { icon: <EllipsisVIcon /> })}
             >
-              {isKebab ? <EllipsisVIcon /> : t('Actions')}
+              {isKebab ? undefined : t('Actions')}
             </MenuToggle>
           )}
           shouldFocusToggleOnSelect

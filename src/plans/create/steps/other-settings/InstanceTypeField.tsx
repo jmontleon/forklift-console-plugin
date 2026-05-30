@@ -73,7 +73,7 @@ const InstanceTypeField: FC = () => {
           {vmEntries.map(([vmId, vm]) => {
             const selectedValue = currentInstanceTypes?.[vmId];
             return (
-              <StackItem key={vmId}>
+              <StackItem key={vmId} component={
                 <Flex
                   alignItems={{ default: 'alignItemsCenter' }}
                   spaceItems={{ default: 'spaceItemsMd' }}
@@ -96,7 +96,7 @@ const InstanceTypeField: FC = () => {
                     />
                   </FlexItem>
                 </Flex>
-              </StackItem>
+              } />
             );
           })}
         </Stack>

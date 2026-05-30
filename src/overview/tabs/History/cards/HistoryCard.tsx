@@ -9,7 +9,7 @@ const HistoryCard: FC = () => {
   const { t } = useForkliftTranslation();
 
   return (
-    <Card className="pf-m-full-height">
+    <Card isFullHeight>
       <CardTitle className="forklift-title">{t('Migration history')}</CardTitle>
       <CardBody>
         <MigrationsListPage />

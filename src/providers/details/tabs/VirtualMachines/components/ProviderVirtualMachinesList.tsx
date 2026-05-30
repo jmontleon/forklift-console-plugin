@@ -7,7 +7,7 @@ import { useForkliftTranslation } from 'src/utils/i18n';
 
 import type { ResourceField } from '@components/common/utils/types';
 import ConcernsAndConditionsTable from '@components/ConcernsAndConditionsTable/ConcernsAndConditionsTable';
-import { EmptyState, EmptyStateVariant, Spinner, Title } from '@patternfly/react-core';
+import { EmptyState, EmptyStateBody, EmptyStateVariant, Spinner } from '@patternfly/react-core';
 import { getNamespace } from '@utils/crds/common/selectors';
 import { isProviderOpenshift } from '@utils/resources';
 
@@ -59,14 +59,13 @@ export const ProviderVirtualMachinesList: FC<ProviderVirtualMachinesListProps> =
   if (vmDataLoading) {
     return (
       <EmptyState
-        titleText={
-          <Title headingLevel="h4" size="lg">
-            {t('Loading virtual machines...')}
-          </Title>
-        }
+        headingLevel="h4"
+        titleText={t('Loading virtual machines...')}
         variant={EmptyStateVariant.sm}
       >
-        <Spinner size="xl" />
+        <EmptyStateBody>
+          <Spinner size="xl" />
+        </EmptyStateBody>
       </EmptyState>
     );
   }

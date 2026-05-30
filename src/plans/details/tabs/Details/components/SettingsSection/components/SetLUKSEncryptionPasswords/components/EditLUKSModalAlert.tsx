@@ -18,12 +18,8 @@ const EditLUKSModalAlert: FC<EditLUKSModalAlertProps> = ({ shouldRender }) => {
       title={t('The plan LUKS decryption keys were manually configured')}
       message={
         <Stack hasGutter>
-          <StackItem>
-            {t('Warning: not all virtual machines are configures using the same LUKS secret')},
-          </StackItem>
-          <StackItem>
-            {t('updating the LUKS decryption keys will override the current configuration.')}
-          </StackItem>
+          <StackItem component={<>{t('Warning: not all virtual machines are configures using the same LUKS secret')},</>} />
+          <StackItem component={<>{t('updating the LUKS decryption keys will override the current configuration.')}</>} />
         </Stack>
       }
     />

@@ -25,23 +25,17 @@ const RootDeviceField: FC = () => {
         <HelpIconPopover header={otherFormFieldLabels[fieldId]}>
           <ForkliftTrans>
             <Stack hasGutter>
-              <StackItem>
-                A root device is the storage device or partition that contains the root filesystem.
+              <StackItem component={<>A root device is the storage device or partition that contains the root filesystem.
                 For example, naming a root device "/dev/sda2" would mean to use the second partition
-                on the first hard drive.
-              </StackItem>
+                on the first hard drive.</>} />
 
-              <StackItem>
-                If you do not provide a root device, the first root device will be used. If the
+              <StackItem component={<>If you do not provide a root device, the first root device will be used. If the
                 named root device does not exist or is not detected as a root device, the migration
-                will fail.
-              </StackItem>
+                will fail.</>} />
 
-              <StackItem>
-                <ExternalLink isInline href={VIRT_V2V_HELP_LINK}>
+              <StackItem component={<ExternalLink isInline href={VIRT_V2V_HELP_LINK}>
                   Learn more
-                </ExternalLink>
-              </StackItem>
+                </ExternalLink>} />
             </Stack>
           </ForkliftTrans>
         </HelpIconPopover>

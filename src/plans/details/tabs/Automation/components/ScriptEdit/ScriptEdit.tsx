@@ -53,7 +53,7 @@ const ScriptEdit: OverlayComponent<ScriptEditProps> = ({
         <Form>
           {isEmpty(fields) ? (
             <>
-              <Content component="p" className="pf-v6-u-color-200">
+              <Content component="p">
                 {t('No customization scripts are configured.')}
               </Content>
               <Button

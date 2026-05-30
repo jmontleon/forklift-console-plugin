@@ -15,7 +15,7 @@ import {
   StorageMapModelGroupVersionKind,
 } from '@forklift-ui/types';
 import { ResourceLink, useModal } from '@openshift-console/dynamic-plugin-sdk';
-import { Bullseye, DescriptionList, PageSection } from '@patternfly/react-core';
+import { Bullseye, DescriptionList, DescriptionListGroup, PageSection } from '@patternfly/react-core';
 import { getName, getNamespace } from '@utils/crds/common/selectors';
 import { getPlanTargetNamespace } from '@utils/crds/plans/selectors';
 import { isEmpty } from '@utils/helpers';
@@ -152,17 +152,19 @@ const PlanMappingsPage: FC<PlanPageProps> = ({ name, namespace }) => {
       />
 
       <DescriptionList>
-        <DetailsItem
-          content={
-            <ResourceLink
-              groupVersionKind={NetworkMapModelGroupVersionKind}
-              name={getName(networkMap)}
-              namespace={getNamespace(networkMap)}
-            />
-          }
-          testId="network-map-name-item"
-          title={t('Network map name')}
-        />
+        <DescriptionListGroup>
+          <DetailsItem
+            content={
+              <ResourceLink
+                groupVersionKind={NetworkMapModelGroupVersionKind}
+                name={getName(networkMap)}
+                namespace={getNamespace(networkMap)}
+              />
+            }
+            testId="network-map-name-item"
+            title={t('Network map name')}
+          />
+        </DescriptionListGroup>
       </DescriptionList>
       <NetworkMapReviewTable networkMap={networkMappings} />
 
@@ -185,17 +187,19 @@ const PlanMappingsPage: FC<PlanPageProps> = ({ name, namespace }) => {
         editable={isPlanEditable(plan)}
       />
       <DescriptionList>
-        <DetailsItem
-          content={
-            <ResourceLink
-              groupVersionKind={StorageMapModelGroupVersionKind}
-              name={getName(storageMap)}
-              namespace={getNamespace(storageMap)}
-            />
-          }
-          testId="storage-map-name-item"
-          title={t('Storage map name')}
-        />
+        <DescriptionListGroup>
+          <DetailsItem
+            content={
+              <ResourceLink
+                groupVersionKind={StorageMapModelGroupVersionKind}
+                name={getName(storageMap)}
+                namespace={getNamespace(storageMap)}
+              />
+            }
+            testId="storage-map-name-item"
+            title={t('Storage map name')}
+          />
+        </DescriptionListGroup>
       </DescriptionList>
       <StorageMapReviewTable storageMap={storageMappings} />
     </PageSection>

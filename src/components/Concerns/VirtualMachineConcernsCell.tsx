@@ -45,13 +45,16 @@ const VirtualMachineConcernsCell: FC<VirtualMachineConcernsCellProps> = ({
 
           if (hasConcernCategory || hasConditionCategory) {
             return (
-              <SplitItem key={category}>
-                <ConcernPopover
-                  category={category}
-                  concerns={groupedConcerns[category] || []}
-                  conditions={groupedConditions[category] || []}
-                />
-              </SplitItem>
+              <SplitItem
+                key={category}
+                component={
+                  <ConcernPopover
+                    category={category}
+                    concerns={groupedConcerns[category] || []}
+                    conditions={groupedConditions[category] || []}
+                  />
+                }
+              />
             );
           }
 

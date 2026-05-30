@@ -17,7 +17,7 @@ const NameTemplateBody: FC<NameTemplateBodyProps> = ({ allowedVariables, bodyTex
         <div>{bodyText}</div>
       </StackItem>
       <StackItem>
-        <div className="pf-v6-u-color-200">
+        <div>
           {t('The VM specific template will override the template set in the plan.')}
         </div>
       </StackItem>

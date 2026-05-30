@@ -62,14 +62,14 @@ const PlanProjectField: FC<PlanProjectFieldProps> = ({ testId = 'plan-project-se
       labelHelp={
         <HelpIconPopover>
           <Stack hasGutter>
-            <StackItem>
-              {t(
+            <StackItem
+              component={t(
                 'The project that your migration plan will be created in. Only projects with providers in them can be selected.',
               )}
-            </StackItem>
-            <StackItem>
-              {t('Projects, also known as namespaces, separate resources within clusters.')}
-            </StackItem>
+            />
+            <StackItem
+              component={t('Projects, also known as namespaces, separate resources within clusters.')}
+            />
           </Stack>
         </HelpIconPopover>
       }

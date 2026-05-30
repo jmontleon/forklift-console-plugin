@@ -15,11 +15,8 @@ const TargetProjectEmptyState: FC<TargetProjectEmptyStateProps> = ({
     return (
       <ForkliftTrans>
         <Stack hasGutter>
-          <StackItem>
-            An error occurred while fetching target projects for target provider{' '}
-            <strong>{targetProviderName}</strong>.
-          </StackItem>
-          <StackItem>{error.message}</StackItem>
+          <StackItem component={<>An error occurred while fetching target projects for target provider{' '}<strong>{targetProviderName}</strong>.</>} />
+          <StackItem component={error.message} />
         </Stack>
       </ForkliftTrans>
     );
@@ -28,11 +25,8 @@ const TargetProjectEmptyState: FC<TargetProjectEmptyStateProps> = ({
   return (
     <ForkliftTrans>
       <Stack hasGutter>
-        <StackItem>
-          Target provider <strong>{targetProviderName}</strong> does not have network mappings
-          available in any existing projects.
-        </StackItem>
-        <StackItem>Create a project or select a different target provider.</StackItem>
+        <StackItem component={<>Target provider <strong>{targetProviderName}</strong> does not have network mappings available in any existing projects.</>} />
+        <StackItem component="Create a project or select a different target provider." />
       </Stack>
     </ForkliftTrans>
   );

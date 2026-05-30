@@ -110,7 +110,7 @@ const ThroughputCard: FC<ThroughputCardProps> = ({ metricName, title }) => {
   };
 
   return (
-    <Card className="pf-m-full-height">
+    <Card isFullHeight>
       <CardHeader
         actions={{
           actions: (

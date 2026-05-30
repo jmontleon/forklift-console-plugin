@@ -137,7 +137,7 @@ export abstract class BaseMappingEditModal extends BaseModal {
     await expect(sourceSelect).toHaveAttribute('aria-expanded', 'true');
 
     const option = this.page
-      .locator('.pf-v5-c-menu__list-item, .pf-v6-c-menu__list-item, [role="option"]')
+      .locator('.pf-v6-c-menu__list-item, .pf-v6-c-menu__list-item, [role="option"]')
       .filter({ hasText: trimmedSource })
       .first();
     await expect(option).toBeVisible();
@@ -154,7 +154,7 @@ export abstract class BaseMappingEditModal extends BaseModal {
     await expect(targetSelect).toHaveAttribute('aria-expanded', 'true');
 
     const option = this.page
-      .locator('.pf-v5-c-menu__list-item, .pf-v6-c-menu__list-item, [role="option"]')
+      .locator('.pf-v6-c-menu__list-item, .pf-v6-c-menu__list-item, [role="option"]')
       .filter({ hasText: trimmedTarget })
       .first();
     await expect(option).toBeVisible();

@@ -4,7 +4,7 @@ import { ConsoleTimestamp } from '@components/ConsoleTimestamp/ConsoleTimestamp'
 import HelpText from '@components/HelpText';
 import StatusIcon from '@components/status/StatusIcon';
 import type { V1beta1PlanStatusConditions } from '@forklift-ui/types';
-import { Icon, Split, SplitItem } from '@patternfly/react-core';
+import { Split, SplitItem } from '@patternfly/react-core';
 import { Table, Tbody, Td, Th, Thead, Tr } from '@patternfly/react-table';
 import { CATEGORY_TYPES, EMPTY_MSG } from '@utils/constants';
 import { isEmpty } from '@utils/helpers';
@@ -41,9 +41,7 @@ const ConditionsSection: FC<ConditionsSectionProps> = ({ conditions }) => {
               <Split>
                 {category === CATEGORY_TYPES.CRITICAL && (
                   <SplitItem className="pf-v6-u-pr-sm">
-                    <Icon size="md">
-                      <StatusIcon phase={category} />
-                    </Icon>
+                    <StatusIcon phase={category} />
                   </SplitItem>
                 )}
                 <SplitItem>{type}</SplitItem>

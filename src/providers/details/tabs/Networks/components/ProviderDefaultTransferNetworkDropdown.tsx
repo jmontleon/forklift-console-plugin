@@ -77,6 +77,7 @@ const ProviderDefaultTransferNetworkDropdown: FC<ProviderDefaultTransferNetworkD
       shouldFocusToggleOnSelect
       popperProps={{
         position: 'right',
+        appendTo: 'inline',
       }}
       isScrollable={true}
     >

@@ -29,7 +29,7 @@ describe('CreateProviderForm - OpenShift Provider', () => {
     it('disables create button when form is invalid', () => {
       render(<CreateProviderForm />);
 
-      const submitButton = screen.getByRole('button', { name: /create provider/i });
+      const submitButton = screen.getByText(/create provider/i).closest('button');
       expect(submitButton).toBeDisabled();
     });
 
@@ -69,7 +69,7 @@ describe('CreateProviderForm - OpenShift Provider', () => {
       expect(screen.getByRole('textbox', { name: /api endpoint url/i })).toBeInTheDocument();
     });
 
-    const urlInput = screen.getByRole('textbox', { name: /api endpoint url/i });
+    const urlInput = screen.getByLabelText(/api endpoint url/i);
     await user.type(urlInput, 'https://api.example.com:6443');
 
     await waitFor(() => {

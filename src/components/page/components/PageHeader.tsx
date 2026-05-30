@@ -4,7 +4,6 @@ import LearningExperienceButton from 'src/onlineHelp/learningExperienceDrawer/Le
 import {
   Flex,
   FlexItem,
-  Icon,
   Level,
   LevelItem,
   PageSection,
@@ -44,9 +43,7 @@ export const PageHeader = ({
             {titleHelpContent && (
               <FlexItem>
                 <Tooltip content={titleHelpContent}>
-                  <Icon size="md">
                     <HelpIcon />
-                  </Icon>
                 </Tooltip>
               </FlexItem>
             )}
