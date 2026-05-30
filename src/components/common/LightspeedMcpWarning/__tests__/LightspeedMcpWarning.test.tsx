@@ -14,7 +14,7 @@ describe('LightspeedMcpWarning', () => {
       ),
     ).toBeInTheDocument();
 
-    const link = screen.getByRole('button', { name: 'Go to Installed Operators' });
+    const link = screen.getByRole('link', { name: 'Go to Installed Operators' });
 
     expect(link).toBeInTheDocument();
     expect(link).toHaveAttribute(

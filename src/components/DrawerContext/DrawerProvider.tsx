@@ -6,7 +6,6 @@ import {
   DrawerCloseButton,
   DrawerContent,
   DrawerContentBody,
-  DrawerHead,
   DrawerPanelBody,
   DrawerPanelContent,
 } from '@patternfly/react-core';

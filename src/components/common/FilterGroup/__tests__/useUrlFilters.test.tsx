@@ -85,7 +85,7 @@ describe('display currently selected filters in the URL', () => {
         fields: [{ label: NAME, resourceFieldId: NAME }],
       }),
     );
-    await act<void>(() => {
+    await act(() => {
       setSelectedFilters({ [NAME]: update });
     });
     // eslint-disable-next-line @typescript-eslint/unbound-method

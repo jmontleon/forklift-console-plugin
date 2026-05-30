@@ -7,8 +7,8 @@ import {
   type MenuToggleElement,
   Select,
   SelectGroup,
+  SelectList,
   SelectOption,
-  type SelectOptionProps,
   ToolbarFilter,
 } from '@patternfly/react-core';
 import { FilterIcon } from '@patternfly/react-icons';

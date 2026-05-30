@@ -46,7 +46,7 @@ describe('RoutedTabs', () => {
     renderWithRouter(tabs, '/settings');
 
     expect(screen.getByRole('tab', { name: 'Settings', selected: true })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: 'Overview' })).not.toHaveAttribute('aria-selected');
+    expect(screen.getByRole('tab', { name: 'Overview' })).toHaveAttribute('aria-selected', 'false');
   });
 
   it('defaults to first tab when path does not match', () => {

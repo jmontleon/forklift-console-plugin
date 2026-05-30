@@ -27,7 +27,7 @@ describe('StorageProductField', () => {
 
     renderWithForm(<StorageProductField fieldId="test-field" />);
 
-    const select = screen.getByRole('combobox', { name: 'Select menu toggle' });
+    const select = screen.getByRole('button', { name: 'Select menu toggle' });
     expect(select).toBeDisabled();
   });
 
@@ -40,7 +40,7 @@ describe('StorageProductField', () => {
 
     renderWithForm(<StorageProductField fieldId="test-field" />);
 
-    const select = screen.getByRole('combobox', { name: 'Select menu toggle' });
+    const select = screen.getByRole('button', { name: 'Select menu toggle' });
     expect(select).toBeEnabled();
     expect(screen.getByText('Select storage product')).toBeInTheDocument();
   });
@@ -54,7 +54,7 @@ describe('StorageProductField', () => {
 
     renderWithForm(<StorageProductField fieldId="test-field" />);
 
-    const select = screen.getByRole('combobox', { name: 'Select menu toggle' });
+    const select = screen.getByRole('button', { name: 'Select menu toggle' });
     expect(select).toBeEnabled();
   });
 });

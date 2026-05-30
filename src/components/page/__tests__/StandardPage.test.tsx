@@ -113,8 +113,9 @@ describe('StandardPage', () => {
       const nameHeader = screen.getByRole('columnheader', { name: /name/i });
       expect(nameHeader).toBeInTheDocument();
 
-      // Click to sort
-      await user.click(nameHeader);
+      // Click the sort button inside the column header
+      const sortButton = nameHeader.querySelector('button');
+      await user.click(sortButton!);
 
       // Verify data is sorted in DESC order (Item 3, Item 2, Item 1)
       const items = screen.getAllByText(/Item \d/);
@@ -135,7 +136,7 @@ describe('StandardPage', () => {
       );
 
       // Verify filter toggle is rendered
-      const filterToggle = screen.getByText(/show filters/i);
+      const filterToggle = screen.getByRole('button', { name: /show filters/i });
       expect(filterToggle).toBeInTheDocument();
 
       // Verify all data is visible without filters

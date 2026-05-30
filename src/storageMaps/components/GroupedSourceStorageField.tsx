@@ -3,7 +3,7 @@ import { Controller, useFormContext } from 'react-hook-form';
 import EmptyCategorySelectOption from 'src/plans/components/EmptyCategorySelectOption';
 
 import Select from '@components/common/Select';
-import { SelectGroup, SelectList, SelectOption } from '@patternfly/react-core';
+import { SelectGroup, SelectOption } from '@patternfly/react-core';
 import { getDuplicateValues, isEmpty } from '@utils/helpers';
 import { useForkliftTranslation } from '@utils/i18n';
 

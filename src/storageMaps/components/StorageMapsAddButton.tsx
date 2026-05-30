@@ -51,7 +51,7 @@ const StorageMapsAddButton: FC<{ namespace?: string; testId?: string }> = ({
       )}
       shouldFocusFirstItemOnOpen={false}
       popperProps={{
-        placement: 'end',
+        placement: 'bottom-end',
       }}
     >
       <DropdownList>
